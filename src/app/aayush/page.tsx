@@ -7,7 +7,7 @@ const page = () => {
   }, []);
   return (
     <div>
-      <div className="ml-10 mt-10 flex bg-red-200">
+      <div className="ml-10 mt-10  flex bg-red-200">
         <Card
           product={{
             name: "Watch",
