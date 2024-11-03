@@ -21,14 +21,14 @@ const Login = () => {
   async function submit(data: any) {
     setLoading(true);
     const { username, password } = data;
-    // const { data: resData } = await axios.post("/api/users/login", {
-    //   username,
-    //   password,
-    // });
     const { data: resData } = await axios.post("/api/users/login", {
-      username: "asur12345",
-      password: "asur12345",
+      username,
+      password,
     });
+    // const { data: resData } = await axios.post("/api/users/login", {
+    //   username: "asur12345",
+    //   password: "asur12345",
+    // });
     notify(resData.msg, resData.statusCode);
     if (resData.statusCode == 200) {
       setTimeout(() => {
