@@ -7,7 +7,7 @@ export async function middleware(request:NextRequest) {
     const isLoginSignupPath = loginSignupPaths.includes(path);
 
     const publicPath =["/","/aayush",""]
-    const token= request.cookies.get('token')?.value || ""
+    const token= request.cookies.get('loginToken')?.value || ""
     console.log("middleware running");
     
 

@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
     msg: "Logging In",
     statusCode: 200,
   });
-  res.cookies.set("token", token, {
+  res.cookies.set("loginToken", token, {
     httpOnly: true,
     maxAge: 60 * 60,
   });
