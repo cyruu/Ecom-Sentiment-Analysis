@@ -11,7 +11,7 @@ export const getCookieUser = createAsyncThunk(
     console.log("thunk resp", response);
 
     if (response.data.statusCode == 200) {
-      return response.data.loggedInUser;
+      return response.data.jwtTokenData;
     }
 
     return null;
