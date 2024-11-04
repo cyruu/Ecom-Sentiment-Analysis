@@ -1,6 +1,6 @@
 "use server";
 import bcryptjs from "bcryptjs";
-
+import jwt from "jsonwebtoken";
 import { dbconnect } from "@/helper/dbconnect";
 import { User } from "@/models/UserModel";
 import { NextRequest, NextResponse } from "next/server";
@@ -24,9 +24,17 @@ export async function POST(request: NextRequest) {
     username: userCheck.username,
     userEmail: userCheck.email,
   };
-  return NextResponse.json({
+  const token = jwt.sign(loggedInUser, process.env.JWT_SECRET_KEY!, {
+    expiresIn: "1h",
+  });
+
+  const res = NextResponse.json({
     msg: "Logging In",
-    loggedInUser,
     statusCode: 200,
   });
+  res.cookies.set("loginToken", token, {
+    httpOnly: true,
+    maxAge: 60 * 60,
+  });
+  return res;
 }

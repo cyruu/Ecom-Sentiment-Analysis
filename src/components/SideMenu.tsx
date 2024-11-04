@@ -9,11 +9,25 @@ import AppsIcon from "@mui/icons-material/Apps";
 import { Box, Button } from "@mui/material";
 import Checkbox from "@mui/material/Checkbox";
 import CloseIcon from "@mui/icons-material/Close";
-
+import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ThunkDispatch } from "@reduxjs/toolkit";
+import { getCookieUser } from "@/slices/appslice";
+import axios from "axios";
+import { useRouter } from "next/navigation";
+import { notify, removeSidebar } from "@/index";
+import { ToastContainer } from "react-toastify";
 
 const SideMenu = () => {
+  const cookieLoggedInUser = useSelector((state: any) => state.loggedInUser);
+
+  const path = usePathname();
+  const router = useRouter();
+  const dis = useDispatch<ThunkDispatch<any, any, any>>();
+
   const [rangeValues, setRangeValues] = useState<number[]>([500, 30000]);
   const [searchRangeValues, setSearchRangeValues] = useState<number[]>([
     0, 10000,
@@ -37,18 +51,24 @@ const SideMenu = () => {
     };
   };
 
-  const removeSidebar = (e: any) => {
-    const sidebar = document.querySelector(".sidebar");
-    const closeDiv = document.querySelector(".close-div");
-    const body = document.querySelector("body");
-    if (sidebar) {
-      sidebar.classList.remove("showsidebar");
+  const handleLogout = async () => {
+    // notify("hello", 200);
+    const { data: resData } = await axios.get("/api/users/logout");
+    notify(resData.msg, resData.statusCode);
+    if (resData.statusCode == 200) {
+      setTimeout(() => {
+        router.push("/login");
+        // window.location.href = "/";
+      }, 200);
     }
-    if (closeDiv) {
-      closeDiv.classList.add("hidden");
-    }
-    body?.classList.remove("overflow-hidden");
   };
+
+  // useEffect(() => {
+  //   removeSidebar();
+  // }, []);
+  useEffect(() => {
+    dis(getCookieUser());
+  }, [path]);
   useEffect(() => {
     const timer = setTimeout(() => {
       setSearchRangeValues([rangeValues[0], rangeValues[1]]);
@@ -58,12 +78,13 @@ const SideMenu = () => {
     };
   }, [rangeValues]);
   return (
-    <>
+    <div>
       <div
         onClick={removeSidebar}
         className="close-div bg-[rgb(0,0,0,.5)] hidden h-screen w-screen fixed top-0"
         style={{ zIndex: "40" }}
       ></div>
+      <ToastContainer />
       <div className="sidebar fixed-scrollbar w-[300px] h-[100vh] fixed top-0 overflow-y-auto overflow-x-hidden">
         <div className="hello-user sticky top-0 h-[70px] bg-[rgb(50,50,50)] flex items-center justify-between">
           <p className="ml-7 text-xl text-white font-bold">Hello, User</p>
@@ -222,28 +243,37 @@ const SideMenu = () => {
           <ManageAccountsIcon className="mr-2" />
           <p className="text-xl font-bold ">Account</p>
         </div>
-        <Link href="/login">
-          <div className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
-            <p className="">Login</p>
-            <KeyboardArrowRightIcon
-              sx={{ fontSize: "1.4rem", color: "gray" }}
-            />
-          </div>
-        </Link>
-        <Link href="/signup">
-          <div className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
-            <p className="">Sign up</p>
-            <KeyboardArrowRightIcon
-              sx={{ fontSize: "1.4rem", color: "gray" }}
-            />
-          </div>
-        </Link>
-        <div className="category pl-14 pr-7 py-3 mb-10 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
-          <p className="">Logout</p>
-          <KeyboardArrowRightIcon sx={{ fontSize: "1.4rem", color: "gray" }} />
-        </div>
+        {cookieLoggedInUser ? (
+          <Button onClick={handleLogout}>
+            <div className="category pl-14 pr-7 py-3 mb-10 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
+              <p className="">Logout</p>
+              <KeyboardArrowRightIcon
+                sx={{ fontSize: "1.4rem", color: "gray" }}
+              />
+            </div>
+          </Button>
+        ) : (
+          <>
+            <Link href="/login">
+              <div className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
+                <p className="">Login</p>
+                <KeyboardArrowRightIcon
+                  sx={{ fontSize: "1.4rem", color: "gray" }}
+                />
+              </div>
+            </Link>
+            <Link href="/signup">
+              <div className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
+                <p className="">Sign up</p>
+                <KeyboardArrowRightIcon
+                  sx={{ fontSize: "1.4rem", color: "gray" }}
+                />
+              </div>
+            </Link>
+          </>
+        )}
       </div>
-    </>
+    </div>
   );
 };
 

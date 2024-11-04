@@ -23,16 +23,16 @@ const Signup = () => {
   async function submit(data: any) {
     setLoading(true);
     const { username, email, password } = data;
-    // const { data: resData } = await axios.post("api/users/signup", {
-    //   username,
-    //   email,
-    //   password,
-    // });
     const { data: resData } = await axios.post("api/users/signup", {
-      username: "asur12345",
-      email: "asur@gmail.com",
-      password: "asur12345",
+      username,
+      email,
+      password,
     });
+    // const { data: resData } = await axios.post("api/users/signup", {
+    //   username: "asur12345",
+    //   email: "asur@gmail.com",
+    //   password: "asur12345",
+    // });
     notify(resData.msg, resData.statusCode);
     if (resData.statusCode == 200) {
       setTimeout(() => {
