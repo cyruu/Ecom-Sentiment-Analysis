@@ -29,7 +29,7 @@ const Signup = () => {
     //   password,
     // });
     const { data: resData } = await axios.post("api/users/signup", {
-      username: "asur1245",
+      username: "asur12345",
       email: "asur@gmail.com",
       password: "asur12345",
     });
