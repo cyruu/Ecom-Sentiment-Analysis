@@ -5,7 +5,6 @@
     /* background-position: right;  */
     background-size: auto 100%; /* Optional: adjust size to fit container height */
     padding: 20px; /* Add some padding for content */
-    
     height: 100vh; /* Full height of the viewport */
     width: 100vw; /* Full width of the viewport */
 }
@@ -34,7 +33,7 @@ body {
     justify-content: flex-end; /* Aligns images to the right side */
 }
 .right img{
-    max-width: 290px; /* Adjust image size as needed */
+    max-width: 270px; /* Adjust image size as needed */
     height: auto;  
 }
 .products{
