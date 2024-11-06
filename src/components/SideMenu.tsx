@@ -244,14 +244,15 @@ const SideMenu = () => {
           <p className="text-xl font-bold ">Account</p>
         </div>
         {cookieLoggedInUser ? (
-          <Button onClick={handleLogout}>
-            <div className="category pl-14 pr-7 py-3 mb-10 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
-              <p className="">Logout</p>
-              <KeyboardArrowRightIcon
-                sx={{ fontSize: "1.4rem", color: "gray" }}
-              />
-            </div>
-          </Button>
+          <div
+            onClick={handleLogout}
+            className="category pl-14 pr-7 py-3 mb-10 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]"
+          >
+            <p className="">Logout</p>
+            <KeyboardArrowRightIcon
+              sx={{ fontSize: "1.4rem", color: "gray" }}
+            />
+          </div>
         ) : (
           <>
             <Link href="/login">

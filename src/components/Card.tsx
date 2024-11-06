@@ -7,19 +7,19 @@ interface Product {
 
 const Card: React.FC<{ product: Product }> = ({ product }) => {
   return (
-    <div className="w-max h-[310px]  bg-white p-[15px]">
-      <div className="bg-gray-200 rounded-l  h-[250px] w-[250px]">
+    <div className="w-[250px] p-3 h-max  bg-white cursor-pointer rounded-lg hover:shadow-md transition-all ease duration-300">
+      {/* image container */}
+      <div className="imageContainer bg-gray-200 rounded-lg overflow-hidden w-full">
         <img
-          className="h-[240px] w-[240px] m-auto object-contain  mix-blend-multiply"
+          className="w-full m-auto object-contain  mix-blend-multiply"
           src={product.image}
           alt={product.name}
         />
       </div>
-      <div className=" flex justify-between mt-[15px] w-full relative">
-        <p className="font-light font-mono text-sm absolute left-2 poppins">
-          {product.name}
-        </p>
-        <p className="poppins text-sm absolute right-2">Rs. {product.price}</p>
+      {/* product name price */}
+      <div className="details mt-3 flex justify-between items-center w-full poppin text-sm">
+        <p className="font-light">{product.name}</p>
+        <p className="">Rs. {product.price}</p>
       </div>
     </div>
   );

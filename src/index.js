@@ -11,6 +11,7 @@ import OrderSummary from "./pages/checkout/OrderSummary";
 import SummaryCart from "./components/SummaryCart";
 import Product from "./components/Product";
 import { removeSidebar } from "./helper/removeSidebar";
+import CardListOneRow from "./components/CardListOneRow";
 import { notify } from "./helper/notify";
 
 // import Card from "@/components/Card"
@@ -18,6 +19,7 @@ export {
   Header,
   Product,
   SideMenu,
+  CardListOneRow,
   Plusminus,
   Cartbill,
   SummaryCart,

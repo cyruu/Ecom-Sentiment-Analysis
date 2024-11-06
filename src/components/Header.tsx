@@ -24,7 +24,7 @@ const Header = () => {
   }
   return (
     <>
-      <nav className="flex h-[10vh] items-center justify-between px-[15px] py-[20px] sticky top-0 z-1 bg-white">
+      <nav className="flex h-[10vh] items-center justify-between px-[15px] py-[20px] sticky top-0 z-10 bg-white">
         <div className=" flex items-center ">
           <Button onClick={handleBurgerclick} sx={{ color: "white" }}>
             <MenuIcon sx={{ cursor: "pointer", color: "black" }} />
@@ -51,7 +51,6 @@ const Header = () => {
         <div className="w-56 flex bg-red-0 justify-start ">
           <Link href="/">
             <PersonOutlineIcon sx={{ fontSize: "1.8rem" }} />
-            
           </Link>
           <Link href="/cart" className="ml-8">
             <ShoppingBagOutlinedIcon sx={{ fontSize: "1.8rem" }} />
