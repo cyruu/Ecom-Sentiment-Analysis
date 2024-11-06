@@ -48,12 +48,13 @@ const Header = () => {
           </button>
         </div>
 
-        <div className="w-28 flex justify-around">
+        <div className="w-56 flex bg-red-0 justify-start ">
           <Link href="/">
-            <PersonOutlineIcon />
+            <PersonOutlineIcon sx={{ fontSize: "1.8rem" }} />
+            
           </Link>
-          <Link href="/cart">
-            <ShoppingBagOutlinedIcon />
+          <Link href="/cart" className="ml-8">
+            <ShoppingBagOutlinedIcon sx={{ fontSize: "1.8rem" }} />
           </Link>
         </div>
       </nav>

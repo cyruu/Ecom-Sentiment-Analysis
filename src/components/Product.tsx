@@ -1,4 +1,5 @@
 import React from 'react'
+import axios from 'axios';
 
 const Product = () => {
   return (
@@ -14,17 +15,8 @@ const Product = () => {
     <button className="add-to-cart-btn">Add to Cart</button>
   </div>
 </div>
-        <div className="product-card">
-  <div className="product-image">
-  <img src="https://m.media-amazon.com/images/I/81L5shykO1L._AC_SL1300_.jpg" alt="Product" />
-  </div>
-  <div className="product-info">
-    <h3 className="product-name">Sweater</h3>
-    <p className="product-price">$15.99</p>
-    <p className="product-description">This is a brief description of the product.</p>
-    <button className="add-to-cart-btn">Add to Cart</button>
-  </div>
-</div>
+
+
     </div>
   )
 }
