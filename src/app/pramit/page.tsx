@@ -1,7 +1,8 @@
 "use client";
 import React, { useEffect } from "react";
 import { removeSidebar, Product } from "@/index";
-import AdminProduct from "@/components/AdminProduct";
+import AdminProduct from "@/components/ProductForm";
+import ProductForm from "@/components/ProductForm";
 const page = () => {
   useEffect(() => {
     removeSidebar();
@@ -9,7 +10,7 @@ const page = () => {
   return (
     <div>
       <Product />
-      <AdminProduct/>
+      <ProductForm/>
     </div>
   );
 };
