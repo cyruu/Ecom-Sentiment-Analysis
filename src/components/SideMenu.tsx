@@ -81,7 +81,7 @@ const SideMenu = () => {
     <div>
       <div
         onClick={removeSidebar}
-        className="close-div bg-[rgb(0,0,0,.5)] hidden h-screen w-screen fixed top-0"
+        className="close-div bg-[rgb(0,0,0,.3)] hidden h-screen w-screen fixed top-0"
         style={{ zIndex: "40" }}
       ></div>
       <ToastContainer />
