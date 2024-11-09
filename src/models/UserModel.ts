@@ -1,20 +1,26 @@
 import mongoose from "mongoose";
 
-const UserSchema = new mongoose.Schema({
-  username: {
-    type: String,
-    // required: [true, "give usernmae"],
-    unique: true,
+const UserSchema = new mongoose.Schema(
+  {
+    username: {
+      type: String,
+      required: [true, "Please provide a username"], // Uncomment and add validation if needed
+      unique: true,
+    },
+    password: {
+      type: String,
+      required: [true, "Please provide a password"], // Uncomment and add validation if needed
+    },
+    email: {
+      type: String,
+      required: [true, "Please provide an email"], // Uncomment and add validation if needed
+      unique: true,
+    },
   },
-  password: {
-    type: String,
-    // required: [true, "give password"],
-  },
-  email:{
-    type:String,
-    unique:true
-  }
-});
+  { timestamps: true }
+);
 
-export const User =
-  mongoose.models.users || mongoose.model("users", UserSchema);
+// Define the User model (with capitalization)
+const User = mongoose.models.User || mongoose.model("User", UserSchema);
+
+export default User;

@@ -1,7 +1,7 @@
 "use server";
 import bcryptjs from "bcryptjs";
 import { dbconnect } from "@/helper/dbconnect";
-import { User } from "@/models/UserModel";
+import User from "@/models/UserModel";
 import { NextRequest, NextResponse } from "next/server";
 dbconnect();
 export async function POST(request: NextRequest) {

@@ -3,12 +3,15 @@ import Link from "next/link";
 
 import React from "react";
 import SearchIcon from "@mui/icons-material/Search";
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
-import { Button } from "@mui/material";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { Avatar, Button } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import SideMenu from "./SideMenu";
+import { useSelector } from "react-redux";
 const Header = () => {
+  const loggedInUser = useSelector((state: any) => state.loggedInUser);
+  //required here
   function handleBurgerclick() {
     const sidebar = document.querySelector(".sidebar");
     const closeDiv = document.querySelector(".close-div");
@@ -49,9 +52,33 @@ const Header = () => {
         </div>
 
         <div className="w-56 flex bg-red-0 justify-start ">
-          <Link href="/">
-            <PersonOutlineIcon sx={{ fontSize: "1.8rem" }} />
-          </Link>
+          {!loggedInUser ? (
+            <Link href="/login" className="flex items-center">
+              <Avatar
+                className="text-sm"
+                sx={{ height: "1.8rem", width: "1.8rem" }}
+              >
+                U
+              </Avatar>
+              <p className="flex items-center poppins text-gray-500">
+                <span className="mr-1 ml-2">User</span>
+                <KeyboardArrowDownIcon sx={{ fontSize: "1.3rem" }} />
+              </p>
+            </Link>
+          ) : (
+            <Link href="/me" className="flex items-center">
+              <Avatar
+                className="text-sm"
+                sx={{ height: "1.8rem", width: "1.8rem" }}
+              >
+                U
+              </Avatar>
+              <p className="flex items-center poppins text-gray-500">
+                <span className="mr-1 ml-2">User</span>
+                <KeyboardArrowDownIcon sx={{ fontSize: "1.3rem" }} />
+              </p>
+            </Link>
+          )}
           <Link href="/cart" className="ml-8">
             <ShoppingBagOutlinedIcon sx={{ fontSize: "1.8rem" }} />
           </Link>
