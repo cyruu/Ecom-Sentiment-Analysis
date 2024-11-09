@@ -4,6 +4,7 @@ import KeyboardDoubleArrowRightIcon from "@mui/icons-material/KeyboardDoubleArro
 import { Card, CardListOneRow } from "@/index";
 import Image from "next/image";
 import landingImage from "@/images/landingImage.jpg";
+import AdsProductGrid from "@/components/AdsProductGrid";
 const LandingPage = () => {
   return (
     <div className="mx-14">
@@ -39,38 +40,7 @@ const LandingPage = () => {
             Top Clothings
           </p>
           <div className="cardListGrid grid grid-cols-2 gap-6">
-            <Card
-              product={{
-                name: "Watch",
-                price: "1300",
-                image:
-                  "https://i5.walmartimages.com/seo/LG-27-UltraGear-FHD-1ms-165Hz-Gaming-Monitor-with-AMD-FreeSync-Premium-Black-Stabilizer-1920-x-1080-27GQ40W-B_e4036b67-de28-4cab-b2d4-ba2a820d6c88.28d9140e64afac9f20c8c102a5e91468.jpeg",
-              }}
-            />
-            <Card
-              product={{
-                name: "Watch",
-                price: "1300",
-                image:
-                  "https://i5.walmartimages.com/asr/8de78d17-0283-49b3-a074-00720ca6ad0c.5b875553625c30a4416ad0545562a447.jpeg",
-              }}
-            />
-            <Card
-              product={{
-                name: "Watch",
-                price: "1300",
-                image:
-                  "https://yantranepal.com/wp-content/uploads/2024/03/Colors-C12i-Simple-and-Affordable-Feature-Phone-1.webp",
-              }}
-            />
-            <Card
-              product={{
-                name: "Watch",
-                price: "1300",
-                image:
-                  "https://i5.walmartimages.com/seo/LG-27-UltraGear-FHD-1ms-165Hz-Gaming-Monitor-with-AMD-FreeSync-Premium-Black-Stabilizer-1920-x-1080-27GQ40W-B_e4036b67-de28-4cab-b2d4-ba2a820d6c88.28d9140e64afac9f20c8c102a5e91468.jpeg",
-              }}
-            />
+            <AdsProductGrid />
           </div>
         </div>
         <div className="w-[60%] h-full bg-gray-400 "></div>

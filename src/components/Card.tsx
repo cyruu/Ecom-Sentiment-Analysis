@@ -1,13 +1,8 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 import React from "react";
-interface Product {
-  image?: string;
-  name: string;
-  price: string;
-}
 
-const Card: React.FC<{ product: Product }> = ({ product }) => {
+const Card = ({ product }: any) => {
   const handleClick = () => {
     // Save the product data as a string in sessionStorage
     sessionStorage.setItem("product", JSON.stringify(product));
@@ -21,15 +16,15 @@ const Card: React.FC<{ product: Product }> = ({ product }) => {
         {/* image container */}
         <div className="imageContainer bg-gray-200 rounded-lg overflow-hidden w-full">
           <img
-            className="w-full m-auto object-contain  mix-blend-multiply"
+            className="w-[200px] h-[220px] m-auto object-contain  mix-blend-multiply"
             src={product.image}
-            alt={product.name}
+            alt={product.productName}
           />
         </div>
         {/* product name price */}
         <div className="details mt-3 flex justify-between items-center w-full poppin text-sm">
-          <p className="font-light">{product.name}</p>
-          <p className="">Rs. {product.price}</p>
+          <p className="font-light">{product.productName}</p>
+          <p className=" w-[75px]">Rs. {product.price}</p>
         </div>
       </div>
     </Link>
