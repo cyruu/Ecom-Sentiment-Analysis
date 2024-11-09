@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { notify } from "@/index";
 import { Button, TextField } from "@mui/material";
@@ -13,9 +13,10 @@ const ProductForm = () => {
   const [stock, setStock] = useState(0);
   const [image, setImage] = useState("");
   const [description, setDescription] = useState("");
-  const [displayCategoryValue, setDisplayCategoryValue] = useState("Choose");
+  const [displayCategoryValue, setDisplayCategoryValue] =
+    useState("Choose Category");
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-
+  const [categoryList, setCategoryList] = useState([]);
   // category button handle
   const open = Boolean(anchorEl);
   const handleCategoryButtonClick = (
@@ -26,7 +27,10 @@ const ProductForm = () => {
   // choose an category
   const handleCategoryChoose = (e: any) => {
     setDisplayCategoryValue(e.target.innerText);
-    setCategory(e.target.value);
+    const matchedCategory: any = categoryList.find(
+      (category: any) => category.categoryName == e.target.innerText
+    );
+    setCategory(String(matchedCategory._id));
     handleClose();
   };
   const handleClose = () => {
@@ -54,6 +58,20 @@ const ProductForm = () => {
       console.error("Error adding product:", error);
     }
   };
+
+  // function to get all catefoires form db
+  async function getCategories() {
+    const { data: resData } = await axios.get(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/getcategory`
+    );
+    console.log(resData);
+    setCategoryList(resData.categoryList);
+  }
+
+  // get all categories
+  useEffect(() => {
+    getCategories();
+  }, []);
 
   return (
     <form onSubmit={handleSubmit}>
@@ -91,6 +109,7 @@ const ProductForm = () => {
       <div>
         <label htmlFor="">Category</label>
         <Button
+          className="text-black"
           id="basic-button"
           aria-controls={open ? "basic-menu" : undefined}
           aria-haspopup="true"
@@ -109,23 +128,18 @@ const ProductForm = () => {
             "aria-labelledby": "basic-button",
           }}
         >
-          <MenuItem onClick={handleCategoryChoose} value="0">
-            Profile
-          </MenuItem>
-          <MenuItem onClick={handleCategoryChoose} value="1">
-            My account
-          </MenuItem>
-          <MenuItem onClick={handleCategoryChoose} value="2">
-            Logout
-          </MenuItem>
+          {categoryList.map((category: any) => {
+            return (
+              <MenuItem
+                className="px-4"
+                onClick={handleCategoryChoose}
+                key={category.categoryName}
+              >
+                {category.categoryName}
+              </MenuItem>
+            );
+          })}
         </Menu>
-        {/* <TextField
-          variant="outlined"
-          type="text"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          required
-        /> */}
       </div>
       <div>
         <label>Price:</label>

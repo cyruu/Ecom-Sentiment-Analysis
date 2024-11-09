@@ -20,9 +20,9 @@ const ProductSchema = new mongoose.Schema(
       required: true,
     },
     categoryId: {
-      // type: mongoose.Schema.Types.ObjectId,
-      type: String,
-      // ref: "Category", // This links to the Category model
+      type: mongoose.Schema.Types.ObjectId,
+      // type: String,
+      ref: "Category", // This links to the Category model
       required: true,
     },
     image: {

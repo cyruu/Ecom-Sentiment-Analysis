@@ -20,7 +20,7 @@ const CardListOneRow = () => {
             name: "Attack Shark Mouse",
             price: "2800",
             image:
-              "https://i5.walmartimages.com/asr/8de78d17-0283-49b3-a074-00720ca6ad0c.5b875553625c30a4416ad0545562a447.jpeg",
+              "https://5.imimg.com/data5/ANDROID/Default/2022/3/NF/LI/WK/114062344/product-jpeg-500x500.jpg",
           }}
         />
         <Card

@@ -11,6 +11,7 @@ import SideMenu from "./SideMenu";
 import { useSelector } from "react-redux";
 const Header = () => {
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
+
   //required here
   function handleBurgerclick() {
     const sidebar = document.querySelector(".sidebar");
@@ -61,8 +62,7 @@ const Header = () => {
                 U
               </Avatar>
               <p className="flex items-center poppins text-gray-500">
-                <span className="mr-1 ml-2">User</span>
-                <KeyboardArrowDownIcon sx={{ fontSize: "1.3rem" }} />
+                <span className="mr-1 ml-2">Hello, User</span>
               </p>
             </Link>
           ) : (
@@ -71,10 +71,10 @@ const Header = () => {
                 className="text-sm"
                 sx={{ height: "1.8rem", width: "1.8rem" }}
               >
-                U
+                {loggedInUser.username[0].toUpperCase()}
               </Avatar>
               <p className="flex items-center poppins text-gray-500">
-                <span className="mr-1 ml-2">User</span>
+                <span className="mr-1 ml-2">{loggedInUser.username}</span>
                 <KeyboardArrowDownIcon sx={{ fontSize: "1.3rem" }} />
               </p>
             </Link>

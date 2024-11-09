@@ -1,6 +1,7 @@
 "use server";
 import { dbconnect } from "@/helper/dbconnect";
 import Product from "@/models/ProductModel";
+import mongoose from "mongoose";
 import { NextRequest, NextResponse } from "next/server";
 dbconnect();
 export async function POST(request: NextRequest) {
@@ -10,7 +11,7 @@ export async function POST(request: NextRequest) {
       reqbody;
     const newProduct = new Product({
       productName,
-      categoryId,
+      categoryId: new mongoose.Types.ObjectId(String(categoryId)),
       price,
       image,
       stock,
@@ -23,7 +24,7 @@ export async function POST(request: NextRequest) {
       statusCode: 200,
     });
   } catch (error: any) {
-    console.log("its addproduct reoute", error.message);
+    console.log("its addproduct route", error.message);
     return NextResponse.json({
       msg: "Internal Server Error, addproductRoute",
       error: error.message,
