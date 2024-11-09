@@ -4,13 +4,17 @@ import Link from "next/link";
 import React from "react";
 import SearchIcon from "@mui/icons-material/Search";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { Avatar, Button } from "@mui/material";
+import { Avatar, Button, Menu, MenuItem } from "@mui/material";
+import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
+import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import SideMenu from "./SideMenu";
 import { useSelector } from "react-redux";
 const Header = () => {
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
 
   //required here
   function handleBurgerclick() {
@@ -26,6 +30,15 @@ const Header = () => {
     }
     body?.classList.add("overflow-hidden");
   }
+  // dropdown when loggedin
+  const handleCategoryButtonClick = (
+    event: React.MouseEvent<HTMLButtonElement>
+  ) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
   return (
     <>
       <nav className="flex h-[10vh] items-center justify-between px-[15px] py-[20px] sticky top-0 z-10 bg-white shadow-md">
@@ -52,7 +65,8 @@ const Header = () => {
           </button>
         </div>
 
-        <div className="w-56 flex bg-red-0 justify-start ">
+        <div className="w-72 flex bg-red-0 justify-start ">
+          {/* not logged in */}
           {!loggedInUser ? (
             <Link href="/login" className="flex items-center">
               <Avatar
@@ -66,18 +80,49 @@ const Header = () => {
               </p>
             </Link>
           ) : (
-            <Link href="/me" className="flex items-center">
-              <Avatar
-                className="text-sm"
-                sx={{ height: "1.8rem", width: "1.8rem" }}
+            <>
+              {/* logged in */}
+              <Button
+                className="text-black"
+                id="basic-button"
+                aria-controls={open ? "basic-menu" : undefined}
+                aria-haspopup="true"
+                aria-expanded={open ? "true" : undefined}
+                onClick={handleCategoryButtonClick}
               >
-                {loggedInUser.username[0].toUpperCase()}
-              </Avatar>
-              <p className="flex items-center poppins text-gray-500">
-                <span className="mr-1 ml-2">{loggedInUser.username}</span>
-                <KeyboardArrowDownIcon sx={{ fontSize: "1.3rem" }} />
-              </p>
-            </Link>
+                <Avatar
+                  className="text-sm"
+                  sx={{ height: "1.8rem", width: "1.8rem" }}
+                >
+                  {loggedInUser.username[0].toUpperCase()}
+                </Avatar>
+                <span className="mr-1 ml-2 text-gray-500">
+                  {loggedInUser.username}
+                </span>
+                <KeyboardArrowDownIcon
+                  sx={{ fontSize: "1.3rem", color: "gray" }}
+                />
+              </Button>
+              <Menu
+                className="mt-4"
+                id="basic-menu"
+                anchorEl={anchorEl}
+                open={open}
+                onClose={handleClose}
+                MenuListProps={{
+                  "aria-labelledby": "basic-button",
+                }}
+              >
+                <MenuItem className="px-4">
+                  <PersonOutlinedIcon />
+                  <p className="ml-1">Profile</p>
+                </MenuItem>
+                <MenuItem className="px-4 mt-2">
+                  <CategoryOutlinedIcon />
+                  <p className="ml-2">My Products</p>
+                </MenuItem>
+              </Menu>
+            </>
           )}
           <Link href="/cart" className="ml-8">
             <ShoppingBagOutlinedIcon sx={{ fontSize: "1.8rem" }} />
