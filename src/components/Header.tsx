@@ -8,7 +8,11 @@ import { Button } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import SideMenu from "./SideMenu";
+import { useSelector } from "react-redux";
+
 const Header = () => {
+  const cookieLoggedInUser = useSelector((state: any) => state.loggedInUser);
+
   function handleBurgerclick() {
     const sidebar = document.querySelector(".sidebar");
     const closeDiv = document.querySelector(".close-div");
@@ -49,9 +53,16 @@ const Header = () => {
         </div>
 
         <div className="w-56 flex bg-red-0 justify-start ">
-          <Link href="/">
-            <PersonOutlineIcon sx={{ fontSize: "1.8rem" }} />
-          </Link>
+          {cookieLoggedInUser ? (
+            <Link href="/userDetails">
+              <PersonOutlineIcon sx={{ fontSize: "1.8rem" }} />
+              {/* <p>{cookieLoggedInUser}</p> */}
+            </Link>
+          ) : (
+            <Link href="/login">
+              <PersonOutlineIcon sx={{ fontSize: "1.8rem" }} />
+            </Link>
+          )}
           <Link href="/cart" className="ml-8">
             <ShoppingBagOutlinedIcon sx={{ fontSize: "1.8rem" }} />
           </Link>
