@@ -8,7 +8,6 @@ import { ThemeProvider } from "@mui/material";
 import { theme } from "@/helper/theme";
 import Header from "@/components/Header";
 import SideMenu from "@/components/SideMenu";
-import "../css/product.css";
 import { Provider } from "react-redux";
 import { store } from "@/slices/store";
 export default function RootLayout({

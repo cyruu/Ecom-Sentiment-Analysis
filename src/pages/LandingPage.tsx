@@ -10,19 +10,24 @@ const LandingPage = () => {
       {/* landingImage */}
       <div className="landingImageConatiner relative rounded-xl mt-5 mb-7 overflow-hidden">
         <Image src={landingImage} alt="landingimage" />
-        <Button
-          variant="contained"
-          sx={{ background: "white", color: "black" }}
-          className="absolute ml-2 left-80 top-60"
-        >
-          Shop now
-          <KeyboardDoubleArrowRightIcon
-            sx={{ fontSize: "1rem", marginLeft: ".3rem" }}
-          />
-        </Button>
+        <a href="#cardListOneRowContainer1">
+          <Button
+            variant="contained"
+            sx={{ background: "white", color: "black" }}
+            className="absolute ml-2 left-80 top-60"
+          >
+            Shop now
+            <KeyboardDoubleArrowRightIcon
+              sx={{ fontSize: "1rem", marginLeft: ".3rem" }}
+            />
+          </Button>
+        </a>
       </div>
       {/* first card list */}
-      <div className="cardListOneRowContainer1 mb-7">
+      <div
+        id="cardListOneRowContainer1"
+        className="cardListOneRowContainer1 mb-7"
+      >
         <CardListOneRow />
       </div>
       {/* top products and ad grid */}

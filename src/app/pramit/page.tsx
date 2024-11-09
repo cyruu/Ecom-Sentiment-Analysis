@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect } from "react";
-import { removeSidebar, Product } from "@/index";
+import { removeSidebar, ProductDescription } from "@/index";
 import AdminProduct from "@/components/ProductForm";
 import ProductForm from "@/components/ProductForm";
 const page = () => {
@@ -9,8 +9,8 @@ const page = () => {
   }, []);
   return (
     <div>
-      <Product />
-      <ProductForm/>
+      <ProductDescription />
+      <ProductForm />
     </div>
   );
 };
