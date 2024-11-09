@@ -11,6 +11,10 @@
 .valofont {
   font-family: "VALORANT", sans-serif;
 }
+html{
+scroll-padding-top: 12vh;
+  scroll-behavior: smooth;
+}
 * {
   margin: 0;
   padding: 0;

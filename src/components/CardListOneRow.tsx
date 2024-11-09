@@ -1,6 +1,13 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Card } from "@/index";
 const CardListOneRow = () => {
+  const [bestProducts, setbestProducts] = useState([]);
+  async function getBestProducts(){
+    const {data}= await axios.GET(`${process.env.N}`)
+  } 
+  useEffect(()=>{
+    getBestProducts();
+  },[]);
   return (
     <div className="cardListOneRow p-5 pb-10 rounded-xl flex flex-col w-full bg-white shadow-md">
       <p className="cardListTitle text-xl mb-3 poppins font-light">
