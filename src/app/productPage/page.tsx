@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Product } from "@/index";
+import { products } from "@/index";
+import Product from "@/models/ProductModel";
 
 const ProductPage = () => {
   const [product, setProduct] = useState<any>(null);

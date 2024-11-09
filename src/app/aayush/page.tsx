@@ -1,30 +1,59 @@
 "use client";
-import React, { useEffect } from "react";
+
+import React, { useEffect, useState } from "react";
 import { Card, removeSidebar } from "@/index";
+import { useForm } from "react-hook-form";
+import axios from "axios";
 const page = () => {
+  const [image, setImage] = useState<any>(null);
+  const { register, handleSubmit, formState } = useForm();
+
   useEffect(() => {
     removeSidebar();
   }, []);
+
+  const handleImageChange = (e: any) => {
+    const file = e.target.files[0];
+    setImage(file);
+    console.log(file);
+  };
+
+  const submit = async (data: any) => {
+    const formData = new FormData();
+
+    // // Append the file
+    formData.append("Image", image);
+
+    const res = await axios.post(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/test`,
+      formData,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      }
+    );
+  };
+
   return (
     <div>
-      <div className="ml-10 mt-10  flex bg-red-200">
-        <Card
-          product={{
-            name: "Watch",
-            price: "1300",
-            image:
-              "https://www.titannepal.com/cdn/shop/files/2648WM04.jpg?v=1716471937",
-          }}
+      <form onSubmit={handleSubmit(submit)}>
+        <input
+          {...register("Image", {
+            required: {
+              value: true,
+              message: "Image is required",
+            },
+          })}
+          type="file"
+          name="Image"
+          id="fileupload"
+          accept=".jpeg, .png, .jpg"
+          // className="hidden"
+          onChange={handleImageChange}
         />
-        <Card
-          product={{
-            name: "Attack Shark Mouse",
-            price: "2800",
-            image:
-              "https://i5.walmartimages.com/asr/8de78d17-0283-49b3-a074-00720ca6ad0c.5b875553625c30a4416ad0545562a447.jpeg",
-          }}
-        />
-      </div>
+        <button type="submit">submit</button>
+      </form>
     </div>
   );
 };
