@@ -10,7 +10,7 @@ const page = () => {
   return (
     <div>
       <ProductDescription />
-      <ProductForm/>
+      <ProductForm />
     </div>
   );
 };

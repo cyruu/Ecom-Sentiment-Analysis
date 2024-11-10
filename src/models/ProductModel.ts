@@ -35,6 +35,12 @@ const ProductSchema = new mongoose.Schema(
         ref: "Review", // This links to the Review model
       },
     ],
+    status:
+      {
+        type:String,
+        default:"none"
+      }
+    
   },
   { timestamps: true }
 );
