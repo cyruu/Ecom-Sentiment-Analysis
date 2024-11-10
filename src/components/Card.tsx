@@ -8,15 +8,15 @@ const Card = ({ product }: any) => {
     sessionStorage.setItem("product", JSON.stringify(product));
   };
   return (
-    <Link href="/productPage">
+    <Link href="/productPage/">
       <div
         onClick={handleClick}
-        className="w-[250px] p-3 h-max  bg-white cursor-pointer rounded-lg hover:shadow-md transition-all ease duration-300"
+        className="w-[250px] p-3 h-max  bg-white cursor-pointer rounded-lg hover:shadow-md transition-all ease duration-300 "
       >
         {/* image container */}
-        <div className="imageContainer bg-gray-200 rounded-lg overflow-hidden w-full">
+        <div className="imageContainer bg-gray-200 rounded-lg  overflow-hidden w-full ">
           <img
-            className="w-[200px] h-[220px] m-auto object-contain  mix-blend-multiply"
+            className="w-[200px] h-[220px] m-auto object-contain mix-blend-multiply filter "
             src={product.image}
             alt={product.productName}
           />
@@ -24,7 +24,7 @@ const Card = ({ product }: any) => {
         {/* product name price */}
         <div className="details mt-3 flex justify-between items-center w-full poppin text-sm">
           <p className="font-light">{product.productName}</p>
-          <p className=" w-[75px]">Rs. {product.price}</p>
+          <p className=" w-[75px] flex justify-end">Rs. {product.price}</p>
         </div>
       </div>
     </Link>

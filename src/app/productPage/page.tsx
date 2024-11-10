@@ -9,8 +9,11 @@ const ProductPage = () => {
   useEffect(() => {
     // Retrieve product data from sessionStorage
     const productData = sessionStorage.getItem("product");
+    console.log(productData);
+
     if (productData) {
       setProduct(JSON.parse(productData)); // Parse it back to an object
+      console.log("hello");
     }
   }, []);
 
