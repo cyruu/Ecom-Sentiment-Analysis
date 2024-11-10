@@ -7,7 +7,7 @@ const CardListOneRow = () => {
     const { data } = await axios.get(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/gridproducts`
     );
-    console.log(data);
+    // console.log(data);
 
     setgridProducts(data.gridProductsList);
   }

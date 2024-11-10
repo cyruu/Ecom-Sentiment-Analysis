@@ -1,7 +1,7 @@
 "use client";
 import Card from "@/components/Card";
 import axios from "axios";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { products } from "../products/products.js";
 import { Button } from "@mui/material";
 import SideMenu from "@/components/SideMenu";
@@ -20,6 +20,15 @@ export default function Home() {
   //   setSentiment(data.sentiment);
   //   setLoading(false);
   // }
+  async function getCachedData() {
+    const { data: resData } = await axios.get(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/testredis`
+    );
+    // console.log(resData);
+  }
+  useEffect(() => {
+    getCachedData();
+  }, []);
   return (
     <>
       <LandingPage />

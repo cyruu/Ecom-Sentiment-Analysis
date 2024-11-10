@@ -1,15 +1,33 @@
-
-
 "use server";
 import { dbconnect } from "@/helper/dbconnect";
+import redis from "@/helper/redis";
 import Category from "@/models/CategoryModel";
 import Product from "@/models/ProductModel";
 import { NextResponse } from "next/server";
 dbconnect();
 export async function GET() {
   try {
-    const bestProductsList = await Product.find({status:"trending"});
+    let bestProductsList: any = await redis.get("bestProductList");
     if (bestProductsList) {
+      return NextResponse.json({
+        msg: "Redis Category list found",
+        bestProductsList: JSON.parse(bestProductsList),
+        statusCode: 200,
+      });
+    }
+    bestProductsList = await Product.find({ status: "trending" });
+    // await new Promise((res, rej) => {
+    //   setTimeout(() => {
+    //     res("ok");
+    //   }, 10000);
+    // });
+    if (bestProductsList) {
+      await redis.set(
+        "bestProductsList",
+        JSON.stringify(bestProductsList),
+        "EX",
+        5
+      );
       return NextResponse.json({
         msg: "Category list found",
         bestProductsList,

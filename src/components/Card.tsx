@@ -22,7 +22,7 @@ const Card = ({ product }: any) => {
           />
         </div>
         {/* product name price */}
-        <div className="details mt-3 flex justify-between items-center w-full poppin text-sm">
+        <div className="details mt-3 flex justify-between items-start w-full poppin text-sm">
           <p className="font-light">{product.productName}</p>
           <p className=" w-[75px] flex justify-end">Rs. {product.price}</p>
         </div>
