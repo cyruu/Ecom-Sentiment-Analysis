@@ -1,16 +1,24 @@
+"use client";
 import Link from "next/link";
-import { useRouter } from "next/router";
-import React from "react";
+import { useRouter } from "next/navigation";
+import React, { useState } from "react";
 
 const Card = ({ product }: any) => {
-  const handleClick = () => {
-    // Save the product data as a string in sessionStorage
-    sessionStorage.setItem("product", JSON.stringify(product));
-  };
+  const pid = product._id;
+  // const router = useRouter();
+
+  // const handleClick = () => {
+  //   // console.log(product);
+
+  //   // Save the product data as a string in sessionStorage
+  //   sessionStorage.setItem("productSent", JSON.stringify(product));
+
+  //   router.push("/productPage");
+  // };
   return (
-    <Link href="/productPage/">
+    <Link href={`/productPage/${pid}`}>
       <div
-        onClick={handleClick}
+        // onClick={handleClick}
         className="w-[250px] p-3 h-max  bg-white cursor-pointer rounded-lg hover:shadow-md transition-all ease duration-300 "
       >
         {/* image container */}
