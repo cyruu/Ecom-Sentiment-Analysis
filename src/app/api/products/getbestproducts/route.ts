@@ -1,5 +1,4 @@
 
-
 "use server";
 import { dbconnect } from "@/helper/dbconnect";
 import Category from "@/models/CategoryModel";
@@ -11,7 +10,7 @@ export async function GET() {
     const bestProductsList = await Product.find({status:"trending"});
     if (bestProductsList) {
       return NextResponse.json({
-        msg: "Category list found",
+        msg: "best Product list found",
         bestProductsList,
         statusCode: 200,
       });

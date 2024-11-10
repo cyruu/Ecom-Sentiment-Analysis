@@ -4,7 +4,7 @@ import axios from "axios";
 const CardListOneRow = () => {
   const [bestProducts, setbestProducts] = useState([]);
   async function getBestProducts() {
-    const { data } = await axios.get(
+    const {data} = await axios.get(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/getbestproducts`
     );
     console.log(data);
