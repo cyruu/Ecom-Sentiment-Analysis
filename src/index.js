@@ -1,7 +1,6 @@
 import Header from "@/components/Header";
 import SideMenu from "@/components/SideMenu";
 import Card from "./components/Card";
-import Cart from "@/components/Cart";
 import Cartitem from "@/components/Cartitem";
 import Plusminus from "@/components/Plusminus";
 import Cartbill from "@/components/Cartbill";
@@ -31,7 +30,6 @@ export {
   ProductForm,
   Cartbill,
   SummaryCart,
-  Cart,
   Cartitem,
   ContactInformation,
   OrderSummary,

@@ -9,6 +9,8 @@ import { ToastContainer } from "react-toastify";
 
 const ProductDescription = ({ product }: any) => {
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
+  // console.log(loggedInUser.userId);
+
   async function handleCart() {
     const { data: resData }: any = await axios.post(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/addtocart`,

@@ -1,17 +1,17 @@
 "use client";
 import React, { useState } from "react";
 
-const Plusminus = () => {
-  const [quantity, setQuantity] = useState(1);
+const Plusminus = ({ quan }: { quan: any }) => {
+  const [quantity, setQuantity] = useState(quan);
 
   const increaseQuantity = () => {
     if (quantity != 10) {
-      setQuantity((prevQuantity) => prevQuantity + 1);
+      setQuantity(quantity + 1);
     }
   };
 
   const decreaseQuantity = () => {
-    setQuantity((prevQuantity) => Math.max(prevQuantity - 1, 1));
+    setQuantity(Math.max(quantity - 1, 1));
   };
   return (
     <div className="flex items-center space-x-2 bg-gray-50 border hover:bg-gray-100  rounded ">
