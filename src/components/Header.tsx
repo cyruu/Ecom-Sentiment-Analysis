@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 
-import React from "react";
+import React, { useEffect } from "react";
 import SearchIcon from "@mui/icons-material/Search";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { Avatar, Button, Menu, MenuItem } from "@mui/material";
@@ -9,13 +9,23 @@ import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
+import { useDispatch } from "react-redux";
+
 import SideMenu from "./SideMenu";
 import { useSelector } from "react-redux";
+import { usePathname } from "next/navigation";
+import { getCookieUser } from "@/slices/appslice";
+import { ThunkDispatch } from "@reduxjs/toolkit";
 const Header = () => {
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const dis = useDispatch<ThunkDispatch<any, any, any>>();
+  const path = usePathname();
 
+  useEffect(() => {
+    dis(getCookieUser());
+  }, [path]);
   //required here
   function handleBurgerclick() {
     const sidebar = document.querySelector(".sidebar");

@@ -1,8 +1,24 @@
 import React from "react";
 import axios from "axios";
 import { products } from "@/products/products";
+import { useSelector } from "react-redux";
+import { useRouter } from "next/navigation";
 
 const ProductDescription = ({ product }: any) => {
+  const route = useRouter();
+  const loggedInUser = useSelector((state: any) => state.loggedInUser);
+  async function handleCart() {
+    // if (!loggedInUser) {
+    //   route.push("/login");
+    //   return;
+    // }
+    console.log(loggedInUser);
+
+    // const { data: resData } = await axios.post(
+    //   `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/addtocart`,
+    //   { product, userid: loggedInUser.userId }
+    // );
+  }
   return (
     <div>
       <div className="flex items-center w-[1000px] border rounded-lg shadow-md bg-white mx-auto my-10">
@@ -19,7 +35,10 @@ const ProductDescription = ({ product }: any) => {
             Rs. {product.price}
           </p>
           <p className="text-lg text-[#666] my-2 mb-6">{product.description}</p>
-          <button className="inline-block py-2 px-4 bg-[#3498db] text-white border-none rounded-md cursor-pointer text-base transition-colors duration-300 hover:bg-[#2980b9]">
+          <button
+            onClick={handleCart}
+            className="inline-block py-2 px-4 bg-[#3498db] text-white border-none rounded-md cursor-pointer text-base transition-colors duration-300 hover:bg-[#2980b9]"
+          >
             Add to Cart
           </button>
         </div>
