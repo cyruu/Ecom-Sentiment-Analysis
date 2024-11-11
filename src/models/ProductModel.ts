@@ -39,10 +39,6 @@ const ProductSchema = new mongoose.Schema(
       type: String,
       default: "none",
     },
-    favorite: {
-      type: Boolean,
-      default: false,
-    },
   },
   { timestamps: true }
 );
