@@ -11,6 +11,7 @@ import SummaryCart from "./components/SummaryCart";
 import ProductDescription from "./components/ProductDescription";
 import CardListOneRow from "./components/CardListOneRow";
 import ProductForm from "./components/ProductForm";
+import ProductReviews from "./components/ProductReviews";
 //array
 import { products } from "@/products/products";
 // functions
@@ -20,6 +21,7 @@ import { notify } from "./helper/notify";
 export {
   Header,
   ProductDescription,
+  ProductReviews,
   SideMenu,
   CardListOneRow,
   Plusminus,
