@@ -17,6 +17,7 @@ import { useSelector } from "react-redux";
 import { usePathname } from "next/navigation";
 import { getCookieUser } from "@/slices/appslice";
 import { ThunkDispatch } from "@reduxjs/toolkit";
+import SearchInput from "./SearchInput";
 const Header = () => {
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
@@ -63,7 +64,8 @@ const Header = () => {
           </Link>
         </div>
 
-        <div className="border rounded-lg overflow-hidden">
+        <SearchInput/>
+        {/* <div className="border rounded-lg overflow-hidden">
           <input
             type="text"
             placeholder="Search"
@@ -74,7 +76,7 @@ const Header = () => {
           <button type="submit" className="p-1 bg-gray-100 hover:bg-gray-200 ">
             <SearchIcon />
           </button>
-        </div>
+        </div> */}
 
         <div className="w-72 flex bg-red-0 justify-start ">
           {/* not logged in */}
