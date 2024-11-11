@@ -74,6 +74,7 @@ const Login = () => {
           id="standard-basic"
           label="Password"
           variant="standard"
+          type="password"
           color={errors.password ? "error" : "primary"}
           {...register("password", {
             pattern: {
