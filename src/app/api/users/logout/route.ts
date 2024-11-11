@@ -1,7 +1,9 @@
+import redis from "@/helper/redis";
 import { NextResponse } from "next/server";
 
 export async function GET() {
   try {
+    await redis.del("jwtTokenData");
     const response = NextResponse.json({
       msg: "Logout Successful",
       statusCode: 200,
