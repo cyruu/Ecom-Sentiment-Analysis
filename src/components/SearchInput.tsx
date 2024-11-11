@@ -13,7 +13,7 @@ const SearchInput = () => {
         
         router.push(`/search?q=${encodedSearchQuery}`);
 
-        console.log("current query", encodedSearchQuery);
+        // console.log("current query", encodedSearchQuery);
 
     }
   return (
