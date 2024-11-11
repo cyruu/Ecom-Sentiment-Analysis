@@ -3,25 +3,7 @@ import { getTokenData } from "@/helper/getTokenData";
 import jwt from "jsonwebtoken";
 // import User from "@/app/model/UserModel";
 import { cookies } from "next/headers";
-// import { checkCookie } from "@/app/helpers/checkCookie";
-// import { getJwtDataFromCookieToken } from "@/app/helpers/getJwtDataFromCookieToken";
-//test
-function getJwtDataFromCookieToken(request: NextRequest) {
-  try {
-    const cookieStore = cookies();
-    const cookieToken = cookieStore.get("loginToken")?.value || "";
-
-    const jwtTokenData = jwt.verify(cookieToken, process.env.JWT_SECRET_KEY!);
-
-    if (jwtTokenData) {
-      return jwtTokenData;
-    }
-
-    return null;
-  } catch (error: any) {
-    throw new Error(error.message);
-  }
-}
+import redis from "@/helper/redis";
 
 //main
 export async function GET(request: NextRequest) {
@@ -33,12 +15,30 @@ export async function GET(request: NextRequest) {
     //   username: "cyrus",
     //   email: "cyruz.mhr09@gmail.com",
     // };
+
+    // first check jwtTokenData in redis
+    const jwtTokenData = await redis.get("jwtTokenData");
+    if (jwtTokenData) {
+      return NextResponse.json({
+        msg: "Redis User available",
+        statusCode: 200,
+        // cookieToken,
+        jwtTokenData: JSON.parse(jwtTokenData),
+      });
+    }
     const cookieToken = request.cookies.get("loginToken")?.value || "";
+
     if (cookieToken) {
+      // extract jwtTokenData from cookieToken
       const jwtTokenData = jwt.verify(cookieToken, process.env.JWT_SECRET_KEY!);
       if (jwtTokenData) {
-        // extract jwtTokenData from cookieToken
-
+        // add jwtTokenData to redis
+        await redis.set(
+          "jwtTokenData",
+          JSON.stringify(jwtTokenData),
+          "EX",
+          60 * 60
+        );
         return NextResponse.json({
           msg: "User available",
           statusCode: 200,

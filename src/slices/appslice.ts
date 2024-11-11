@@ -1,4 +1,5 @@
-    import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import redis from "@/helper/redis";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
 // async thunk not used
@@ -7,8 +8,10 @@ export const getCookieUser = createAsyncThunk(
   async (thunkAPI) => {
     console.log("thunk start");
 
-    const response = await axios.get("api/users/getuser");
-    console.log("thunk resp", response);
+    const response = await axios.get(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/users/getuser`
+    );
+    console.log("thunk resp", response.data);
 
     if (response.data.statusCode == 200) {
       return response.data.jwtTokenData;

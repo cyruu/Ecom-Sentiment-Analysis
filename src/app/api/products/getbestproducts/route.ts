@@ -24,9 +24,9 @@ export async function GET() {
     if (bestProductsList) {
       await redis.set(
         "bestProductsList",
-        JSON.stringify(bestProductsList)
-        // "EX",
-        // 5
+        JSON.stringify(bestProductsList),
+        "EX",
+        60
       );
       return NextResponse.json({
         msg: "Category list found",

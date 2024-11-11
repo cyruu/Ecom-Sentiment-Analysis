@@ -1,8 +1,11 @@
 import React from "react";
 import axios from "axios";
 import { products } from "@/products/products";
+import { useSelector } from "react-redux";
+import Link from "next/link";
 
 const ProductDescription = ({ product }: any) => {
+  const loggedInUser = useSelector((state: any) => state.loggedInUser);
   return (
     <div>
       <div className="flex items-center w-[1000px] border rounded-lg shadow-md bg-white mx-auto my-10">
@@ -19,9 +22,17 @@ const ProductDescription = ({ product }: any) => {
             Rs. {product.price}
           </p>
           <p className="text-lg text-[#666] my-2 mb-6">{product.description}</p>
-          <button className="inline-block py-2 px-4 bg-[#3498db] text-white border-none rounded-md cursor-pointer text-base transition-colors duration-300 hover:bg-[#2980b9]">
-            Add to Cart
-          </button>
+          {!loggedInUser ? (
+            <Link href="/login">
+              <button className="inline-block py-2 px-4 bg-[#3498db] text-white border-none rounded-md cursor-pointer text-base transition-colors duration-300 hover:bg-[#2980b9]">
+                Add to Cart
+              </button>
+            </Link>
+          ) : (
+            <button className="inline-block py-2 px-4 bg-[#3498db] text-white border-none rounded-md cursor-pointer text-base transition-colors duration-300 hover:bg-[#2980b9]">
+              Add to Cart
+            </button>
+          )}
         </div>
       </div>
     </div>

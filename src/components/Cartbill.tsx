@@ -22,10 +22,7 @@ const Cartbill = () => {
         <p className="poppins">Rs. 2010.0</p>
       </div>
       <Link href="/checkout">
-        <Button
-          variant="contained"
-          className="w-[300px] mx-8  mt-5 bg-gray-400 poppins hover:scale-105 hover:bg-gray-500 transition ease-in duration-150"
-        >
+        <Button variant="contained" className="w-full mt-6">
           Checkout
         </Button>
       </Link>
