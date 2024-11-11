@@ -15,7 +15,7 @@ import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThunkDispatch } from "@reduxjs/toolkit";
-import { getCookieUser } from "@/slices/appslice";
+import { getCookieUser, setLoggedInUser } from "@/slices/appslice";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { notify, removeSidebar } from "@/index";
@@ -69,6 +69,7 @@ const SideMenu = () => {
   useEffect(() => {
     dis(getCookieUser());
   }, [path]);
+  // range
   useEffect(() => {
     const timer = setTimeout(() => {
       setSearchRangeValues([rangeValues[0], rangeValues[1]]);
