@@ -1,40 +1,32 @@
 import mongoose from "mongoose";
-import ProductModel from "./ProductModel";
 
-// Define the Product Schema
-const CartModel = new mongoose.Schema(
+const CartSchema = new mongoose.Schema(
   {
-    userid:{
-        type: mongoose.Schema.Types.ObjectId,
-        ref:"User",
-        requires:true,
+    userid: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
     },
-    cartProducts: [
-      {
-        cartProduct:{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Product", // This links to the Review model
-      },
-      quantity:{
-        type:Number,
-        default:1,
-      }
-      }
-      
-    ],
-    //  items: [ProductModel],
-    totalPrice: {
-        type: Number,
-        required: true,
-        default: 0
+    productName: {
+      type: String,
+      required: true,
     },
-   
-    
-},
-{ timestamps: true }
+    price: {
+      type: Number,
+      required: true,
+    },
+    quantity: {
+      type: Number,
+      default: 1,
+    },
+    image: {
+      type: String,
+      required: true,
+    },
+  },
+  { timestamps: true }
 );
 
-const Cart =
-  mongoose.models.Product || mongoose.model("Product", CartModel);
+const Cart = mongoose.models.Cart || mongoose.model("Cart", CartSchema);
 
 export default Cart;
