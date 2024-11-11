@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Card } from "@/index";
 import axios from "axios";
-import { Skeleton } from "@mui/material";
-import CardSkeleton from "./CardSkeleton";
+import { CardSkeleton } from "@/index";
 const CardListOneRow = () => {
   let bestProductCount = [1, 2, 3, 4, 5];
   const [bestProducts, setbestProducts] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   async function getBestProducts() {
     setLoading(true);
     const { data } = await axios.get(

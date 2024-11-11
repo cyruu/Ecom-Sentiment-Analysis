@@ -12,8 +12,10 @@ import CardListOneRow from "./components/CardListOneRow";
 import ProductForm from "./components/ProductForm";
 import ProductReviews from "./components/ProductReviews";
 import SingleProductReview from "./components/SingleProductReview";
+//skeleton
+import CardSkeleton from "./components/CardSkeleton";
+import ProductDetailSkeleton from "./components/ProductDetailSkeleton";
 //array
-
 import { products } from "@/products/products";
 // functions
 import { removeSidebar } from "./helper/removeSidebar";
@@ -33,8 +35,13 @@ export {
   Cartitem,
   ContactInformation,
   OrderSummary,
+  Card,
+  //skeleton
+  CardSkeleton,
+  ProductDetailSkeleton,
+  //functions
   removeSidebar,
   notify,
-  Card,
+  //array
   products,
 };

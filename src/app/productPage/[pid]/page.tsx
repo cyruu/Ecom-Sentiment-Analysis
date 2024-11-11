@@ -7,9 +7,10 @@ import React, { useEffect, useState } from "react";
 
 const page = ({ params }: any) => {
   const pid = params.pid; //get id from url
-
+  const [loading, setLoading] = useState(true);
   const [thisProduct, setthisProduct] = useState({});
   async function getthisProduct() {
+    setLoading(true);
     const { data } = await axios.post(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/thisproduct`,
       { pid }
@@ -17,13 +18,14 @@ const page = ({ params }: any) => {
     console.log(data);
 
     setthisProduct(data.thisproduct[0]);
+    setLoading(false);
   }
   useEffect(() => {
     getthisProduct();
   }, []);
   return (
-    <div className="">
-      <ProductDescription product={thisProduct} />
+    <div className="px-40">
+      <ProductDescription product={thisProduct} loading={loading} />
       <ProductReviews />
     </div>
   );

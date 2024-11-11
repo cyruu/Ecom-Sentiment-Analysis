@@ -1,16 +1,22 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import axios from "axios";
 import { products } from "@/products/products";
 import { useSelector } from "react-redux";
 import Link from "next/link";
 import { notify } from "@/helper/notify";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+import BookmarkAddedIcon from "@mui/icons-material/BookmarkAdded";
+import BookmarkAddIcon from "@mui/icons-material/BookmarkAdd";
 import { ToastContainer } from "react-toastify";
-
-const ProductDescription = ({ product }: any) => {
+import { Button, Skeleton } from "@mui/material";
+import { ProductDetailSkeleton } from "@/index";
+const ProductDescription = ({ product, loading }: any) => {
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
-  // console.log(loggedInUser.userId);
-
+  //handle favorite
+  function handleFavorite(e: any) {
+    notify("Added to Favorites", 200);
+  }
   async function handleCart() {
     const { data: resData }: any = await axios.post(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/addtocart`,
@@ -22,48 +28,84 @@ const ProductDescription = ({ product }: any) => {
     notify(resData.msg, resData.statusCode);
     console.log(resData);
   }
+
   return (
-    <div>
+    <div className="min-h-[90vh] flex flex-col items-center">
       <ToastContainer />
-      <div className="flex items-center w-[1000px] border rounded-lg shadow-md bg-white mx-auto my-10">
-        <div className="imageContainer bg-gray-200 rounded-lg  overflow-hidden w-[400px] m-5">
-          <img
-            className="w-[380px] h-[380px] m-auto object-contain mix-blend-multiply filter "
-            src={product.image}
-            alt={product.productName}
-          />
+      {/* <ProductPageSkeleton /> */}
+      <div className="flex items-start w-full h-[550px] rounded-lg shadow-md bg-white mx-auto my-10">
+        <div className="imageContainer  rounded-lg  overflow-hidden w-[400px] m-5">
+          {loading ? (
+            <Skeleton
+              variant="rectangular"
+              height={380}
+              width={380}
+              className="rounded-lg mt-5"
+            />
+          ) : (
+            <img
+              className="w-[380px] h-[380px] m-auto object-contain"
+              src={product.image}
+              alt={product.productName}
+            />
+          )}
         </div>
-        <div className="p-6 flex-1 flex-wrap">
-          <div className="name-review">
-            <h3 className="text-4xl font-bold text-[#333] m-0">
+        {loading ? (
+          <ProductDetailSkeleton />
+        ) : (
+          <div className="detailcontainer h-full p-10 pr-20 flex  flex-col items-start flex-1 flex-wrap">
+            <h3 className="text-4xl font-bold text-[#333] mr-4 mb-4">
               {product.productName}
             </h3>
+
+            {/* review */}
+
+            <p className="text-sm text-[#666] my-2 mb-6 flex-1">
+              {product.description}
+            </p>
             <div className="review-count-bar mb-1 w-[400px] h-[5px] rounded-lg bg-gray-200 overflow-hidden flex">
               <div className="positive-bg h-full  w-[60%] bg-green-400"></div>
               <div className="positive-bg h-full  w-[40%] bg-red-400"></div>
             </div>
+            <p className="text-xl my-2 font-medium">Rs. {product.price}</p>
+            <div className="buttons w-full mt-5">
+              {!loggedInUser ? (
+                <>
+                  <Link href="/login">
+                    <Button
+                      onClick={handleCart}
+                      variant="contained"
+                      color="primary"
+                      className="w-[40%] rounded-full"
+                    >
+                      <ShoppingCartOutlinedIcon className="mr-2 text-md" />
+                      <p className="text-lg">Add to Cart</p>
+                    </Button>
+                  </Link>
+                </>
+              ) : (
+                <Button
+                  onClick={handleCart}
+                  variant="contained"
+                  color="primary"
+                  className="w-[40%] rounded-full "
+                >
+                  <ShoppingCartOutlinedIcon className="mr-2 text-md" />
+                  <p className="text-lg">Add to Cart</p>
+                </Button>
+              )}
+              <Button
+                variant="contained"
+                color="success"
+                onClick={handleFavorite}
+                className="w-[40%] rounded-full ml-7"
+              >
+                <BookmarkAddIcon className="mr-2 text-md" />
+                <p className="text-lg">Add to Favorites</p>
+              </Button>
+            </div>
           </div>
-
-          <p className="text-xl font-bold my-2">Rs. {product.price}</p>
-
-          {/* review */}
-
-          <p className="text-lg text-[#666] my-2 mb-6">{product.description}</p>
-          {!loggedInUser ? (
-            <Link href="/login">
-              <button className="inline-block py-2 px-4 bg-[#3498db] text-white border-none rounded-md cursor-pointer text-base transition-colors duration-300 hover:bg-[#2980b9]">
-                Add to Cart
-              </button>
-            </Link>
-          ) : (
-            <button
-              onClick={handleCart}
-              className="inline-block py-2 px-4 bg-[#3498db] text-white border-none rounded-md cursor-pointer text-base transition-colors duration-300 hover:bg-[#2980b9]"
-            >
-              Add to Cart
-            </button>
-          )}
-        </div>
+        )}
       </div>
     </div>
   );
