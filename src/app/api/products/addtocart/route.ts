@@ -2,28 +2,36 @@
 import { dbconnect } from "@/helper/dbconnect";
 import Cart from "@/models/CartModel";
 import User from "@/models/UserModel";
+import mongoose from "mongoose";
 import { NextRequest, NextResponse } from "next/server";
 dbconnect();
 export async function POST(request: NextRequest) {
   const reqbody = await request.json();
-    console.log(reqbody);
-    
-    return NextResponse.json({msg:"heloo"})
-  //   console.log(reqbody);
-//   const ProductExists = await Cart.findOne({  });
-//   if (userExists) {
-//     return NextResponse.json({ msg: "user already Exists", statusCode: 204 });
-//   }
+  const{ product,userId}=reqbody;
+  const {productName,price,image}=product;
 
-//   const newCartProduct = new Cart({
-//     userid: username,
-//     email,
-//     password: hashedPassword,
-//   });
-//   const savedUser = await newUser.save();
-//   return NextResponse.json({
-//     msg: "new user Created",
-//     savedUser,
-//     statusCode: 200,
-//   });
+    const alreadyInCart = await Cart.findOne({userid:new mongoose.Types.ObjectId(userId),productName:productName})
+    // console.log(alreadyInCart);
+    
+  if(alreadyInCart){
+    return NextResponse.json({
+    msg: "Product Already in Cart",
+    statusCode: 200,
+  });
+  }
+  console.log(price);
+  console.log(image);
+  console.log(productName);
+  
+  const newCartProduct = new Cart({
+    userid: new mongoose.Types.ObjectId(String(userId)),
+    productName,
+    price,
+    image,
+  });
+  const savedCart = await newCartProduct.save();
+  return NextResponse.json({
+    msg: "Product Added to Cart",
+    statusCode: 200,
+  });
 }

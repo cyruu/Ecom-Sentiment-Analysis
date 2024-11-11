@@ -1,13 +1,28 @@
+"use client";
 import React from "react";
 import axios from "axios";
 import { products } from "@/products/products";
 import { useSelector } from "react-redux";
 import Link from "next/link";
+import { notify } from "@/helper/notify";
+import { ToastContainer } from "react-toastify";
 
 const ProductDescription = ({ product }: any) => {
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
+  async function handleCart() {
+    const { data: resData }: any = await axios.post(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/addtocart`,
+      {
+        product,
+        userId: loggedInUser.userId,
+      }
+    );
+    notify(resData.msg, resData.statusCode);
+    console.log(resData);
+  }
   return (
     <div>
+      <ToastContainer />
       <div className="flex items-center w-[1000px] border rounded-lg shadow-md bg-white mx-auto my-10">
         <div className="imageContainer bg-gray-200 rounded-lg  overflow-hidden w-[400px] m-5">
           <img
@@ -39,7 +54,10 @@ const ProductDescription = ({ product }: any) => {
               </button>
             </Link>
           ) : (
-            <button className="inline-block py-2 px-4 bg-[#3498db] text-white border-none rounded-md cursor-pointer text-base transition-colors duration-300 hover:bg-[#2980b9]">
+            <button
+              onClick={handleCart}
+              className="inline-block py-2 px-4 bg-[#3498db] text-white border-none rounded-md cursor-pointer text-base transition-colors duration-300 hover:bg-[#2980b9]"
+            >
               Add to Cart
             </button>
           )}
