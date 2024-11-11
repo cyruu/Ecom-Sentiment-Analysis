@@ -7,7 +7,6 @@ import { NextResponse } from "next/server";
 dbconnect();
 export async function GET() {
   try {
-    
     let bestProductsList: any = await redis.get("bestProductsList");
     if (bestProductsList) {
       return NextResponse.json({
@@ -25,8 +24,9 @@ export async function GET() {
     if (bestProductsList) {
       await redis.set(
         "bestProductsList",
-        JSON.stringify(bestProductsList)
-        
+        JSON.stringify(bestProductsList),
+        "EX",
+        60
       );
       return NextResponse.json({
         msg: "Category list found",
