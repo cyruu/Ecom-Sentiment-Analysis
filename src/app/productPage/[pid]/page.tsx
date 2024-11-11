@@ -22,7 +22,7 @@ const page = ({ params }: any) => {
     getthisProduct();
   }, []);
   return (
-    <div>
+    <div className="">
       <ProductDescription product={thisProduct} />
       <ProductReviews />
     </div>

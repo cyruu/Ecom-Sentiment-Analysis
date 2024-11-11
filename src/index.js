@@ -12,7 +12,9 @@ import ProductDescription from "./components/ProductDescription";
 import CardListOneRow from "./components/CardListOneRow";
 import ProductForm from "./components/ProductForm";
 import ProductReviews from "./components/ProductReviews";
+import SingleProductReview from "./components/SingleProductReview";
 //array
+
 import { products } from "@/products/products";
 // functions
 import { removeSidebar } from "./helper/removeSidebar";
@@ -20,6 +22,7 @@ import { notify } from "./helper/notify";
 
 export {
   Header,
+  SingleProductReview,
   ProductDescription,
   ProductReviews,
   SideMenu,
