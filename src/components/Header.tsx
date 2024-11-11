@@ -9,6 +9,7 @@ import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
+import BookmarkBorderOutlinedIcon from "@mui/icons-material/BookmarkBorderOutlined";
 import { useDispatch } from "react-redux";
 
 import SideMenu from "./SideMenu";
@@ -57,9 +58,9 @@ const Header = () => {
             <MenuIcon sx={{ cursor: "pointer", color: "black" }} />
           </Button>
 
-          <a href="/" className="valofont font-medium text-[1.5rem] ml-20">
+          <Link href="/" className="valofont font-medium text-[1.5rem] ml-20">
             PAC.ify
-          </a>
+          </Link>
         </div>
 
         <div className="border rounded-lg overflow-hidden">
@@ -130,6 +131,10 @@ const Header = () => {
                 <MenuItem className="px-4 mt-2">
                   <CategoryOutlinedIcon />
                   <p className="ml-2">My Products</p>
+                </MenuItem>
+                <MenuItem className="px-4 mt-2">
+                  <BookmarkBorderOutlinedIcon />
+                  <p className="ml-2">Favorites</p>
                 </MenuItem>
               </Menu>
             </>
