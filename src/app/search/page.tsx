@@ -21,8 +21,7 @@ const Search = () => {
   };
   return (
     <div>
-      <div className='flex items-center  py-10 justify-center text-3xl font-bold text-gray-800 mb-6'>
-          Search
+      <div className='cardListRow grid grid-cols-5 gap-6 items-start'>
           {SearchProducts.map((product: any) => {
               return <Card key={product._id} product={product} />;
             })}
