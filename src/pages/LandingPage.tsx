@@ -5,6 +5,7 @@ import { Card, CardListOneRow } from "@/index";
 import Image from "next/image";
 import landingImage from "@/images/landingImage.jpg";
 import AdsProductGrid from "@/components/AdsProductGrid";
+import ProductLIstRow from "@/components/ProductListRow";
 const LandingPage = () => {
   return (
     <div className="mx-14">
@@ -47,7 +48,7 @@ const LandingPage = () => {
       </div>
       {/* second card list */}
       <div className="cardListOneRowContainer2 mb-7">
-        <CardListOneRow />
+        <ProductLIstRow />
       </div>
     </div>
   );

@@ -1,11 +1,71 @@
 "use client";
-import React from "react";
-import { Header, Card, Cart, SideMenu, products } from "@/index";
+import React, { useEffect, useState } from "react";
+import { Cartitem, Cartbill } from "@/index";
+import { useSelector } from "react-redux";
+import axios from "axios";
+import { Button, Divider } from "@mui/material";
+import Link from "next/link";
 const page = () => {
+  const loggedInUser = useSelector((state: any) => state.loggedInUser);
+  const userid = loggedInUser?.userId;
+  // const [loading, setLoading] = useState(false);
+  const [cartList, setcartList] = useState([]);
+  var totalPrice = 0;
+  useEffect(() => {
+    if (userid) {
+      pullCartItems(userid); // Pass userid as a parameter
+    }
+  }, [userid]);
+  async function pullCartItems(userid: string) {
+    // console.log(userid);
+
+    const { data: resData }: any = await axios.post(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/getcartitems`,
+      {
+        msg: "sending user id",
+        userId: userid,
+      }
+    );
+    console.log(resData);
+    setcartList(resData.cartItemsList);
+    // console.log("frontend");
+  }
   return (
-    <div>
-      <Cart />
-    </div>
+    <>
+      <div className="w-4/5 mx-auto mt-[50px] h-auto p-[10px] bg-white shadow-md font-semibold rounded-[10px]">
+        <div>
+          <p className="text-[1.7rem] ml-10 pt-[20px] poppins ">
+            Shopping Cart
+          </p>
+          <Divider sx={{ margin: "20px" }} />
+        </div>
+        <div className="flex">
+          <div id="items" className="w-[60%] ">
+            {cartList.length != 0 ? (
+              cartList.map((cartItem) => (
+                <Cartitem key={cartItem} product={cartItem} />
+              ))
+            ) : (
+              <div className="bg-red-500 p-28 text-xl ">
+                <p>NO ITEMS IN CART!</p>
+                <Link href="/">
+                  <Button
+                    variant="contained"
+                    type="submit"
+                    className="mt-7 bg-gray-300 text-black "
+                  >
+                    Add Products
+                  </Button>
+                </Link>
+              </div>
+            )}
+          </div>
+          <div id="bill" className="w-[40%] h-[400px] ">
+            <Cartbill />
+          </div>
+        </div>
+      </div>
+    </>
   );
 };
 
