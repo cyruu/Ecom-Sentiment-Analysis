@@ -21,7 +21,7 @@ const Search = () => {
   };
   return (
     <div>
-      <div className="flex my-5 text-lg justify-center items-center">Searched items for '{searchQuery}'</div>
+      <div className="font-bold flex my-5 text-lg justify-center items-center">Searched items for '{searchQuery}'</div>
       <div className='cardListRow grid mt-5 mx-10 grid-cols-5 gap-6 items-start'>
           {SearchProducts.map((product: any) => {
               return <Card key={product._id} product={product} />;
