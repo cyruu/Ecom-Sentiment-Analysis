@@ -5,9 +5,23 @@ import { Avatar, Button, TextField } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
+import axios from "axios";
 const ProductReviews = () => {
   const [productReviews, setProductReviews] = useState([1, 2, 3, 4, 5, 6, 7]);
   const [showCount, setShowCount] = useState(3);
+  const [review, setreview] = useState("");
+  //funciton
+
+  async function handlePostReview() {
+    // console.log("review is ", review);
+    const { data: resData } = await axios.post(
+      "http://localhost:8001/calcsentiment",
+      {
+        data: review,
+      }
+    );
+    console.log(resData);
+  }
   return (
     <div className="bg-white shadow-md w-full mx-auto px-10 py-5 mb-10 rounded-lg">
       <p className="mb-5 text-2xl">Reviews</p>
@@ -19,8 +33,15 @@ const ProductReviews = () => {
           variant="standard"
           placeholder="Add a review..."
           className="w-full"
+          name="review"
+          value={review} // Set the state as the value
+          onChange={(e) => setreview(e.target.value)} //
         />
-        <Button className="ml-4 px-5" variant="contained">
+        <Button
+          className="ml-4 px-5"
+          variant="contained"
+          onClick={handlePostReview}
+        >
           Post
           <SendIcon className="text-sm ml-2" />
         </Button>

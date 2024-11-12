@@ -14,13 +14,14 @@ const page = () => {
   const userid = loggedInUser?.userId;
   // const [loading, setLoading] = useState(false);
   const [cartList, setcartList] = useState([]);
+  // const [cartChanged, setcartChanged] = useState(true);
   var totalPrice = 0;
   useEffect(() => {
     // router.refresh();
     if (userid) {
       pullCartItems(userid); // Pass userid as a parameter
     }
-  }, [userid]);
+  }, []);
   async function pullCartItems(userid: string) {
     // console.log(userid);
 
@@ -48,7 +49,11 @@ const page = () => {
           <div className="flex">
             <div id="items" className="w-[60%] ">
               {cartList.map((cartItem: any) => (
-                <Cartitem key={cartItem._id} product={cartItem} />
+                <Cartitem
+                  key={cartItem._id}
+                  product={cartItem}
+                  // setcartChanged={setcartChanged}
+                />
               ))}
             </div>
             <div id="bill" className="w-[40%] h-[400px] ">

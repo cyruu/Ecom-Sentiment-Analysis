@@ -1,16 +1,48 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Card, SummaryCart } from "@/index";
 import { Button, Divider } from "@mui/material";
+import { useSelector } from "react-redux";
+import axios from "axios";
 
 const OrderSummary = () => {
+  const loggedInUser = useSelector((state: any) => state.loggedInUser);
+  const userid = loggedInUser?.userId;
+  // const [loading, setLoading] = useState(false);
+  const [checkoutCartList, setcheckoutCartList] = useState([]);
+  // const [cartChanged, setcartChanged] = useState(true);
+  var totalPrice = 0;
+  useEffect(() => {
+    // router.refresh();
+    if (userid) {
+      pullCartItems(userid); // Pass userid as a parameter
+    }
+  }, []);
+  async function pullCartItems(userid: string) {
+    // console.log(userid);
+
+    const { data: resData }: any = await axios.post(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/getcartitems`,
+      {
+        msg: "sending user id",
+        userId: userid,
+      }
+    );
+    console.log(resData);
+    setcheckoutCartList(resData.cartItemsList);
+    console.log(checkoutCartList);
+    console.log(resData.msg);
+
+    // console.log("frontend");
+  }
   return (
     <div className="w-[40%] ml-14 bg-white px-10 pb-10 rounded-2xl shadow-md">
       <p className="text-xl font-bold my-4 poppins">Order Summary</p>
       <div className="products-price">
         <div className="orderproducts">
-          <SummaryCart />
-          <SummaryCart />
+          {checkoutCartList.map((eachProduct: any) => (
+            <SummaryCart key={eachProduct._id} product={eachProduct} />
+          ))}
         </div>
         <div className="pricing w-[95%] " style={{ fontSize: ".85rem" }}>
           <div className="subtotal mb-3 w-full flex justify-between poppins">
