@@ -7,12 +7,15 @@ import CloseIcon from "@mui/icons-material/Close";
 import { Close } from "@mui/icons-material";
 import axios from "axios";
 import { useSelector } from "react-redux";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { log } from "console";
+import { ToastContainer } from "react-toastify";
 const Cartitem = ({ product }: { product: any }) => {
   //get userid
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const userid = loggedInUser?.userId;
   const router = useRouter();
+
   console.log(product);
   //fucntion
   async function handleDelete() {
@@ -23,22 +26,27 @@ const Cartitem = ({ product }: { product: any }) => {
         product,
       }
     );
+    console.log(resData);
+
     notify(resData.msg, resData.statusCode);
     if (resData.statusCode == 200) {
       setTimeout(() => {
-        router.refresh();
+        console.log("refresh");
+
+        router.push("/cart");
       }, 100);
     }
   }
 
   return (
     <div className="w-[90%] mx-[5%]">
+      <ToastContainer />
       <div className="flex">
-        <div>
+        <div className="bg-gray-300 rounded-[10%] ">
           <img
             src={product.image}
             alt=""
-            className="h-[150px] w-[150px] object-cover rounded-[10%] bg-gray-300 hover:scale-105 transition duration-75"
+            className="h-[150px] w-[150px] object-contain mix-blend-multiply rounded-[10%]  hover:scale-105 transition duration-75"
           />
         </div>
         <div className="ml-[50px] mt-[10px] relative w-[70%]">
