@@ -1,13 +1,18 @@
-"use server"
-
-import mongoose from "mongoose"
-
-// import Products from "../model/ProductModels"
-
-export default async function searchResult(str: string) {
-    await mongoose.connect("mongodb://127.0.0.1:27017/nextProducts",{
-        // useNewUrlParser: true,
-        // useUnifiedTopology: true Not needed as it is already default
-    })
-    let searchQuery=`${str}`
+"use server";
+import { dbconnect } from "@/helper/dbconnect";
+import Product from "@/models/ProductModel";
+import { NextRequest, NextResponse } from "next/server";
+dbconnect();
+export async function POST(request: NextRequest) {
+  console.log("connected");
+  const reqbody = await request.json();
+  const { searchQuery} = reqbody;
+    console.log(searchQuery);
+    const SearchProducts = await Product.find({ productName: { $regex: searchQuery, $options: "i" } });
+  return NextResponse.json({
+    msg: "Search found ",
+    // savedUser,
+    SearchProducts,
+    statusCode: 200,
+  });
 }

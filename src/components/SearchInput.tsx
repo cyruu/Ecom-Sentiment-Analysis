@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import searchResult from "@/app/api/search/route";
+// import searchResult from "@/app/api/search/route";
 import SearchIcon from "@mui/icons-material/Search";
 import { useRouter } from "next/navigation";
 // import { encode } from "punycode";
