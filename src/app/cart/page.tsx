@@ -3,7 +3,8 @@ import React, { useEffect, useState } from "react";
 import { Cartitem, Cartbill } from "@/index";
 import { useSelector } from "react-redux";
 import axios from "axios";
-import { Divider } from "@mui/material";
+import { Button, Divider } from "@mui/material";
+import Link from "next/link";
 const page = () => {
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const userid = loggedInUser?.userId;
@@ -40,9 +41,24 @@ const page = () => {
         </div>
         <div className="flex">
           <div id="items" className="w-[60%] ">
-            {cartList.map((cartItem) => (
-              <Cartitem key={cartItem} product={cartItem} />
-            ))}
+            {cartList.length != 0 ? (
+              cartList.map((cartItem) => (
+                <Cartitem key={cartItem} product={cartItem} />
+              ))
+            ) : (
+              <div className="bg-red-500 p-28 text-xl ">
+                <p>NO ITEMS IN CART!</p>
+                <Link href="/">
+                  <Button
+                    variant="contained"
+                    type="submit"
+                    className="mt-7 bg-gray-300 text-black "
+                  >
+                    Add Products
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
           <div id="bill" className="w-[40%] h-[400px] ">
             <Cartbill />

@@ -1,13 +1,34 @@
+"use client";
 import React from "react";
 import Divider from "@mui/material/Divider";
-import { Plusminus } from "@/index";
+import { notify, Plusminus } from "@/index";
 import DoneIcon from "@mui/icons-material/Done";
 import CloseIcon from "@mui/icons-material/Close";
 import { Close } from "@mui/icons-material";
+import axios from "axios";
+import { useSelector } from "react-redux";
+import { useRouter } from "next/navigation";
 const Cartitem = ({ product }: { product: any }) => {
+  //get userid
+  const loggedInUser = useSelector((state: any) => state.loggedInUser);
+  const userid = loggedInUser?.userId;
+  const router = useRouter();
   console.log(product);
+  //fucntion
   async function handleDelete() {
     console.log(product);
+    const { data: resData }: any = await axios.post(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/deletefromcart`,
+      {
+        product,
+      }
+    );
+    notify(resData.msg, resData.statusCode);
+    if (resData.statusCode == 200) {
+      setTimeout(() => {
+        router.refresh();
+      }, 100);
+    }
   }
 
   return (

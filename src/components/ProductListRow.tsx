@@ -22,7 +22,7 @@ const ProductLIstRow = () => {
   return (
     <div className="cardListOneRow p-5 pb-10 rounded-xl flex flex-col w-full bg-white shadow-md">
       <p className="cardListTitle text-xl mb-3 poppins font-light">Explore</p>
-      <div className="cardListRow flex flex-wrap justify-between items-center">
+      <div className="cardListRow flex flex-wrap  justify-between items-center">
         {loading
           ? ProductCount.map((el) => {
               return <CardSkeleton key={el} />;
