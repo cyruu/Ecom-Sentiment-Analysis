@@ -8,7 +8,7 @@ class NaiveBayesClass:
     def __init__(self):
         # create TfIdfClass instance
         self.tfidf = TfIdfClass()
-        df = pd.read_csv("test2.csv")
+        df = pd.read_csv("testreviews.csv")
         self.sentences = df["review"].to_numpy()
         self.label = df["label"].to_numpy()
         # sample dataset for testing
@@ -48,12 +48,12 @@ class NaiveBayesClass:
         self.finalTfMatrix = self.tfidf.createTfMatrix(self.sentences,self.vocabulary)
         self.finalTfMatrix = pd.DataFrame(self.finalTfMatrix,columns=self.vocabulary)
         print("Term Frequency Matrix: TF(t,d)")
-        # print(self.finalTfMatrix)
+        print(self.finalTfMatrix)
         #create IDF matrix
         self.finalIdfMatrix = self.tfidf.createIdfMatrix(self.sentences,self.vocabulary)
         self.finalIdfMatrix = pd.DataFrame(self.finalIdfMatrix,columns=self.vocabulary)
         print("IDF Matrix: TDF(t)")
-        # print(self.finalIdfMatrix)
+        print(self.finalIdfMatrix)
         #create TF-IDF matrix
         self.finalTfIdfMartix = self.tfidf.calculateTfIdfMatrix(self.sentences,self.finalTfMatrix,self.finalIdfMatrix,self.vocabulary)
         self.finalTfIdfMartix = pd.DataFrame(self.finalTfIdfMartix,columns=self.vocabulary)
