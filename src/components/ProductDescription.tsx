@@ -60,7 +60,7 @@ const ProductDescription = ({ product, loading }: any) => {
 
             {/* review */}
 
-            <p className="text-md poppins text-[#666] mt-5 mb-2 flex-1">
+            <p className="text-sm poppins text-[#666] mt-5 mb-2 flex-1">
               {product.description}
             </p>
             <div className="review-count-bar mb-1 w-[400px] h-[5px] rounded-lg bg-gray-200 overflow-hidden flex">
@@ -75,7 +75,6 @@ const ProductDescription = ({ product, loading }: any) => {
                 <>
                   <Link href="/login">
                     <Button
-                      onClick={handleCart}
                       variant="contained"
                       color="primary"
                       className="w-[40%] rounded-lg"

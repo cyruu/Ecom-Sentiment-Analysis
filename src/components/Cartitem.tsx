@@ -10,7 +10,7 @@ import { useSelector } from "react-redux";
 import { usePathname, useRouter } from "next/navigation";
 import { log } from "console";
 import { ToastContainer } from "react-toastify";
-const Cartitem = ({ product }: { product: any }) => {
+const Cartitem = ({ product, setCartItemUpdated }: any) => {
   //get userid
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const userid = loggedInUser?.userId;
@@ -30,11 +30,7 @@ const Cartitem = ({ product }: { product: any }) => {
 
     notify(resData.msg, resData.statusCode);
     if (resData.statusCode == 200) {
-      setTimeout(() => {
-        console.log("refresh");
-
-        router.push("/cart");
-      }, 100);
+      setCartItemUpdated((prev: any) => !prev);
     }
   }
 

@@ -1,24 +1,29 @@
 "use server";
 import { dbconnect } from "@/helper/dbconnect";
+import redis from "@/helper/redis";
 import Cart from "@/models/CartModel";
 import mongoose from "mongoose";
-import { NextResponse ,NextRequest} from "next/server";
+import { NextResponse, NextRequest } from "next/server";
 dbconnect();
 export async function POST(request: NextRequest) {
   const reqbody = await request.json();
-  const {product}=reqbody;
-const cartId=product._id;
+  const { product } = reqbody;
+  const cartId = product._id;
   console.log(cartId);
-  
 
-  
-    
   try {
-    
-    const cartItemsList = await Cart.deleteOne({_id:new mongoose.Types.ObjectId(cartId)});
-    console.log("list",cartItemsList);
-    
-    if (cartItemsList.deletedCount!=0) {
+    let cachedCartItemsList: any = await redis.get(`cartItemsList`);
+    cachedCartItemsList = JSON.parse(cachedCartItemsList);
+    cachedCartItemsList = cachedCartItemsList.filter(
+      (cartItem: any) => cartItem._id != cartId
+    );
+    await redis.set("cartItemsList", JSON.stringify(cachedCartItemsList));
+    const cartItemsList = await Cart.deleteOne({
+      _id: new mongoose.Types.ObjectId(cartId),
+    });
+    console.log("list", cartItemsList);
+
+    if (cartItemsList.deletedCount != 0) {
       return NextResponse.json({
         msg: "Item Deleted Successfully",
         // cartItemsList,
@@ -30,7 +35,10 @@ const cartId=product._id;
       statusCode: 204,
     });
   } catch (error: any) {
-    console.log("Internal server error, delete cart items route", error.message);
+    console.log(
+      "Internal server error, delete cart items route",
+      error.message
+    );
     return NextResponse.json({
       msg: "Internal server error, delete Cart items route",
       error: error.message,
