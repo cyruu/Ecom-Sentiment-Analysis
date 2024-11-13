@@ -33,7 +33,7 @@ const LandingPage = () => {
         <CardListOneRow />
       </div>
       {/* top products and ad grid */}
-      <div className="w-full h-[685px] flex mb-7 ">
+      <div className="w-full h-[685px] flex justify-between mb-7 ">
         <div
           className={`w-[40%] h-full bg-white rounded-xl shadow-lg flex nmjustify-center flex-col p-4 pb-10`}
         >
@@ -44,7 +44,13 @@ const LandingPage = () => {
             <AdsProductGrid />
           </div>
         </div>
-        <div className="w-[60%] h-full bg-gray-400 "></div>
+        <div className="w-[55%] h-[100%] bg-gray-400 overflow-hidden rounded-xl shadow-xl">
+          <img
+            src="https://cdn.pixabay.com/photo/2020/05/18/11/07/special-sale-5185721_1280.png"
+            alt="sale banner"
+            className="object-cover brightness-90 "
+          />
+        </div>
       </div>
       {/* second card list */}
       <div className="cardListOneRowContainer2 mb-7">

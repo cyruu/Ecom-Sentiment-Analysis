@@ -34,7 +34,7 @@ const ProductDescription = ({ product, loading }: any) => {
       <ToastContainer />
       {/* <ProductPageSkeleton /> */}
       <div className="flex items-start w-full h-[550px] rounded-lg shadow-md bg-white mx-auto my-10">
-        <div className="imageContainer  rounded-lg  overflow-hidden w-[400px] m-5">
+        <div className="imageContainer  bg-gray-200 rounded-lg  overflow-hidden w-[400px] m-5">
           {loading ? (
             <Skeleton
               variant="rectangular"
@@ -44,7 +44,7 @@ const ProductDescription = ({ product, loading }: any) => {
             />
           ) : (
             <img
-              className="w-[380px] h-[380px] m-auto object-contain"
+              className="w-[380px] h-[380px] m-auto object-contain mix-blend-multiply"
               src={product.image}
               alt={product.productName}
             />
