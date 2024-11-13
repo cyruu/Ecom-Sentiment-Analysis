@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { notify, SingleProductReview } from "@/index";
 import { Avatar, Button, TextField } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
@@ -9,18 +9,20 @@ import axios from "axios";
 import { useSelector } from "react-redux";
 import { ToastContainer } from "react-toastify";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
 const ProductReviews = (pId: any) => {
   const [productReviews, setProductReviews] = useState([]);
+  const [ReviewUpdated, setReviewUpdated] = useState(true);
   const [showCount, setShowCount] = useState(3);
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const userid = loggedInUser?.userId;
-  const [review, setreview] = useState("");
+  // react hook form
+  const { register, handleSubmit, formState, reset } = useForm<any>();
+  const { errors } = formState;
   //funciton
-
-  async function handlePostReview() {
-    const router = useRouter();
+  async function handlePostReview(review: String) {
+    // const router = useRouter();
     // console.log("review is ", review);
     const { data: resData } = await axios.post(
       "http://localhost:8001/calcsentiment",
@@ -44,10 +46,23 @@ const ProductReviews = (pId: any) => {
         pId,
       }
     );
+    setReviewUpdated((prev) => !prev);
+
     notify(reviewData.msg, reviewData.statusCode);
     // router.push("/");
   }
+
+  //submit function
+  async function submit(data: any) {
+    const { review } = data;
+    console.log(review);
+
+    await handlePostReview(review);
+    reset();
+  }
   async function getReviews() {
+    console.log("getting reviews");
+
     const { data } = await axios.post(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/getreviews`,
       { pId }
@@ -63,30 +78,37 @@ const ProductReviews = (pId: any) => {
     // if (userid) {
     getReviews();
     // }
-  }, []);
+  }, [ReviewUpdated]);
 
   return (
     <div className="bg-white shadow-md w-full mx-auto px-10 py-5 mb-10 rounded-lg">
       <ToastContainer />
       <p className="mb-5 text-2xl">Reviews</p>
       {/* add a review */}
-      <div className="addreview flex items-center mb-7">
+      <form
+        className="addreview flex items-center mb-7"
+        onSubmit={handleSubmit(submit)}
+      >
         <Avatar className="mr-3" />
-        <TextField
-          autoComplete="off"
-          variant="standard"
-          placeholder="Add a review..."
-          className="w-full"
-          name="review"
-          value={review} // Set the state as the value
-          onChange={(e) => setreview(e.target.value)} //
-        />
+        <div className="flex-1">
+          <TextField
+            autoComplete="off"
+            variant="standard"
+            placeholder="Add a review..."
+            className="w-full"
+            {...register("review", {
+              required: {
+                value: true,
+                message: "* Cannot be Empty",
+              },
+            })} //
+          />
+          <p className="mr-auto text-xs m-0 text-red-700 mt-1">
+            {errors.review && String(errors.review.message)}
+          </p>
+        </div>
         {loggedInUser ? (
-          <Button
-            className="ml-4 px-5"
-            variant="contained"
-            onClick={handlePostReview}
-          >
+          <Button className="ml-4 px-5" variant="contained" type="submit">
             Post
             <SendIcon className="text-sm ml-2" />
           </Button>
@@ -98,9 +120,9 @@ const ProductReviews = (pId: any) => {
             </Button>
           </Link>
         )}
-      </div>
-      <div className="reviews-container fixed-scrollbar flex flex-col max-h-[400px] overflow-y-auto">
-        {productReviews.map((review: any) => {
+      </form>
+      <div className="reviews-container fixed-scrollbar flex flex-col overflow-y-auto">
+        {productReviews.slice(0, showCount).map((review: any) => {
           return <SingleProductReview key={review._id} reviewEach={review} />;
         })}
       </div>

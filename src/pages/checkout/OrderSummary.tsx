@@ -28,9 +28,9 @@ const OrderSummary = () => {
         userId: userid,
       }
     );
-    console.log(resData);
-    setcheckoutCartList(resData.cartItemsList);
-    console.log(checkoutCartList);
+    console.log(resData.cartItemsList);
+    // setcheckoutCartList(resData.cartItemsList);
+    // console.log(checkoutCartList);
     console.log(resData.msg);
 
     // console.log("frontend");

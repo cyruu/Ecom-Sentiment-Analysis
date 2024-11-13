@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Card } from "@/index";
 import axios from "axios";
 import { CardSkeleton } from "@/index";
-const CardListOneRow = () => {
+const RelatedProducts = (categoryid: any) => {
   let bestProductCount = [1, 2, 3, 4, 5];
   const [bestProducts, setbestProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -20,9 +20,9 @@ const CardListOneRow = () => {
     getBestProducts();
   }, []);
   return (
-    <div className="cardListOneRow p-5 pb-10 rounded-xl flex flex-col w-full bg-white shadow-md">
+    <div className="cardListOneRow p-5 pb-10 rounded-xl flex flex-col w-max bg-white shadow-md">
       <p className="cardListTitle text-xl mb-3 poppins font-light">
-        Best Of Products
+        Other Products
       </p>
       <div className="cardListRow flex justify-between items-center">
         {loading
@@ -37,4 +37,4 @@ const CardListOneRow = () => {
   );
 };
 
-export default CardListOneRow;
+export default RelatedProducts;

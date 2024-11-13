@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
       const reqbody=await request.json();
       const pid=reqbody.pId.pId;
   
-      console.log("product Id:",pid);
+      // console.log("product Id:",pid);
    
       
     let ReviewsList: any = await redis.get(`ReviewsList/${pid}`);
@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
     // const pId=reqbody.pid;
     ReviewsList = await Review.find({productId:new mongoose.Types.ObjectId(pid)}).sort({ createdAt: -1 });
     // ReviewsList = await Review.find();
-    console.log(ReviewsList);
+    // console.log(ReviewsList);
     if (ReviewsList) {
       await redis.set(
         `ReviewsList/${pid}`,

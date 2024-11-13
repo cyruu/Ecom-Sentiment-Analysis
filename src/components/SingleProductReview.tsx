@@ -5,9 +5,9 @@ const SingleProductReview = (reviewEach: any) => {
   // console.log(reviewEach.reviewEach.review);
   const { reviewEach: revieweach } = reviewEach;
   const dateOnly = revieweach.createdAt.split("T")[0];
-  console.log(dateOnly); // Output: "2024-11-13"
+  // console.log(dateOnly); // Output: "2024-11-13"
 
-  console.log(revieweach);
+  // console.log(revieweach);
 
   return (
     <div className="mb-5">

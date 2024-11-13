@@ -24,10 +24,14 @@ const page = ({ params }: any) => {
     getthisProduct();
   }, []);
   return (
-    <div className="px-40">
-      <ProductDescription product={thisProduct} loading={loading} />
-      <ProductReviews pId={pid} />
-      <RelatedProducts />
+    <div>
+      <div className="px-40">
+        <ProductDescription product={thisProduct} loading={loading} />
+        <ProductReviews pId={pid} />
+      </div>
+      <div className="pl-28">
+        <RelatedProducts />
+      </div>
     </div>
   );
 };
