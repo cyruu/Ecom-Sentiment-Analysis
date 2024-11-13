@@ -1,18 +1,26 @@
 "use client";
-import React, { useState } from "react";
-import { SingleProductReview } from "@/index";
+import React, { useEffect, useState } from "react";
+import { notify, SingleProductReview } from "@/index";
 import { Avatar, Button, TextField } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
 import axios from "axios";
-const ProductReviews = () => {
-  const [productReviews, setProductReviews] = useState([1, 2, 3, 4, 5, 6, 7]);
+import { useSelector } from "react-redux";
+import { ToastContainer } from "react-toastify";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+
+const ProductReviews = (pId: any) => {
+  const [productReviews, setProductReviews] = useState([]);
   const [showCount, setShowCount] = useState(3);
+  const loggedInUser = useSelector((state: any) => state.loggedInUser);
+  const userid = loggedInUser?.userId;
   const [review, setreview] = useState("");
   //funciton
 
   async function handlePostReview() {
+    const router = useRouter();
     // console.log("review is ", review);
     const { data: resData } = await axios.post(
       "http://localhost:8001/calcsentiment",
@@ -20,10 +28,46 @@ const ProductReviews = () => {
         sentence: review,
       }
     );
-    console.log(resData);
+    const sentimentResult = resData.sentiment;
+    console.log(sentimentResult);
+    console.log(loggedInUser);
+
+    //api to add review
+    const { data: reviewData } = await axios.post(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/addreview`,
+      {
+        sentimentResult,
+        loggedInUser,
+        userId: loggedInUser.userId,
+        userName: loggedInUser.username,
+        review,
+        pId,
+      }
+    );
+    notify(reviewData.msg, reviewData.statusCode);
+    // router.push("/");
   }
+  async function getReviews() {
+    const { data } = await axios.post(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/getreviews`,
+      { pId }
+    );
+
+    console.log("Reviews", data.ReviewsList);
+    setProductReviews(data.ReviewsList);
+
+    // console.log(productReviews);
+  }
+  useEffect(() => {
+    // router.refresh();
+    // if (userid) {
+    getReviews();
+    // }
+  }, []);
+
   return (
     <div className="bg-white shadow-md w-full mx-auto px-10 py-5 mb-10 rounded-lg">
+      <ToastContainer />
       <p className="mb-5 text-2xl">Reviews</p>
       {/* add a review */}
       <div className="addreview flex items-center mb-7">
@@ -37,18 +81,27 @@ const ProductReviews = () => {
           value={review} // Set the state as the value
           onChange={(e) => setreview(e.target.value)} //
         />
-        <Button
-          className="ml-4 px-5"
-          variant="contained"
-          onClick={handlePostReview}
-        >
-          Post
-          <SendIcon className="text-sm ml-2" />
-        </Button>
+        {loggedInUser ? (
+          <Button
+            className="ml-4 px-5"
+            variant="contained"
+            onClick={handlePostReview}
+          >
+            Post
+            <SendIcon className="text-sm ml-2" />
+          </Button>
+        ) : (
+          <Link href="/login">
+            <Button className="ml-4 px-5" variant="contained">
+              Post
+              <SendIcon className="text-sm ml-2" />
+            </Button>
+          </Link>
+        )}
       </div>
       <div className="reviews-container fixed-scrollbar flex flex-col max-h-[400px] overflow-y-auto">
-        {productReviews.slice(0, showCount).map((el) => {
-          return <SingleProductReview key={el} />;
+        {productReviews.map((review: any) => {
+          return <SingleProductReview key={review._id} reviewEach={review} />;
         })}
       </div>
       <div className="buttons mt-5 w-full flex items-center justify-center">

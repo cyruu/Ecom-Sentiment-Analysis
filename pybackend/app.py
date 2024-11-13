@@ -14,7 +14,7 @@ def calcsentiment():
     # sentiment = nb.calculateSentiment(sentence)
     sentiment = nb.trainModel()
     # return jsonify({"sentiment":sentiment})
-    return jsonify({"sentiment":"good"})
+    return jsonify({"sentiment":"positive"})
 
 if __name__ == "__main__":
     print("running in porrt 8001")

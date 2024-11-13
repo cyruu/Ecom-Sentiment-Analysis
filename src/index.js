@@ -12,6 +12,7 @@ import CardListOneRow from "./components/CardListOneRow";
 import ProductForm from "./components/ProductForm";
 import ProductReviews from "./components/ProductReviews";
 import SingleProductReview from "./components/SingleProductReview";
+import RelatedProducts from "./components/RelatedProducts"
 //skeleton
 import CardSkeleton from "./components/CardSkeleton";
 import ProductDetailSkeleton from "./components/ProductDetailSkeleton";
@@ -34,6 +35,7 @@ export {
   SummaryCart,
   Cartitem,
   ContactInformation,
+  RelatedProducts,
   OrderSummary,
   Card,
   //skeleton
