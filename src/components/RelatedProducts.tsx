@@ -24,7 +24,7 @@ const RelatedProducts = (categoryid: any) => {
       <p className="cardListTitle text-xl mb-3 poppins font-light">
         Other Products
       </p>
-      <div className="cardListRow flex justify-between items-center">
+      <div className="cardListRow flex justify-between items-top">
         {loading
           ? bestProductCount.map((el) => {
               return <CardSkeleton key={el} />;

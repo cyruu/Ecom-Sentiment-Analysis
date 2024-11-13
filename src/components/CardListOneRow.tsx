@@ -24,7 +24,7 @@ const CardListOneRow = () => {
       <p className="cardListTitle text-xl mb-3 poppins font-light">
         Best Of Products
       </p>
-      <div className="cardListRow flex justify-between items-center">
+      <div className="cardListRow flex justify-between items-top">
         {loading
           ? bestProductCount.map((el) => {
               return <CardSkeleton key={el} />;
