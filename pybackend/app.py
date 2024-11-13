@@ -11,10 +11,10 @@ def calcsentiment():
     nb = NaiveBayesClass()
     data = request.json
     sentence = data["sentence"] # type: ignore
-    # sentiment = nb.calculateSentiment(sentence)
-    sentiment = nb.trainModel()
+    sentiment = nb.calculateSentiment(sentence)
+    # sentiment = nb.trainModel()
     # return jsonify({"sentiment":sentiment})
-    return jsonify({"sentiment":"positive"})
+    return jsonify({"sentiment":sentiment})
 
 if __name__ == "__main__":
     print("running in porrt 8001")

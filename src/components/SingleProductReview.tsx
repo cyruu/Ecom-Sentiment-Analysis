@@ -12,10 +12,22 @@ const SingleProductReview = (reviewEach: any) => {
   return (
     <div className="mb-5">
       <div className="avatar-name flex items-center ">
-        <Avatar className="h-[30px] w-[30px] mr-3" />
+        <Avatar className="h-[30px] w-[30px] mr-3">
+          {revieweach.userName ? revieweach.userName[0].toUpperCase() : ""}
+        </Avatar>
         <p className="mr-1 text-sm font-bold">{revieweach.userName}</p>
         <p className="text-xs text-gray-500">at {dateOnly}</p>
-        <span className="h-[10px] w-[10px] rounded-full bg-green-400 ml-2"></span>
+        <span
+          className={`h-[10px] w-[10px] rounded-full ${
+            revieweach.sentiment === "positive"
+              ? "bg-green-400"
+              : revieweach.sentiment === "negative"
+              ? "bg-red-400"
+              : revieweach.sentiment === "neutral"
+              ? "bg-gray-400"
+              : "bg-gray-200" // fallback color if sentiment is not matched
+          } ml-2`}
+        ></span>
       </div>
       <div className="review-content ml-10 text-sm text-gray-500">
         {revieweach.review}

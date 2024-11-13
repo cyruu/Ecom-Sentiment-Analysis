@@ -199,15 +199,15 @@ class NaiveBayesClass:
         threshold = 0.05
         print(sentence, " :")
         if(abs(posteriorPositiveProbablility - posteriorNegativeProbablility) <= threshold):
-            print("Neutral")
-            return "Neutral"
+            print("neutral")
+            return "neutral"
 
         else:
             if posteriorPositiveProbablility > posteriorNegativeProbablility:
-                print("Positive")
-                return "Positive"
+                print("positive")
+                return "positive"
             elif posteriorNegativeProbablility > posteriorPositiveProbablility:
-                print("Negative")
-                return "Negative"
+                print("negative")
+                return "negative"
 
 
