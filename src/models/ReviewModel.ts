@@ -10,6 +10,10 @@ const ReviewSchema = new mongoose.Schema(
       type: mongoose.Types.ObjectId,
       // ref: "User",
     },
+    userName:{
+      type:String,
+      
+    },
     sentiment: {
       type: String,
     },

@@ -17,7 +17,7 @@ const ProductReviews = () => {
     const { data: resData } = await axios.post(
       "http://localhost:8001/calcsentiment",
       {
-        data: review,
+        sentence: review,
       }
     );
     console.log(resData);

@@ -10,9 +10,11 @@ CORS(app)
 def calcsentiment():
     nb = NaiveBayesClass()
     data = request.json
-    sentence = data["sentence"]
-    sentiment = nb.calculateSentiment(sentence)
-    return jsonify({"sentiment":sentiment})
+    sentence = data["sentence"] # type: ignore
+    # sentiment = nb.calculateSentiment(sentence)
+    sentiment = nb.trainModel()
+    # return jsonify({"sentiment":sentiment})
+    return jsonify({"sentiment":"good"})
 
 if __name__ == "__main__":
     print("running in porrt 8001")
