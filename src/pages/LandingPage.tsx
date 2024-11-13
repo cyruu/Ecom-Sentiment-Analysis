@@ -44,11 +44,11 @@ const LandingPage = () => {
             <AdsProductGrid />
           </div>
         </div>
-        <div className="w-[55%] h-[100%] bg-gray-400 overflow-hidden rounded-xl shadow-xl">
+        <div className="w-[55%] h-[100%] bg-gray-200 overflow-hidden rounded-xl shadow-xl">
           <img
-            src="https://cdn.pixabay.com/photo/2020/05/18/11/07/special-sale-5185721_1280.png"
+            src="https://img.freepik.com/premium-vector/black-friday-sale-banner-design-illustration-space-text_41050-2878.jpg"
             alt="sale banner"
-            className="object-cover brightness-90 "
+            className="object-cover h-[100%] w-[100%] brightness-90 mix-blend-multiply"
           />
         </div>
       </div>
