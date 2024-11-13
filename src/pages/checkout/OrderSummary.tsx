@@ -29,7 +29,7 @@ const OrderSummary = () => {
       }
     );
     console.log(resData.cartItemsList);
-    // setcheckoutCartList(resData.cartItemsList);
+    setcheckoutCartList(resData.cartItemsList);
     // console.log(checkoutCartList);
     console.log(resData.msg);
 
