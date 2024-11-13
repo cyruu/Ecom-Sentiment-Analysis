@@ -1,7 +1,6 @@
 import Header from "@/components/Header";
 import SideMenu from "@/components/SideMenu";
 import Card from "./components/Card";
-import Cart from "@/components/Cart";
 import Cartitem from "@/components/Cartitem";
 import Plusminus from "@/components/Plusminus";
 import Cartbill from "@/components/Cartbill";
@@ -13,6 +12,7 @@ import CardListOneRow from "./components/CardListOneRow";
 import ProductForm from "./components/ProductForm";
 import ProductReviews from "./components/ProductReviews";
 import SingleProductReview from "./components/SingleProductReview";
+import RelatedProducts from "./components/RelatedProducts"
 //skeleton
 import CardSkeleton from "./components/CardSkeleton";
 import ProductDetailSkeleton from "./components/ProductDetailSkeleton";
@@ -33,9 +33,9 @@ export {
   ProductForm,
   Cartbill,
   SummaryCart,
-  Cart,
   Cartitem,
   ContactInformation,
+  RelatedProducts,
   OrderSummary,
   Card,
   //skeleton

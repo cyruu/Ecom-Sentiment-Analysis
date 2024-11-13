@@ -1,19 +1,24 @@
 "use client";
 import { useState } from "react";
+// import searchResult from "@/app/api/search/route";
 import SearchIcon from "@mui/icons-material/Search";
 import { useRouter } from "next/navigation";
 // import { encode } from "punycode";
 const SearchInput = () => {
     const [searchQuery, setSearchQuery]= useState("")
+    // const [resultArr, setResultArr]= useState([])
+
+    
+
     const router= useRouter();
 
     const onSearch=(event:React.FormEvent)=>{
         event.preventDefault();
-        const encodedSearchQuery=encodeURI(searchQuery);
+        // const encodedSearchQuery=encodeURI(searchQuery);
         
-        router.push(`/search?q=${encodedSearchQuery}`);
+        router.push(`/search?q=${searchQuery}`);
 
-        console.log("current query", encodedSearchQuery);
+        // console.log("current query", encodedSearchQuery);
 
     }
   return (

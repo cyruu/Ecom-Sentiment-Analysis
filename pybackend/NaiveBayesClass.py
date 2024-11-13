@@ -1,3 +1,4 @@
+import datetime
 import pandas as pd
 import numpy as np
 from TfIdfClass import TfIdfClass
@@ -34,6 +35,62 @@ class NaiveBayesClass:
         # self.totalPositiveSentence = self.label.count(1)
         # self.totalNegativeSentence = self.label.count(0)
         # print("pos sent = ",self.totalPositiveSentence,self.totalNegativeSentence)
+    def trainModel(self):
+        #DATA CLASS
+        now = datetime.datetime.now()
+        print("started training",now)
+        formatted_date = now.strftime('%Y-%m-%d %H:%M:%S')
+
+        # Write to a file
+        with open('starttime.txt', 'w') as file:
+            file.write(formatted_date)
+
+
+
+
+        # preprocess the sentences
+        self.sentences = self.dc.preprocessSentences(self.sentences)
+        # create a vocabulary array
+        self.vocabulary = self.tfidf.createVocabulary(self.sentences)
+
+        # TFIDF CLASS
+        # create tf matrix
+        self.finalTfMatrix = self.tfidf.createTfMatrix(self.sentences,self.vocabulary)
+        self.finalTfMatrix = pd.DataFrame(self.finalTfMatrix,columns=self.vocabulary)
+        print("Term Frequency Matrix: TF(t,d)")
+        # print(self.finalTfMatrix)
+        #create IDF matrix
+        self.finalIdfMatrix = self.tfidf.createIdfMatrix(self.sentences,self.vocabulary)
+        self.finalIdfMatrix = pd.DataFrame(self.finalIdfMatrix,columns=self.vocabulary)
+        print("IDF Matrix: TDF(t)")
+        # print(self.finalIdfMatrix)
+        #create TF-IDF matrix
+        # self.finalTfIdfMartix = self.tfidf.calculateTfIdfMatrix(self.sentences,self.finalTfMatrix,self.finalIdfMatrix,self.vocabulary)
+        # self.finalTfIdfMartix = pd.DataFrame(self.finalTfIdfMartix,columns=self.vocabulary)
+
+        # print(self.finalTfIdfMartix)
+        self.finalTfMatrix.to_csv('tf.csv', sep=',', index=False)
+        self.finalIdfMatrix.to_csv('idf.csv', sep=',', index=False)
+
+        finish = datetime.datetime.now()
+        print("finished training",finish)
+        formatted_date = finish.strftime('%Y-%m-%d %H:%M:%S')
+
+        # Write to a file
+        with open('finishtime.txt', 'w') as file:
+            file.write(formatted_date)
+        print(finish-now)
+
+        # Load the DataFrame from the .txt file
+
+        # df_loaded = pd.read_csv('dataframe.csv', sep=',')
+
+        # print("Loaded DataFrame:")
+        # print(df_loaded)
+
+
+
+
 
     # main function
     def calculateSentiment(self,sentence):
