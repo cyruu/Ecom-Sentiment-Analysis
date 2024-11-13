@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Cartitem, Cartbill } from "@/index";
+import { Cartitem, Cartbill, CartProductSkeleton } from "@/index";
 import { useSelector } from "react-redux";
 import axios from "axios";
 import { Button, Divider } from "@mui/material";
@@ -9,31 +9,29 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 const page = () => {
-  // const router = useRouter();
+  const router = useRouter();
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
-  const userid = loggedInUser?.userId;
+  const [cartItemUpdated, setCartItemUpdated] = useState(true);
+  // console.log("cart directliy reload", loggedInUser);
+  const [loading, setLoading] = useState(true);
   // const [loading, setLoading] = useState(false);
   const [cartList, setcartList] = useState([]);
-  // const [cartChanged, setcartChanged] = useState(true);
   var totalPrice = 0;
   useEffect(() => {
-    // router.refresh();
-    if (userid) {
-      pullCartItems(userid); // Pass userid as a parameter
-    }
-  }, []);
-  async function pullCartItems(userid: string) {
+    pullCartItems();
+  }, [cartItemUpdated]);
+  async function pullCartItems() {
     // console.log(userid);
-
+    setLoading(true);
     const { data: resData }: any = await axios.post(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/getcartitems`,
       {
         msg: "sending user id",
-        userId: userid,
+        userId: loggedInUser.userId,
       }
     );
-    console.log(resData);
     setcartList(resData.cartItemsList);
+    setLoading(false);
     // console.log("frontend");
   }
   return (
@@ -45,13 +43,19 @@ const page = () => {
           </p>
           <Divider sx={{ margin: "20px" }} />
         </div>
-        {cartList.length != 0 ? (
+        {loading ? (
+          <>
+            <CartProductSkeleton />
+            <CartProductSkeleton />
+          </>
+        ) : cartList.length != 0 ? (
           <div className="flex">
             <div id="items" className="w-[60%] ">
               {cartList.map((cartItem: any) => (
                 <Cartitem
                   key={cartItem._id}
                   product={cartItem}
+                  setCartItemUpdated={setCartItemUpdated}
                   // setcartChanged={setcartChanged}
                 />
               ))}

@@ -1,18 +1,20 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import { notify, SingleProductReview } from "@/index";
+import { notify, SingleProductReview, ReviewSkeleton } from "@/index";
 import { Avatar, Button, TextField } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
 import axios from "axios";
 import { useSelector } from "react-redux";
+import RateReviewIcon from "@mui/icons-material/RateReview";
 import { ToastContainer } from "react-toastify";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 
 const ProductReviews = (pId: any) => {
   const [productReviews, setProductReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [ReviewUpdated, setReviewUpdated] = useState(true);
   const [showCount, setShowCount] = useState(3);
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
@@ -61,6 +63,7 @@ const ProductReviews = (pId: any) => {
     reset();
   }
   async function getReviews() {
+    setLoading(true);
     console.log("getting reviews");
 
     const { data } = await axios.post(
@@ -70,6 +73,7 @@ const ProductReviews = (pId: any) => {
 
     console.log("Reviews", data.ReviewsList);
     setProductReviews(data.ReviewsList);
+    setLoading(false);
 
     // console.log(productReviews);
   }
@@ -89,7 +93,9 @@ const ProductReviews = (pId: any) => {
         className="addreview flex items-center mb-7"
         onSubmit={handleSubmit(submit)}
       >
-        <Avatar className="mr-3" />
+        <Avatar className="mr-3">
+          {loggedInUser ? loggedInUser.username[0].toUpperCase() : ""}
+        </Avatar>
         <div className="flex-1">
           <TextField
             autoComplete="off"
@@ -121,31 +127,50 @@ const ProductReviews = (pId: any) => {
           </Link>
         )}
       </form>
+      {loading ? (
+        <>
+          <ReviewSkeleton />
+          <ReviewSkeleton />
+          <ReviewSkeleton />
+        </>
+      ) : productReviews.length == 0 ? (
+        <p className="text-gray-500 ml-12">
+          <RateReviewIcon className="mr-2 text-gray-400" />
+          Be the first person to review this product.
+        </p>
+      ) : (
+        ""
+      )}
       <div className="reviews-container fixed-scrollbar flex flex-col overflow-y-auto">
         {productReviews.slice(0, showCount).map((review: any) => {
           return <SingleProductReview key={review._id} reviewEach={review} />;
         })}
       </div>
-      <div className="buttons mt-5 w-full flex items-center justify-center">
-        {/* buttons */}
-        {showCount >= productReviews.length ? (
-          <Button
-            onClick={() => setShowCount(3)}
-            className="w-max text-gray-500"
-          >
-            <KeyboardArrowUpOutlinedIcon className="text-md" />
-            <p>Show Less</p>
-          </Button>
-        ) : (
-          <Button
-            onClick={() => setShowCount((prev) => prev + 3)}
-            className="w-max text-gray-500"
-          >
-            <KeyboardArrowDownOutlinedIcon className="text-md" />
-            <p>Show More</p>
-          </Button>
-        )}
-      </div>
+      {productReviews.length < 4 ? (
+        //dont show more button
+        ""
+      ) : (
+        <div className="buttons mt-5 w-full flex items-center justify-center">
+          {/* buttons */}
+          {showCount >= productReviews.length ? (
+            <Button
+              onClick={() => setShowCount(3)}
+              className="w-max text-gray-500"
+            >
+              <KeyboardArrowUpOutlinedIcon className="text-md" />
+              <p>Show Less</p>
+            </Button>
+          ) : (
+            <Button
+              onClick={() => setShowCount((prev) => prev + 3)}
+              className="w-max text-gray-500"
+            >
+              <KeyboardArrowDownOutlinedIcon className="text-md" />
+              <p>Show More</p>
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   );
 };

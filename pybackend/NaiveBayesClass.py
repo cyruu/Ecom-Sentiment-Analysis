@@ -105,12 +105,12 @@ class NaiveBayesClass:
         self.finalTfMatrix = self.tfidf.createTfMatrix(self.sentences,self.vocabulary)
         self.finalTfMatrix = pd.DataFrame(self.finalTfMatrix,columns=self.vocabulary)
         print("Term Frequency Matrix: TF(t,d)")
-        # print(self.finalTfMatrix)
+        print(self.finalTfMatrix)
         #create IDF matrix
         self.finalIdfMatrix = self.tfidf.createIdfMatrix(self.sentences,self.vocabulary)
         self.finalIdfMatrix = pd.DataFrame(self.finalIdfMatrix,columns=self.vocabulary)
         print("IDF Matrix: TDF(t)")
-        # print(self.finalIdfMatrix)
+        print(self.finalIdfMatrix)
         #create TF-IDF matrix
         self.finalTfIdfMartix = self.tfidf.calculateTfIdfMatrix(self.sentences,self.finalTfMatrix,self.finalIdfMatrix,self.vocabulary)
         self.finalTfIdfMartix = pd.DataFrame(self.finalTfIdfMartix,columns=self.vocabulary)
@@ -199,15 +199,15 @@ class NaiveBayesClass:
         threshold = 0.05
         print(sentence, " :")
         if(abs(posteriorPositiveProbablility - posteriorNegativeProbablility) <= threshold):
-            print("Neutral")
-            return "Neutral"
+            print("neutral")
+            return "neutral"
 
         else:
             if posteriorPositiveProbablility > posteriorNegativeProbablility:
-                print("Positive")
-                return "Positive"
+                print("positive")
+                return "positive"
             elif posteriorNegativeProbablility > posteriorPositiveProbablility:
-                print("Negative")
-                return "Negative"
+                print("negative")
+                return "negative"
 
 
