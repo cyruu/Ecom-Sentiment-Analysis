@@ -37,7 +37,7 @@ class TfIdfClass:
                 if(token in tokenAppearedInDocCount):
 
                     tfOfTokenInDoc = tokenAppearedInDocCount[token] / len(tokenizedSentence)
-                    eachRowTfMatrix.append(tfOfTokenInDoc)
+                    eachRowTfMatrix.append(round(tfOfTokenInDoc, 3))
                 else:
                     eachRowTfMatrix.append(0)
                 
@@ -67,7 +67,7 @@ class TfIdfClass:
         eachIdfValue = []
         for token in vocabulary:
             tokenIdfValue = math.log10(totalNoOfDoc / totalDocContainingTokenCount[token])
-            eachIdfValue.append(tokenIdfValue)
+            eachIdfValue.append(round(tokenIdfValue, 3))
         
         finalIdfMatrix.append(eachIdfValue)
 
@@ -82,7 +82,7 @@ class TfIdfClass:
             for token in vocabulary:
                 tfIdfValue = finalTfMatrix[token][i] * finalIdfMatrix[token][0]
                 # print(token, "=>", finalTfMatrix[token][i] ,"*", finalIdfMatrix[token][0] , "=",tfIdfValue)
-                eachTfIdfMatrix.append(tfIdfValue)
+                eachTfIdfMatrix.append(round(tfIdfValue, 3))
             finalIfIdfMatirx.append(eachTfIdfMatrix)
         return finalIfIdfMatirx
     

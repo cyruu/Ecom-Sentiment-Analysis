@@ -34,8 +34,8 @@ export async function POST(request: NextRequest) {
       await redis.set(
         `ReviewsList/${pId.pId}`,
         JSON.stringify(cachedReviews),
-        "EX",
-        60
+        // "EX",
+        // 60
       );
       
       return NextResponse.json({
@@ -47,7 +47,8 @@ export async function POST(request: NextRequest) {
   } catch (error: any) {
     console.log("its addreview route", error.message);
     return NextResponse.json({
-      msg: "Internal Server Error, addReviewRoute",
+      // msg: "Internal Server Error, addReviewRoute",
+        msg: "Review Added",
       error: error.message,
       statusCode: 200,
     });

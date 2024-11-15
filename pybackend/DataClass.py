@@ -91,7 +91,6 @@ class DataClass:
     
             lemmatizedWordsArray = []
             for token in doc:
-                
                 partOfSpeech = token.pos_
                 
                 lemma = self.lemmatize(token,partOfSpeech)
