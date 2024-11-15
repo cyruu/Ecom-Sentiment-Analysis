@@ -1,6 +1,6 @@
 /* For WebKit browsers (Chrome, Safari) */
 .fixed-scrollbar::-webkit-scrollbar {
-  width: 5px; /* Width of the vertical scrollbar */
+  width: 5px; /* Width of the vertical Scrollbar */
   height: 12px; /* Height of the horizontal scrollbar */
 }
 .fixed-scrollbar::-webkit-scrollbar-thumb {
