@@ -21,7 +21,7 @@ with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
 
 
 
-# cached vocabulary
+# # cached vocabulary
 # print("Cached Vocabulary Array")
 # with h5py.File('cachedvocabulary.h5', 'r') as f:
 #     if 'cachedvocabulary' in f:
@@ -31,7 +31,6 @@ with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
 #     else:
 #         print("Dataset 'cachedvocabulary' not found.")
 
-# print(loadedVocabulary)
 
 # # cached Tf array
 # print("Cached Tf Matrix")
@@ -43,13 +42,26 @@ with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
 #     else:
 #         print("Dataset 'cachedtfarray' not found.")
 
-# #cached IDF array
-# print("Cached Idf Matrix")
-# loadedIdfArray = np.load("cachedidfmatrix.npy")
-# print(loadedIdfArray)
 
-# #cached TF-IDF array
-# print("Cached TF-Idf Matrix")
-# loadedTfIDFMatrix = np.load("cachedtfidfmatrix.npy")
-# print(loadedTfIDFMatrix)
+# # cached IDF array
+# print("Cached IDF Matrix")
+# with h5py.File('cachedidfarray.h5', 'r') as f:
+#     if 'cachedidfarray' in f:
+#         loadedIdfArray = f['cachedidfarray'][:] # type: ignore
+#         # loadedIdfArray = [bs.decode('utf-8') for bs in loadedIdfArray] # type: ignore
+#         print(loadedIdfArray)
+#     else:
+#         print("Dataset 'cachedidfarray' not found.")
+
+# # cached Tf-IDF array
+# print("Cached Tf-IDF Matrix")
+# with h5py.File('cachedtfidfarray.h5', 'r') as f:
+#     if 'cachedtfidfarray' in f:
+#         loadedIdfArray = f['cachedtfidfarray'][:] # type: ignore
+#         # loadedIdfArray = [bs.decode('utf-8') for bs in loadedIdfArray] # type: ignore
+#         print(loadedIdfArray)
+#     else:
+#         print("Dataset 'cachedtfidfarray' not found.")
+
+
 
