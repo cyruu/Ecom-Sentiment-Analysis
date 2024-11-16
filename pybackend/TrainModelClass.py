@@ -1,4 +1,6 @@
 
+import datetime
+import h5py
 from DataClass import DataClass
 from TfIdfClass import TfIdfClass
 import numpy as np
@@ -12,42 +14,95 @@ class TrainModelClass:
         pass
     
     def trainPreprocessSentences(self,sentences):
-        print("Started Training raw sentences to preprocessed sentences")
+        startTime = datetime.datetime.now()
+        print()
+        print("-----------------------------------------------------------------------------")
+        print("Started Training raw sentences to preprocessed sentences...")
         preprocessedSentences = self.dc.preprocessSentences(sentences)
-        np.save("cachedpreprocessedsentences.npy", preprocessedSentences)
-        print("Finished Training preprocessed sentences. Saving to cachedpreprocessedsentences.npy")
+        #save as np
+        # np.save("cachedpreprocessedsentences.npy", preprocessedSentences)
+        # save as h5py
+        with h5py.File('cachedpreprocessedsentences.h5', 'w') as f:
+            f.create_dataset('cachedpreprocessedsentences', data=preprocessedSentences)
+        print("Finished Training preprocessed sentences. Saving to cachedpreprocessedsentences.h5")
+        finishTime = datetime.datetime.now()
+        totalTimeSeconds = (finishTime-startTime).total_seconds()
+        print(f"Total Seconds = {totalTimeSeconds}")
+        print(f"Total Minutes = {totalTimeSeconds/60}")
+        
         pass
 
 
 
     def trainVocabulary(self):
+        startTime = datetime.datetime.now()
+        print()
+        print("-----------------------------------------------------------------------------")
+        print("Started training Vocabulary...")
         # load preprocessed sentences from file
         print("loading preprocessed sentences from file")
-        loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
+        # loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
+        with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
+            if 'cachedpreprocessedsentences' in f:
+                loadedPreprocessedSentences = f['cachedpreprocessedsentences'][:] # type: ignore
+                loadedPreprocessedSentences = [bs.decode('utf-8') for bs in loadedPreprocessedSentences] # type: ignore
+            else:
+                print("Dataset 'cachedpreprocessedsentences' not found.")
         print("done")
-        print("Started Training Vocabulary from sentences")
+
         vocabulary = self.tfidf.createVocabulary(loadedPreprocessedSentences)
-        np.save("cachedvocabulary.npy", vocabulary)
-        print("Finished Training Vocabulary. Saving to cachedvocabulary.npy")
+        # np.save("cachedvocabulary.npy", vocabulary)
+        with h5py.File('cachedvocabulary.h5', 'w') as f:
+            f.create_dataset('cachedvocabulary', data=vocabulary)
+        print("Finished Training Vocabulary. Saving to cachedvocabulary.h5")
+        finishTime = datetime.datetime.now()
+        totalTimeSeconds = (finishTime-startTime).total_seconds()
+        print(f"Total Seconds = {totalTimeSeconds}")
+        print(f"Total Minutes = {totalTimeSeconds/60}")
         
 
     def trainTfMatrix(self):
-        # load Vocabulary from file
-        print("loading vocabulary from file")
-        loadedVocabulary = np.load("cachedvocabulary.npy")
-        print("done")
+        startTime = datetime.datetime.now()
+        print()
+        print("-----------------------------------------------------------------------------")
+        print("Started training TF array...")
         # load preprocessed sentences from file
         print("loading preprocessed sentences from file")
-        loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
+        # loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
+        with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
+            if 'cachedpreprocessedsentences' in f:
+                loadedPreprocessedSentences = f['cachedpreprocessedsentences'][:] # type: ignore
+                loadedPreprocessedSentences = [bs.decode('utf-8') for bs in loadedPreprocessedSentences] # type: ignore
+            else:
+                print("Dataset 'cachedpreprocessedsentences' not found.")
         print("done")
-        print("Started Training TF Array ")
+        # load Vocabulary from file
+        print("loading Vocabulary from file")
+        # loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
+        with h5py.File('cachedvocabulary.h5', 'r') as f:
+            if 'cachedvocabulary' in f:
+                loadedVocabulary = f['cachedvocabulary'][:] # type: ignore
+                loadedVocabulary = [bs.decode('utf-8') for bs in loadedVocabulary] # type: ignore
+            else:
+                print("Dataset 'cachedvocabulary' not found.")
+        print("done")
         tfMatrix = self.tfidf.createTfMatrix(loadedPreprocessedSentences,loadedVocabulary)
-        np.save("cachedtfmatrix.npy", tfMatrix)
-        print("Finished Training TF Matrix. Saving to cachedtfmatrix.npy")
+        # save to file
+        with h5py.File('cachedtfarray.h5', 'w') as f:
+            f.create_dataset('cachedtfarray', data=tfMatrix)
+        print("Finished Training TF Matrix. Saving to cachedtfmatrix.npy as 2D array.")
+        finishTime = datetime.datetime.now()
+        totalTimeSeconds = (finishTime-startTime).total_seconds()
+        print(f"Total Seconds = {totalTimeSeconds}")
+        print(f"Total Minutes = {totalTimeSeconds/60}")
 
         pass
 
     def trainIdfMatrix(self):
+        startTime = datetime.datetime.now()
+        print()
+        print("-----------------------------------------------------------------------------")
+        print("Started training IDF array...")
         # load Vocabulary from file
         print("loading vocabulary from file")
         loadedVocabulary = np.load("cachedvocabulary.npy")
@@ -56,13 +111,20 @@ class TrainModelClass:
         print("loading preprocessed sentences from file")
         loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
         print("done")
-        print("Started Training IDF Array ")
         tfMatrix = self.tfidf.createIdfMatrix(loadedPreprocessedSentences,loadedVocabulary)
         np.save("cachedidfmatrix.npy", tfMatrix)
-        print("Finished Training IDF Matrix. Saving to cachedidfmatrix.npy")
+        print("Finished Training IDF Matrix. Saving to cachedidfmatrix.npy as 2D array.")
+        finishTime = datetime.datetime.now()
+        totalTimeSeconds = (finishTime-startTime).total_seconds()
+        print(f"Total Seconds = {totalTimeSeconds}")
+        print(f"Total Minutes = {totalTimeSeconds/60}")
         pass
 
     def trainTfIdfMatrix(self):
+        startTime = datetime.datetime.now()
+        print()
+        print("-----------------------------------------------------------------------------")
+        print("Started training TF-IDF array...")
         # load Vocabulary from file
         print("loading vocabulary from file")
         loadedVocabulary = np.load("cachedvocabulary.npy")
@@ -84,7 +146,11 @@ class TrainModelClass:
         loadedIdfArray = pd.DataFrame(loadedIdfArray,columns=loadedVocabulary)
         print("done")
 
-        print("Started Training TF-IDF Array ")
+
         tfIdfMatrix = self.tfidf.calculateTfIdfMatrix(loadedPreprocessedSentences,loadedTfArray,loadedIdfArray,loadedVocabulary)
         np.save("cachedtfidfmatrix.npy", tfIdfMatrix)
-        print("Finished Training TF-IDF Matrix. Saving to cachedtfidfmatrix.npy")
+        print("Finished Training TF-IDF Matrix. Saving to cachedtfidfmatrix.npy as 2D array.")
+        finishTime = datetime.datetime.now()
+        totalTimeSeconds = (finishTime-startTime).total_seconds()
+        print(f"Total Seconds = {totalTimeSeconds}")
+        print(f"Total Minutes = {totalTimeSeconds/60}")

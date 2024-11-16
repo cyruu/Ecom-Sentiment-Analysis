@@ -20,6 +20,7 @@ class TfIdfClass:
     def createTfMatrix(self,sentences,vocabulary):
         finalTfMatrix = []
         # each sentence (doc)
+        i=1
         for sentence in sentences:
             eachRowTfMatrix = []
             tokenAppearedInDocCount = {}
@@ -42,6 +43,8 @@ class TfIdfClass:
                     eachRowTfMatrix.append(0)
                 
             finalTfMatrix.append(eachRowTfMatrix)
+            print(f"Creating TF array of row {i} complele.")
+            i += 1
         return finalTfMatrix
 
     # create a IDF matrix
@@ -49,6 +52,7 @@ class TfIdfClass:
         finalIdfMatrix = []
         totalNoOfDoc = len(sentences)
         totalDocContainingTokenCount = {}
+        i = 1
         # initial doc with that token count to 0
         for token in vocabulary:
             totalDocContainingTokenCount[token] = 0
@@ -68,6 +72,8 @@ class TfIdfClass:
         for token in vocabulary:
             tokenIdfValue = math.log10(totalNoOfDoc / totalDocContainingTokenCount[token])
             eachIdfValue.append(round(tokenIdfValue, 3))
+            print(f"Creating IDF value of token no [{i}] '{token}'  complele.")
+            i += 1
         
         finalIdfMatrix.append(eachIdfValue)
 
