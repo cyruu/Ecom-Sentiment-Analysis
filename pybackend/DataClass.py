@@ -54,6 +54,8 @@ class DataClass:
         # sentences is an array of strings
         lemmatizedWordsArray = []
         lemmatizedSentences = []
+        i = 1
+        print("Started Sentences preprocessing stage...")
         # iterate through each sentence
         for sentence in sentences:
 
@@ -104,5 +106,7 @@ class DataClass:
             
             lemmatizedSentence = ' '.join(lemmatizedWordsArray)
             lemmatizedSentences.append(lemmatizedSentence)
+            print(f"Preprocess sentence {i} complete.")
+            i += 1
         # outside loop
         return lemmatizedSentences

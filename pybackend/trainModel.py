@@ -1,22 +1,19 @@
-import numpy as np
-from DataClass import DataClass
-from NaiveBayesClass import NaiveBayesClass
-from TfIdfClass import TfIdfClass
+
 from TrainModelClass import TrainModelClass
 import pandas as pd
-dc = DataClass()
-nb = NaiveBayesClass()
 trainModel = TrainModelClass()
-tfidf = TfIdfClass()
 
-sentences = [
-    "i love food",
-    "great service",
 
-]
+# working with test sentences (correct)
+# sentences = [
+#     "i love food",
+#     "great service",
+#     "i hate ambiance"
 
-# df = pd.read_csv("1.csv")
-# sentences = df["review"].to_numpy()
+# ]
+
+df = pd.read_csv("writtentest.csv")
+sentences = df["review"].to_numpy()
 # label = df["label"].to_numpy()
 
 # 1. train preprocess sentences
@@ -25,15 +22,15 @@ sentences = [
 # 4. train IDF Matrix
 # 5. train TF-IDF Matrix
 
-trainModel.trainPreprocessSentences(sentences)
+# trainModel.trainPreprocessSentences(sentences)
 
-trainModel.trainVocabulary()
+# trainModel.trainVocabulary()
 
 trainModel.trainTfMatrix()
 
-trainModel.trainIdfMatrix()
+# trainModel.trainIdfMatrix()
 
-trainModel.trainTfIdfMatrix()
+# trainModel.trainTfIdfMatrix()
 
 
 
