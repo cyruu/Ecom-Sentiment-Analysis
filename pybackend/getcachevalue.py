@@ -21,48 +21,48 @@ with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
 
 
 
-# cached vocabulary
-print("Cached Vocabulary Array")
-with h5py.File('cachedvocabulary.h5', 'r') as f:
-    if 'cachedvocabulary' in f:
-        loadedVocabulary = f['cachedvocabulary'][:] # type: ignore
-        loadedVocabulary = [bs.decode('utf-8') for bs in loadedVocabulary] # type: ignore
-        print(loadedVocabulary,len(loadedVocabulary))
-    else:
-        print("Dataset 'cachedvocabulary' not found.")
+# # cached vocabulary
+# print("Cached Vocabulary Array")
+# with h5py.File('cachedvocabulary.h5', 'r') as f:
+#     if 'cachedvocabulary' in f:
+#         loadedVocabulary = f['cachedvocabulary'][:] # type: ignore
+#         loadedVocabulary = [bs.decode('utf-8') for bs in loadedVocabulary] # type: ignore
+#         print(loadedVocabulary,len(loadedVocabulary))
+#     else:
+#         print("Dataset 'cachedvocabulary' not found.")
 
-# print(loadedVocabulary)
+# # print(loadedVocabulary)
 
-# cached Tf array
-print("Cached Tf Matrix")
-with h5py.File('cachedtfarray.h5', 'r') as f:
-    if 'cachedtfarray' in f:
-        loadedTfArray = f['cachedtfarray'][:] # type: ignore
-        # loadedTfArray = [bs.decode('utf-8') for bs in loadedTfArray] # type: ignore
-        print(loadedTfArray)
-    else:
-        print("Dataset 'cachedtfarray' not found.")
+# # cached Tf array
+# print("Cached Tf Matrix")
+# with h5py.File('cachedtfarray.h5', 'r') as f:
+#     if 'cachedtfarray' in f:
+#         loadedTfArray = f['cachedtfarray'][:] # type: ignore
+#         # loadedTfArray = [bs.decode('utf-8') for bs in loadedTfArray] # type: ignore
+#         print(loadedTfArray)
+#     else:
+#         print("Dataset 'cachedtfarray' not found.")
 
 
-# cached IDF array
-print("Cached IDF Matrix")
-with h5py.File('cachedidfarray.h5', 'r') as f:
-    if 'cachedidfarray' in f:
-        loadedIdfArray = f['cachedidfarray'][:] # type: ignore
-        # loadedIdfArray = [bs.decode('utf-8') for bs in loadedIdfArray] # type: ignore
-        print(loadedIdfArray)
-    else:
-        print("Dataset 'cachedidfarray' not found.")
+# # cached IDF array
+# print("Cached IDF Matrix")
+# with h5py.File('cachedidfarray.h5', 'r') as f:
+#     if 'cachedidfarray' in f:
+#         loadedIdfArray = f['cachedidfarray'][:] # type: ignore
+#         # loadedIdfArray = [bs.decode('utf-8') for bs in loadedIdfArray] # type: ignore
+#         print(loadedIdfArray)
+#     else:
+#         print("Dataset 'cachedidfarray' not found.")
 
-# cached Tf-IDF array
-print("Cached Tf-IDF Matrix")
-with h5py.File('cachedtfidfarray.h5', 'r') as f:
-    if 'cachedtfidfarray' in f:
-        loadedIdfArray = f['cachedtfidfarray'][:] # type: ignore
-        # loadedIdfArray = [bs.decode('utf-8') for bs in loadedIdfArray] # type: ignore
-        print(loadedIdfArray)
-    else:
-        print("Dataset 'cachedtfidfarray' not found.")
+# # cached Tf-IDF array
+# print("Cached Tf-IDF Matrix")
+# with h5py.File('cachedtfidfarray.h5', 'r') as f:
+#     if 'cachedtfidfarray' in f:
+#         loadedIdfArray = f['cachedtfidfarray'][:] # type: ignore
+#         # loadedIdfArray = [bs.decode('utf-8') for bs in loadedIdfArray] # type: ignore
+#         print(loadedIdfArray)
+#     else:
+#         print("Dataset 'cachedtfidfarray' not found.")
 
 
 

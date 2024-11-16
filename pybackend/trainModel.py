@@ -12,7 +12,7 @@ trainModel = TrainModelClass()
 
 # ]
 
-df = pd.read_csv("writtentest.csv")
+df = pd.read_csv("10000.csv")
 sentences = df["review"].to_numpy()
 # label = df["label"].to_numpy()
 
@@ -24,13 +24,13 @@ sentences = df["review"].to_numpy()
 
 trainModel.trainPreprocessSentences(sentences)
 
-trainModel.trainVocabulary()
+# trainModel.trainVocabulary()
 
-trainModel.trainTfMatrix()
+# trainModel.trainTfMatrix()
 
-trainModel.trainIdfMatrix()
+# trainModel.trainIdfMatrix()
 
-trainModel.trainTfIdfMatrix()
+# trainModel.trainTfIdfMatrix()
 
 
 
