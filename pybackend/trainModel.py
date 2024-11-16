@@ -12,7 +12,7 @@ trainModel = TrainModelClass()
 
 # ]
 
-df = pd.read_csv("10000.csv")
+df = pd.read_csv("writtentest.csv")
 sentences = df["review"].to_numpy()
 # label = df["label"].to_numpy()
 

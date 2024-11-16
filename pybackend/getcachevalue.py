@@ -7,7 +7,6 @@ print("loaded from cache")
 # cached preprocessed sentences array
 # print("Cached Preprocessed sentences Array")
 # loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
-import h5py
 
 # Cached preprocessed sentences
 print("Cached preprocessed sentences Array")
@@ -31,7 +30,6 @@ with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
 #     else:
 #         print("Dataset 'cachedvocabulary' not found.")
 
-# # print(loadedVocabulary)
 
 # # cached Tf array
 # print("Cached Tf Matrix")

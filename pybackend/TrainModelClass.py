@@ -49,8 +49,10 @@ class TrainModelClass:
             else:
                 print("Dataset 'cachedpreprocessedsentences' not found.")
         print("done")
+        print("Creating tf array")
 
         vocabulary = self.tfidf.createVocabulary(loadedPreprocessedSentences)
+        print("Done")
         # np.save("cachedvocabulary.npy", vocabulary)
         with h5py.File('cachedvocabulary.h5', 'w') as f:
             f.create_dataset('cachedvocabulary', data=vocabulary)
@@ -86,7 +88,10 @@ class TrainModelClass:
             else:
                 print("Dataset 'cachedvocabulary' not found.")
         print("done")
+        print("creating tf array")
         tfMatrix = self.tfidf.createTfMatrix(loadedPreprocessedSentences,loadedVocabulary)
+        print("done")
+        
         # save to file
         with h5py.File('cachedtfarray.h5', 'w') as f:
             f.create_dataset('cachedtfarray', data=tfMatrix)
@@ -121,7 +126,9 @@ class TrainModelClass:
             else:
                 print("Dataset 'cachedvocabulary' not found.")
         print("done")
+        print("Creating Idf array")
         idfMatrix = self.tfidf.createIdfMatrix(loadedPreprocessedSentences,loadedVocabulary)
+        print("done")
         with h5py.File('cachedidfarray.h5', 'w') as f:
             f.create_dataset('cachedidfarray', data=idfMatrix)
 
@@ -182,9 +189,9 @@ class TrainModelClass:
         loadedIdfArray = np.array(loadedTfArray)
         loadedIdfArray = pd.DataFrame(loadedIdfArray,columns=loadedVocabulary)
         print("done")
-
-
+        print("Creating Tf-Idf array")
         tfIdfMatrix = self.tfidf.calculateTfIdfMatrix(loadedPreprocessedSentences,loadedTfArray,loadedIdfArray,loadedVocabulary)
+        print("done")
          # save to file
         with h5py.File('cachedtfidfarray.h5', 'w') as f:
             f.create_dataset('cachedtfidfarray', data=tfIdfMatrix)
