@@ -3,7 +3,6 @@ from TrainModelClass import TrainModelClass
 import pandas as pd
 trainModel = TrainModelClass()
 
-
 # working with test sentences (correct)
 sentences = [
     "i love food",
@@ -12,8 +11,8 @@ sentences = [
 
 ]
 
-# df = pd.read_csv("writtentest.csv")
-# sentences = df["review"].to_numpy()
+df = pd.read_csv("writtentest.csv")
+sentences = df["review"].to_numpy()
 # label = df["label"].to_numpy()
 
 # 1. train preprocess sentences

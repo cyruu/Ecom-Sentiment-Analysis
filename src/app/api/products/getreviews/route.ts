@@ -8,23 +8,24 @@ import { NextRequest, NextResponse } from "next/server";
 dbconnect();
 export async function POST(request: NextRequest) {
   try {
-      const reqbody=await request.json();
-      const pid=reqbody.pId.pId;
-  
-      // console.log("product Id:",pid);
-   
-      
+    const reqbody = await request.json();
+    const pid = reqbody.pId;
+
+    console.log("product Id:", pid);
+
     let ReviewsList: any = await redis.get(`ReviewsList/${pid}`);
     if (ReviewsList) {
-        return NextResponse.json({
-            msg: "Redis Review list found",
+      return NextResponse.json({
+        msg: "Redis Review list found",
         ReviewsList: JSON.parse(ReviewsList),
         statusCode: 200,
       });
     }
     // //fetch pId
-    // const pId=reqbody.pid;
-    ReviewsList = await Review.find({productId:new mongoose.Types.ObjectId(pid)}).sort({ createdAt: -1 });
+    // const pId=reqbody
+    ReviewsList = await Review.find({
+      productId: new mongoose.Types.ObjectId(pid),
+    }).sort({ createdAt: -1 });
     // ReviewsList = await Review.find();
     // console.log(ReviewsList);
     if (ReviewsList) {

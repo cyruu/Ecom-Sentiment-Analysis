@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { products } from "@/products/products";
 import { useSelector } from "react-redux";
@@ -11,8 +11,15 @@ import BookmarkAddIcon from "@mui/icons-material/BookmarkAdd";
 import { ToastContainer } from "react-toastify";
 import { Button, Skeleton } from "@mui/material";
 import { ProductDetailSkeleton } from "@/index";
-const ProductDescription = ({ product, loading }: any) => {
+const ProductDescription = ({ product, loading, productReviews }: any) => {
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
+  const [sentimentCount, setSentimentCount] = useState({
+    positive: 0,
+    negative: 0,
+    neutral: 0,
+  });
+  // console.log("passed product", product._id);
+
   //handle favorite
   function handleFavorite(e: any) {
     notify("Added to Favorites", 200);
@@ -28,7 +35,16 @@ const ProductDescription = ({ product, loading }: any) => {
     notify(resData.msg, resData.statusCode);
     console.log(resData);
   }
-
+  useEffect(() => {
+    const countObject = productReviews.reduce(
+      (counts: any, review: any) => {
+        counts[review.sentiment] = counts[review.sentiment] + 1;
+        return counts;
+      },
+      { positive: 0, negative: 0, neutral: 0 }
+    );
+    setSentimentCount(countObject);
+  }, [productReviews]);
   return (
     <div className="min-h-[90vh] flex flex-col items-center">
       <ToastContainer />
@@ -53,7 +69,7 @@ const ProductDescription = ({ product, loading }: any) => {
         {loading ? (
           <ProductDetailSkeleton />
         ) : (
-          <div className="detailcontainer h-[500px] p-10 pr-20 flex  flex-col items-start flex-1 flex-wrap">
+          <div className="detailcontainer h-[500px] p-10 pr-20 flex flex-col items-start flex-1 flex-wrap ">
             <h3 className="text-5xl dancingscript font-bold text-[#333] mt-10 mr-4 mb-4">
               {product.productName}
             </h3>
@@ -63,10 +79,59 @@ const ProductDescription = ({ product, loading }: any) => {
             <p className="text-sm poppins text-[#666] mt-5 mb-2 flex-1">
               {product.description}
             </p>
-            <div className="review-count-bar mb-1 w-[400px] h-[5px] rounded-lg bg-gray-200 overflow-hidden flex">
-              <div className="positive-bg h-full  w-[60%] bg-green-400"></div>
-              <div className="positive-bg h-full  w-[40%] bg-red-400"></div>
+            <p>Reviews: {productReviews.length}</p>
+            <p>Positive:{sentimentCount.positive}</p>
+            <p>Negative:{sentimentCount.negative}</p>
+            <p>Neutral:{sentimentCount.neutral}</p>
+            {/* positive bar */}
+            <div className="positive-review-section w-full flex items-center">
+              <div className="gray-bg w-1/2 h-[5px] rounded-lg bg-gray-200 overflow-hidden flex">
+                <div
+                  className={`positive-bg h-full bg-green-400`}
+                  style={{
+                    width: `${
+                      (sentimentCount.positive / productReviews.length) * 100
+                    }%`,
+                  }}
+                ></div>
+              </div>
+              <p className="text-sm ml-2">
+                {(sentimentCount.positive / productReviews.length) * 100}%
+              </p>
             </div>
+            {/* negative bar */}
+            <div className="negative-review-section w-full flex items-center">
+              <div className="gray-bg w-1/2 h-[5px] rounded-lg bg-gray-200 overflow-hidden flex">
+                <div
+                  className={`negative-bg h-full bg-red-400`}
+                  style={{
+                    width: `${
+                      (sentimentCount.negative / productReviews.length) * 100
+                    }%`,
+                  }}
+                ></div>
+              </div>
+              <p className="text-sm ml-2">
+                {(sentimentCount.negative / productReviews.length) * 100}%
+              </p>
+            </div>
+            {/* neutral bar */}
+            <div className="neutral-review-section w-full flex items-center">
+              <div className="gray-bg w-1/2 h-[5px] rounded-lg bg-gray-200 overflow-hidden flex">
+                <div
+                  className={`neutral-bg h-full bg-gray-400`}
+                  style={{
+                    width: `${
+                      (sentimentCount.neutral / productReviews.length) * 100
+                    }%`,
+                  }}
+                ></div>
+              </div>
+              <p className="text-sm ml-2">
+                {(sentimentCount.neutral / productReviews.length) * 100}%
+              </p>
+            </div>
+            {/* price */}
             <p className="text-xl my-2 font-medium poppins">
               Rs. {product.price}
             </p>

@@ -6,19 +6,23 @@ import SendIcon from "@mui/icons-material/Send";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
 import axios from "axios";
-import { useSelector } from "react-redux";
+import LoadingButton from "@mui/lab/LoadingButton";
 import RateReviewIcon from "@mui/icons-material/RateReview";
-import { ToastContainer } from "react-toastify";
+
 import Link from "next/link";
 import { useForm } from "react-hook-form";
+import { useSelector } from "react-redux";
 
-const ProductReviews = (pId: any) => {
-  const [productReviews, setProductReviews] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [ReviewUpdated, setReviewUpdated] = useState(true);
+const ProductReviews = ({
+  productReviews,
+  loading,
+  pId,
+  setReviewUpdated,
+}: any) => {
   const [showCount, setShowCount] = useState(3);
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const userid = loggedInUser?.userId;
+  const [postingLoading, setPostingLoading] = useState(false);
   // react hook form
   const { register, handleSubmit, formState, reset } = useForm<any>();
   const { errors } = formState;
@@ -33,8 +37,8 @@ const ProductReviews = (pId: any) => {
       }
     );
     const sentimentResult = resData.sentiment;
-    console.log(sentimentResult);
-    console.log(loggedInUser);
+    // console.log(sentimentResult);
+    // console.log(loggedInUser);
 
     //api to add review
     const { data: reviewData } = await axios.post(
@@ -48,46 +52,33 @@ const ProductReviews = (pId: any) => {
         pId,
       }
     );
-    setReviewUpdated((prev) => !prev);
+    setReviewUpdated((prev: any) => !prev);
 
-    notify(reviewData.msg, reviewData.statusCode);
+    // notify(reviewData.msg, reviewData.statusCode);
     // router.push("/");
   }
 
   //submit function
   async function submit(data: any) {
+    setPostingLoading(true);
     const { review } = data;
-    console.log(review);
+    // console.log(review);
 
     await handlePostReview(review);
     reset();
+    setPostingLoading(false);
   }
-  async function getReviews() {
-    setLoading(true);
-    console.log("getting reviews");
-
-    const { data } = await axios.post(
-      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/getreviews`,
-      { pId }
-    );
-
-    console.log("Reviews", data.ReviewsList);
-    setProductReviews(data.ReviewsList);
-    setLoading(false);
-
-    // console.log(productReviews);
-  }
-  useEffect(() => {
-    // router.refresh();
-    // if (userid) {
-    getReviews();
-    // }
-  }, [ReviewUpdated]);
 
   return (
     <div className="bg-white shadow-md w-full mx-auto px-10 py-5 mb-10 rounded-lg">
-      <ToastContainer />
-      <p className="mb-5 text-2xl">Reviews</p>
+      <p className="mb-5 text-2xl">
+        Reviews
+        <span className="text-md">
+          {"("}
+          {productReviews.length}
+          {")"}
+        </span>
+      </p>
       {/* add a review */}
       <form
         className="addreview flex items-center mb-7"
@@ -114,10 +105,22 @@ const ProductReviews = (pId: any) => {
           </p>
         </div>
         {loggedInUser ? (
-          <Button className="ml-4 px-5" variant="contained" type="submit">
-            Post
-            <SendIcon className="text-sm ml-2" />
-          </Button>
+          postingLoading ? (
+            <LoadingButton
+              className="ml-4 px-5"
+              variant="contained"
+              disabled
+              loading={postingLoading}
+              loadingPosition="end"
+            >
+              <span className="mr-5">Posting</span>
+            </LoadingButton>
+          ) : (
+            <Button className="ml-4 px-5" variant="contained" type="submit">
+              Post
+              <SendIcon className="text-sm ml-2" />
+            </Button>
+          )
         ) : (
           <Link href="/login">
             <Button className="ml-4 px-5" variant="contained">
