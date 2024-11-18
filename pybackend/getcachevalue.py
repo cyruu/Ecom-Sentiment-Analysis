@@ -7,6 +7,7 @@ print("loaded from cache")
 # cached preprocessed sentences array
 # print("Cached Preprocessed sentences Array")
 # loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
+# import  h5py
 
 # Cached preprocessed sentences
 print("Cached preprocessed sentences Array")
