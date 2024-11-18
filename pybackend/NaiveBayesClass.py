@@ -9,7 +9,7 @@ class NaiveBayesClass:
     def __init__(self):
         # create TfIdfClass instance
         self.tfidf = TfIdfClass()
-        df = pd.read_csv("20000.csv")
+        df = pd.read_csv("1.csv")
         self.sentences = df["review"].to_numpy()
         self.label = df["label"].to_numpy()
         # sample dataset for testing
@@ -35,61 +35,6 @@ class NaiveBayesClass:
         # self.totalPositiveSentence = self.label.count(1)
         # self.totalNegativeSentence = self.label.count(0)
         # print("pos sent = ",self.totalPositiveSentence,self.totalNegativeSentence)
-    def trainModel(self):
-        #DATA CLASS
-        now = datetime.datetime.now()
-        print("started training",now)
-        formatted_date = now.strftime('%Y-%m-%d %H:%M:%S')
-
-        # Write to a file
-        with open('starttime.txt', 'w') as file:
-            file.write(formatted_date)
-
-
-
-
-        # preprocess the sentences
-        self.sentences = self.dc.preprocessSentences(self.sentences)
-        # create a vocabulary array
-        self.vocabulary = self.tfidf.createVocabulary(self.sentences)
-
-        # TFIDF CLASS
-        # create tf matrix
-        self.finalTfMatrix = self.tfidf.createTfMatrix(self.sentences,self.vocabulary)
-        self.finalTfMatrix = pd.DataFrame(self.finalTfMatrix,columns=self.vocabulary)
-        print("Term Frequency Matrix: TF(t,d)")
-        # print(self.finalTfMatrix)
-        #create IDF matrix
-        self.finalIdfMatrix = self.tfidf.createIdfMatrix(self.sentences,self.vocabulary)
-        self.finalIdfMatrix = pd.DataFrame(self.finalIdfMatrix,columns=self.vocabulary)
-        print("IDF Matrix: TDF(t)")
-        # print(self.finalIdfMatrix)
-        #create TF-IDF matrix
-        # self.finalTfIdfMartix = self.tfidf.calculateTfIdfMatrix(self.sentences,self.finalTfMatrix,self.finalIdfMatrix,self.vocabulary)
-        # self.finalTfIdfMartix = pd.DataFrame(self.finalTfIdfMartix,columns=self.vocabulary)
-
-        # print(self.finalTfIdfMartix)
-        self.finalTfMatrix.to_csv('tf.csv', sep=',', index=False)
-        self.finalIdfMatrix.to_csv('idf.csv', sep=',', index=False)
-
-        finish = datetime.datetime.now()
-        print("finished training",finish)
-        formatted_date = finish.strftime('%Y-%m-%d %H:%M:%S')
-
-        # Write to a file
-        with open('finishtime.txt', 'w') as file:
-            file.write(formatted_date)
-        print(finish-now)
-
-        # Load the DataFrame from the .txt file
-
-        # df_loaded = pd.read_csv('dataframe.csv', sep=',')
-
-        # print("Loaded DataFrame:")
-        # print(df_loaded)
-
-
-
 
 
     # main function
@@ -105,12 +50,12 @@ class NaiveBayesClass:
         self.finalTfMatrix = self.tfidf.createTfMatrix(self.sentences,self.vocabulary)
         self.finalTfMatrix = pd.DataFrame(self.finalTfMatrix,columns=self.vocabulary)
         print("Term Frequency Matrix: TF(t,d)")
-        # print(self.finalTfMatrix)
+        print(self.finalTfMatrix)
         #create IDF matrix
         self.finalIdfMatrix = self.tfidf.createIdfMatrix(self.sentences,self.vocabulary)
         self.finalIdfMatrix = pd.DataFrame(self.finalIdfMatrix,columns=self.vocabulary)
         print("IDF Matrix: TDF(t)")
-        # print(self.finalIdfMatrix)
+        print(self.finalIdfMatrix)
         #create TF-IDF matrix
         self.finalTfIdfMartix = self.tfidf.calculateTfIdfMatrix(self.sentences,self.finalTfMatrix,self.finalIdfMatrix,self.vocabulary)
         self.finalTfIdfMartix = pd.DataFrame(self.finalTfIdfMartix,columns=self.vocabulary)
@@ -199,15 +144,15 @@ class NaiveBayesClass:
         threshold = 0.05
         print(sentence, " :")
         if(abs(posteriorPositiveProbablility - posteriorNegativeProbablility) <= threshold):
-            print("Neutral")
-            return "Neutral"
+            print("neutral")
+            return "neutral"
 
         else:
             if posteriorPositiveProbablility > posteriorNegativeProbablility:
-                print("Positive")
-                return "Positive"
+                print("positive")
+                return "positive"
             elif posteriorNegativeProbablility > posteriorPositiveProbablility:
-                print("Negative")
-                return "Negative"
+                print("negative")
+                return "negative"
 
 

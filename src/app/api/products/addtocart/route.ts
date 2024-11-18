@@ -1,5 +1,6 @@
 "use server";
 import { dbconnect } from "@/helper/dbconnect";
+import redis from "@/helper/redis";
 import Cart from "@/models/CartModel";
 import User from "@/models/UserModel";
 import mongoose from "mongoose";
@@ -22,9 +23,6 @@ export async function POST(request: NextRequest) {
       statusCode: 204,
     });
   }
-  console.log(price);
-  console.log(image);
-  console.log(productName);
 
   const newCartProduct = new Cart({
     userid: new mongoose.Types.ObjectId(String(userId)),
@@ -33,6 +31,18 @@ export async function POST(request: NextRequest) {
     image,
   });
   const savedCart = await newCartProduct.save();
+
+  let cachedCartItemsList: any = await redis.get(`cartItemsList`);
+  cachedCartItemsList = JSON.parse(cachedCartItemsList);
+  // console.log("cached reviews",cachedReviews);
+  cachedCartItemsList.push(savedCart);
+
+  await redis.set(
+    `cartItemsList`,
+    JSON.stringify(cachedCartItemsList)
+    // "EX",
+    // 60
+  );
   return NextResponse.json({
     msg: "Product Added to Cart",
     statusCode: 200,

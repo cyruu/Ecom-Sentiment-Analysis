@@ -12,9 +12,12 @@ import CardListOneRow from "./components/CardListOneRow";
 import ProductForm from "./components/ProductForm";
 import ProductReviews from "./components/ProductReviews";
 import SingleProductReview from "./components/SingleProductReview";
+import RelatedProducts from "./components/RelatedProducts";
 //skeleton
 import CardSkeleton from "./components/CardSkeleton";
+import ReviewSkeleton from "./components/ReviewSkeleton";
 import ProductDetailSkeleton from "./components/ProductDetailSkeleton";
+import CartProductSkeleton from "./components/CartProductSkeleton";
 //array
 import { products } from "@/products/products";
 // functions
@@ -34,11 +37,14 @@ export {
   SummaryCart,
   Cartitem,
   ContactInformation,
+  RelatedProducts,
   OrderSummary,
   Card,
   //skeleton
   CardSkeleton,
   ProductDetailSkeleton,
+  ReviewSkeleton,
+  CartProductSkeleton,
   //functions
   removeSidebar,
   notify,

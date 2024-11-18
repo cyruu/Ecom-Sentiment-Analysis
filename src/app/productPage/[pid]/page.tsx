@@ -1,6 +1,6 @@
 // app/productPage/page.tsx
 "use client"; // Make sure this is a client component
-import { ProductReviews } from "@/index";
+import { RelatedProducts, ProductReviews } from "@/index";
 import ProductDescription from "@/components/ProductDescription";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
@@ -24,9 +24,14 @@ const page = ({ params }: any) => {
     getthisProduct();
   }, []);
   return (
-    <div className="px-40">
-      <ProductDescription product={thisProduct} loading={loading} />
-      <ProductReviews />
+    <div>
+      <div className="px-40">
+        <ProductDescription product={thisProduct} loading={loading} />
+        <ProductReviews pId={pid} />
+      </div>
+      <div className="pl-28">
+        <RelatedProducts />
+      </div>
     </div>
   );
 };

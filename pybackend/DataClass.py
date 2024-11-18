@@ -1,6 +1,6 @@
 import json
-import spacy
-from spacy.lang.en.stop_words import STOP_WORDS
+# import spacy
+# from spacy.lang.en.stop_words import STOP_WORDS
 from getSingular import getSingular
 import re
 
@@ -21,10 +21,9 @@ class DataClass:
             self.contradictionDictionary = json.load(f)
             
         #import getSingular function
-        self.nlp = spacy.load("en_core_web_sm")
+        # self.nlp = spacy.load("en_core_web_sm")
 
-        
-
+    
         self.myStopWords = [
             "a","i","m" "about", "above", "after", "again", "all", "am", "an", "and", "any", "are", "as", "at", "be", "because", 
             "been", "before", "being", "below", "between", "both", "by", "could", "did", "do", "does", "doing", "during", 
@@ -55,6 +54,8 @@ class DataClass:
         # sentences is an array of strings
         lemmatizedWordsArray = []
         lemmatizedSentences = []
+        i = 1
+        print("Started Sentences preprocessing stage...")
         # iterate through each sentence
         for sentence in sentences:
 
@@ -92,7 +93,6 @@ class DataClass:
     
             lemmatizedWordsArray = []
             for token in doc:
-                
                 partOfSpeech = token.pos_
                 
                 lemma = self.lemmatize(token,partOfSpeech)
@@ -106,5 +106,7 @@ class DataClass:
             
             lemmatizedSentence = ' '.join(lemmatizedWordsArray)
             lemmatizedSentences.append(lemmatizedSentence)
+            print(f"Preprocess sentence {i} complete.")
+            i += 1
         # outside loop
         return lemmatizedSentences
