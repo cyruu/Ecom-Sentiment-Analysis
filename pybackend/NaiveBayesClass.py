@@ -10,12 +10,10 @@ class NaiveBayesClass:
 
     def __init__(self):
         # create TfIdfClass instance
-
-        # self.tfidf = TfIdfClass()
-        # df = pd.read_csv("testreviews.csv")
-        # self.sentences = df["review"].to_numpy()
-        # self.label = df["label"].to_numpy()
-
+        self.tfidf = TfIdfClass()
+        df = pd.read_csv("writtentest.csv")
+        self.sentences = df["review"].to_numpy()
+        self.label = df["label"].to_numpy()
         # sample dataset for testing
         # self.sentences = [
         #     "i love food",

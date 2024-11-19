@@ -79,10 +79,12 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
             <p className="text-sm poppins text-[#666] mt-5 mb-2 flex-1">
               {product.description}
             </p>
-            <p>Reviews: {productReviews.length}</p>
-            <p>Positive:{sentimentCount.positive}</p>
-            <p>Negative:{sentimentCount.negative}</p>
-            <p>Neutral:{sentimentCount.neutral}</p>
+            <div className="tempcontainer flex">
+              <p>Reviews: {productReviews.length}</p>
+              <p>Positive:{sentimentCount.positive}</p>
+              <p>Negative:{sentimentCount.negative}</p>
+              <p>Neutral:{sentimentCount.neutral}</p>
+            </div>
             {/* positive bar */}
             <div className="positive-review-section w-full flex items-center">
               <div className="gray-bg w-1/2 h-[5px] rounded-lg bg-gray-200 overflow-hidden flex">
@@ -96,7 +98,10 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
                 ></div>
               </div>
               <p className="text-sm ml-2">
-                {(sentimentCount.positive / productReviews.length) * 100}%
+                {Math.floor(
+                  (sentimentCount.positive / productReviews.length) * 100 || 0
+                )}
+                %
               </p>
             </div>
             {/* negative bar */}
@@ -112,7 +117,10 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
                 ></div>
               </div>
               <p className="text-sm ml-2">
-                {(sentimentCount.negative / productReviews.length) * 100}%
+                {Math.floor(
+                  (sentimentCount.negative / productReviews.length) * 100 || 0
+                )}
+                %
               </p>
             </div>
             {/* neutral bar */}
@@ -128,7 +136,10 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
                 ></div>
               </div>
               <p className="text-sm ml-2">
-                {(sentimentCount.neutral / productReviews.length) * 100}%
+                {Math.floor(
+                  (sentimentCount.neutral / productReviews.length) * 100 || 0
+                )}
+                %
               </p>
             </div>
             {/* price */}

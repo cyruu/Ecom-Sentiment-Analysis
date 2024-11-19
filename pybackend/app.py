@@ -1,6 +1,7 @@
 from flask import Flask,request,jsonify # type: ignore
 from flask_cors import CORS
 import pandas as pd
+import string
 from NaiveBayesClass import NaiveBayesClass
 
 app = Flask(__name__)
@@ -11,6 +12,12 @@ def calcsentiment():
     nb = NaiveBayesClass()
     data = request.json
     sentence = data["sentence"] # type: ignore
+    if(sentence.strip() == ""):
+        return jsonify({"sentiment":"neutral"})
+    if all(char in string.punctuation + string.digits for char in sentence):
+        return jsonify({"sentiment":"neutral"})
+
+
     sentiment = nb.calculateSentiment(sentence)
     # sentiment = nb.trainModel()
     return jsonify({"sentiment":sentiment})
