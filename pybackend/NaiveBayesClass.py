@@ -1,17 +1,21 @@
 import datetime
+import h5py
 import pandas as pd
 import numpy as np
 from TfIdfClass import TfIdfClass
 from DataClass import DataClass
+from scipy.sparse import csr_matrix
 
 class NaiveBayesClass:
 
     def __init__(self):
         # create TfIdfClass instance
-        self.tfidf = TfIdfClass()
-        df = pd.read_csv("testreviews.csv")
-        self.sentences = df["review"].to_numpy()
-        self.label = df["label"].to_numpy()
+
+        # self.tfidf = TfIdfClass()
+        # df = pd.read_csv("testreviews.csv")
+        # self.sentences = df["review"].to_numpy()
+        # self.label = df["label"].to_numpy()
+
         # sample dataset for testing
         # self.sentences = [
         #     "i love food",
@@ -21,20 +25,38 @@ class NaiveBayesClass:
         # ]
         # self.label = [1,1,0]
         # for preprocessing DataClass
-        self.dc = DataClass()
-        # for TF-IDF
-        self.vocabulary = set()
-        self.finalTfMatrix= []
-        self.finalIdfMatrix = []
-        self.finalTfIdfMartix = []
+        # self.dc = DataClass()
+        # # for TF-IDF
+        # self.vocabulary = set()
+        # self.finalTfMatrix= []
+        # self.finalIdfMatrix = []
+        # self.finalTfIdfMartix = []
 
-        # for Naive Bayes
-        self.totalSentences = len(self.label)
-        self.totalPositiveSentence = np.count_nonzero(self.label == 1)
-        self.totalNegativeSentence = np.count_nonzero(self.label == 0)
-        # self.totalPositiveSentence = self.label.count(1)
-        # self.totalNegativeSentence = self.label.count(0)
-        # print("pos sent = ",self.totalPositiveSentence,self.totalNegativeSentence)
+        # # for Naive Bayes
+        # self.totalSentences = len(self.label)
+        # self.totalPositiveSentence = np.count_nonzero(self.label == 1)
+        # self.totalNegativeSentence = np.count_nonzero(self.label == 0)
+        # # self.totalPositiveSentence = self.label.count(1)
+        # # self.totalNegativeSentence = self.label.count(0)
+        # # print("pos sent = ",self.totalPositiveSentence,self.totalNegativeSentence)
+
+        # cached Tf-IDF array
+        self.TfIdfMatrix=[]
+        print("Cached Tf-IDF Matrix")
+        with h5py.File('cachedtfidfarray.h5', 'r') as f:
+            if 'cachedtfidfarray' in f:
+                loadedIdfArray = f['cachedtfidfarray'][:] # type: ignore
+                # loadedIdfArray = [bs.decode('utf-8') for bs in loadedIdfArray] # type: ignore
+                self.TfIdfMatrix=loadedIdfArray
+
+                # print(loadedIdfArray)
+            else:
+                print("Dataset 'cachedtfidfarray' not found.")
+            res=pd.DataFrame(self.TfIdfMatrix)
+            print(self.TfIdfMatrix)
+
+            
+
 
 
     # main function
@@ -155,4 +177,4 @@ class NaiveBayesClass:
                 print("negative")
                 return "negative"
 
-
+a= NaiveBayesClass()
