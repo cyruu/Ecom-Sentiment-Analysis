@@ -5,6 +5,8 @@ import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
 import TuneIcon from "@mui/icons-material/Tune";
 import Divider from "@mui/material/Divider";
 import Slider from "@mui/material/Slider";
+import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
+import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
 import AppsIcon from "@mui/icons-material/Apps";
 import { Box, Button } from "@mui/material";
 import Checkbox from "@mui/material/Checkbox";
@@ -23,10 +25,18 @@ import { ToastContainer } from "react-toastify";
 
 const SideMenu = () => {
   const cookieLoggedInUser = useSelector((state: any) => state.loggedInUser);
-
+  const [categoryList, setCategoryList] = useState([]);
+  const [showCount, setShowCount] = useState(4);
   const path = usePathname();
   const router = useRouter();
   const dis = useDispatch<ThunkDispatch<any, any, any>>();
+  const showFilterOptionsPath = ["/search", "/category"];
+  // console.log(
+  //   "sidemenu show or not",
+  //   path,
+  //   showFilterOptionsPath,
+  //   showFilterOptionsPath.includes(String(path))
+  // );
 
   const [rangeValues, setRangeValues] = useState<number[]>([500, 30000]);
   const [searchRangeValues, setSearchRangeValues] = useState<number[]>([
@@ -62,10 +72,16 @@ const SideMenu = () => {
       }, 200);
     }
   };
-
-  // useEffect(() => {
-  //   removeSidebar();
-  // }, []);
+  async function getCategories() {
+    const { data: resData } = await axios.get(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/getcategory`
+    );
+    console.log("categories in sidemenu", resData.categoryList);
+    setCategoryList(resData.categoryList);
+  }
+  useEffect(() => {
+    getCategories();
+  }, []);
   useEffect(() => {
     dis(getCookieUser());
   }, [path]);
@@ -129,115 +145,136 @@ const SideMenu = () => {
             <p className="text-xl font-bold ">Categories</p>
           </div>
           <div className="categories">
-            <div className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
-              <p className="">Electronic</p>
-              <KeyboardArrowRightIcon
-                sx={{ fontSize: "1.4rem", color: "gray" }}
-              />
-            </div>
-            <div className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
-              <p className="">Shoes</p>
-              <KeyboardArrowRightIcon
-                sx={{ fontSize: "1.4rem", color: "gray" }}
-              />
-            </div>
-            <div className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
-              <p className="">Groceries</p>
-              <KeyboardArrowRightIcon
-                sx={{ fontSize: "1.4rem", color: "gray" }}
-              />
-            </div>
-            <div className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
-              <p className="">Play Station</p>
-              <KeyboardArrowRightIcon
-                sx={{ fontSize: "1.4rem", color: "gray" }}
-              />
-            </div>
-            <div className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
-              <p className="">Watches</p>
-              <KeyboardArrowRightIcon
-                sx={{ fontSize: "1.4rem", color: "gray" }}
-              />
-            </div>
+            {categoryList.slice(0, showCount).map((category: any) => {
+              return (
+                <Link href={`/category?cid=${category._id}&cname=${category.categoryName}`}>
+                
+                <div
+                  key={category._id}
+                  className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]"
+                >
+                  <p className="">{category.categoryName}</p>
+                  <KeyboardArrowRightIcon
+                    sx={{ fontSize: "1.4rem", color: "gray" }}
+                  />
+                </div>
+                </Link>
+
+              );
+            })}
+            {categoryList.length < 5 ? (
+              //dont show more button
+              ""
+            ) : (
+              <div className="buttons mt-5 w-full flex items-center justify-center">
+                {/* buttons */}
+                {showCount >= categoryList.length ? (
+                  <Button
+                    onClick={() => setShowCount(4)}
+                    className="w-max text-gray-500"
+                  >
+                    <KeyboardArrowUpOutlinedIcon className="text-md" />
+                    <p>Show Less</p>
+                  </Button>
+                ) : (
+                  <Button
+                    onClick={() => setShowCount((prev) => prev + 4)}
+                    className="w-max text-gray-500"
+                  >
+                    <KeyboardArrowDownOutlinedIcon className="text-md" />
+                    <p>Show More</p>
+                  </Button>
+                )}
+              </div>
+            )}
           </div>
         </div>
         <Divider sx={{ marginBlock: "1.1rem" }} />
-        {/* filter section */}
-        <div className="filter-section">
-          {/* menutitle */}
-          <div className="side-menu-title ml-7 my-3 flex items-center">
-            <TuneIcon className="mr-2" />
-            <p className="text-xl font-bold ">Filter</p>
-          </div>
-          {/* pricerange */}
-          <div className="price-range-section">
-            <p className="price-text pl-7 py-3 text-md font-bold">Price</p>
-            <div className="price-range flex flex-col items-center justify-center">
-              <Box sx={{ width: 200 }}>
-                <Slider
-                  disableSwap
-                  value={rangeValues}
-                  onChange={handleChange}
-                  min={0}
-                  max={100000}
-                />
-              </Box>
-              <div className="range-text mt-3  w-[80%] flex justify-around items-center">
-                <p className="text-sm">
-                  Min
-                  <input
-                    value={rangeValues[0]}
-                    onChange={handleInputValueChange("inp0")}
-                    className="border border-2 border-gray-200 ml-2 rounded-md outline-none py-1 px-1 w-[60px] text-center"
-                  />
-                </p>
-                <p>-</p>
-                <p className="text-sm">
-                  Max
-                  <input
-                    value={rangeValues[1]}
-                    onChange={handleInputValueChange("inp1")}
-                    className="border border-2 border-gray-200 ml-2 rounded-md outline-none py-1 px-1 w-[60px] text-center"
-                  />
-                </p>
+        {showFilterOptionsPath.includes(String(path)) ? (
+          <>
+            {/* filter */}
+            <div className="filter-section">
+              {/* menutitle */}
+              <div className="side-menu-title ml-7 my-3 flex items-center">
+                <TuneIcon className="mr-2" />
+                <p className="text-xl font-bold ">Filter</p>
               </div>
-            </div>
-          </div>
-          {/* <p>
+              {/* pricerange */}
+              <div className="price-range-section">
+                <p className="price-text pl-7 py-3 text-md font-bold">Price</p>
+                <div className="price-range flex flex-col items-center justify-center">
+                  <Box sx={{ width: 200 }}>
+                    <Slider
+                      disableSwap
+                      value={rangeValues}
+                      onChange={handleChange}
+                      min={0}
+                      max={100000}
+                    />
+                  </Box>
+                  <div className="range-text mt-3  w-[80%] flex justify-around items-center">
+                    <p className="text-sm">
+                      Min
+                      <input
+                        value={rangeValues[0]}
+                        onChange={handleInputValueChange("inp0")}
+                        className="border border-2 border-gray-200 ml-2 rounded-md outline-none py-1 px-1 w-[60px] text-center"
+                      />
+                    </p>
+                    <p>-</p>
+                    <p className="text-sm">
+                      Max
+                      <input
+                        value={rangeValues[1]}
+                        onChange={handleInputValueChange("inp1")}
+                        className="border border-2 border-gray-200 ml-2 rounded-md outline-none py-1 px-1 w-[60px] text-center"
+                      />
+                    </p>
+                  </div>
+                </div>
+              </div>
+              {/* <p>
           searchnow {searchRangeValues[0]} - {searchRangeValues[1]}
         </p> */}
-        </div>
-        {/* price high to low  */}
-        <div className="stock-section ml-4 mt-3">
-          <Checkbox
-            checked={lowHigh === "highToLow"}
-            onChange={() => handleLowHighChage("highToLow")}
-            id="highToLow"
-          />
-          <label htmlFor="highToLow" className="cursor-pointer">
-            High To Lows
-          </label>
-        </div>
-        {/* price low to high  */}
-        <div className="stock-section ml-4">
-          <Checkbox
-            checked={lowHigh === "lowToHigh"}
-            onChange={() => handleLowHighChage("lowToHigh")}
-            id="lowToHigh"
-          />
-          <label htmlFor="lowToHigh" className="cursor-pointer">
-            Low to High
-          </label>
-        </div>
-        {/* availabe in stock  */}
-        <p className="stock-text pl-7 pt-3 pb-1 text-md font-bold">Stock</p>
-        <div className="stock-section ml-4">
-          <Checkbox id="available" />
-          <label htmlFor="available" className="cursor-pointer">
-            Available in Stock
-          </label>
-        </div>
-        <Divider sx={{ marginBlock: "1.1rem" }} />
+            </div>
+            {/* price high to low  */}
+            <div className="stock-section ml-4 mt-3">
+              <Checkbox
+                checked={lowHigh === "highToLow"}
+                onChange={() => handleLowHighChage("highToLow")}
+                id="highToLow"
+              />
+              <label htmlFor="highToLow" className="cursor-pointer">
+                High To Lows
+              </label>
+            </div>
+            {/* price low to high  */}
+            <div className="stock-section ml-4">
+              <Checkbox
+                checked={lowHigh === "lowToHigh"}
+                onChange={() => handleLowHighChage("lowToHigh")}
+                id="lowToHigh"
+              />
+              <label htmlFor="lowToHigh" className="cursor-pointer">
+                Low to High
+              </label>
+            </div>
+            {/* availabe in stock  */}
+            <p className="stock-text pl-7 pt-3 pb-1 text-md font-bold">Stock</p>
+            <div className="stock-section ml-4">
+              <Checkbox id="available" />
+              <label htmlFor="available" className="cursor-pointer">
+                Available in Stock
+              </label>
+            </div>
+            <Divider sx={{ marginBlock: "1.1rem" }} />
+          </>
+        ) : (
+          // dont show filter option
+          ""
+          // <p>not allowed</p>
+        )}
+
         {/* account */}
 
         <div className="side-menu-title ml-7 my-3 flex items-center">
