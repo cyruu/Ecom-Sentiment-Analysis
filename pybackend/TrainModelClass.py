@@ -40,16 +40,16 @@ class TrainModelClass:
         print("-----------------------------------------------------------------------------")
         print("Started training Vocabulary...")
         # load preprocessed sentences from file
-        # print("loading preprocessed sentences from file")
-        # # loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
-        # with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
-        #     if 'cachedpreprocessedsentences' in f:
-        #         loadedPreprocessedSentences = f['cachedpreprocessedsentences'][:] # type: ignore
-        #         loadedPreprocessedSentences = [bs.decode('utf-8') for bs in loadedPreprocessedSentences] # type: ignore
-        #     else:
-        #         print("Dataset 'cachedpreprocessedsentences' not found.")
-        # print("done")
-        print("Creating vocabulary array")
+        print("loading preprocessed sentences from file")
+        # loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
+        with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
+            if 'cachedpreprocessedsentences' in f:
+                loadedPreprocessedSentences = f['cachedpreprocessedsentences'][:] # type: ignore
+                loadedPreprocessedSentences = [bs.decode('utf-8') for bs in loadedPreprocessedSentences] # type: ignore
+            else:
+                print("Dataset 'cachedpreprocessedsentences' not found.")
+        print("done")
+        print("Creating tf array")
 
         vocabulary = self.tfidf.createVocabulary(loadedPreprocessedSentences)
         print("Done")

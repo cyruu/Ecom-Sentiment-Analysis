@@ -11,7 +11,7 @@ sentences = [
 
 ]
 
-df = pd.read_csv("writtentest.csv")
+df = pd.read_csv("20000.csv")
 sentences = df["review"].to_numpy()
 # label = df["label"].to_numpy()
 
@@ -21,11 +21,11 @@ sentences = df["review"].to_numpy()
 # 4. train IDF Matrix
 # 5. train TF-IDF Matrix
 
-# trainModel.trainPreprocessSentences(sentences) #need spacy
+trainModel.trainPreprocessSentences(sentences)
 
 trainModel.trainVocabulary(sentences)
 
-# trainModel.trainTfMatrix()
+trainModel.trainTfMatrix()
 
 # trainModel.trainIdfMatrix()
 
