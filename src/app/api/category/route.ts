@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
   return NextResponse.json({
     msg: "Search found ",
     // savedUser,
-    CategoryProducts,
+    CategoryProducts,  
     statusCode: 200,
   });
 }
