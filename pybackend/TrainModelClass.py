@@ -34,7 +34,7 @@ class TrainModelClass:
 
 
 
-    def trainVocabulary(self):
+    def trainVocabulary(self,loadedPreprocessedSentences):
         startTime = datetime.datetime.now()
         print()
         print("-----------------------------------------------------------------------------")
@@ -49,7 +49,7 @@ class TrainModelClass:
             else:
                 print("Dataset 'cachedpreprocessedsentences' not found.")
         print("done")
-        print("Creating vocabulary array")
+        print("Creating tf array")
 
         vocabulary = self.tfidf.createVocabulary(loadedPreprocessedSentences)
         print("Done")

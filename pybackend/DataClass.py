@@ -1,6 +1,6 @@
 import json
-import spacy
-from spacy.lang.en.stop_words import STOP_WORDS
+# import spacy
+# from spacy.lang.en.stop_words import STOP_WORDS
 from getSingular import getSingular
 import re
 
@@ -21,7 +21,7 @@ class DataClass:
             self.contradictionDictionary = json.load(f)
             
         #import getSingular function
-        self.nlp = spacy.load("en_core_web_sm")
+        # self.nlp = spacy.load("en_core_web_sm")
 
     
         self.myStopWords = [
