@@ -15,7 +15,7 @@ const SearchInput = () => {
       return false;
     }
     // const encodedSearchQuery=encodeURI(searchQuery);
-    setSearchQuery("");
+    // setSearchQuery("");
     router.push(`/search?q=${searchQuery}`);
 
     // console.log("current query", encodedSearchQuery);
