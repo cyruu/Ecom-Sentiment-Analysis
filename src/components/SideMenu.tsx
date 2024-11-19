@@ -30,36 +30,6 @@ const SideMenu = () => {
   const path = usePathname();
   const router = useRouter();
   const dis = useDispatch<ThunkDispatch<any, any, any>>();
-  const showFilterOptionsPath = ["/search", "/category"];
-  // console.log(
-  //   "sidemenu show or not",
-  //   path,
-  //   showFilterOptionsPath,
-  //   showFilterOptionsPath.includes(String(path))
-  // );
-
-  const [rangeValues, setRangeValues] = useState<number[]>([500, 30000]);
-  const [searchRangeValues, setSearchRangeValues] = useState<number[]>([
-    0, 10000,
-  ]);
-  // price high to low vice versa
-  const [lowHigh, setLowHigh] = useState<String | null>(null);
-
-  const handleLowHighChage = (option: String | null) => {
-    // Toggle the selected option or deselect if already selected
-    setLowHigh((prev) => (prev == option ? null : option));
-  };
-  const handleChange = (event: Event, newValue: number | number[]) => {
-    setRangeValues(newValue as number[]);
-  };
-
-  const handleInputValueChange = (inp: any) => {
-    return function (e: any) {
-      if (inp == "inp0") setRangeValues((prev) => [e.target.value, prev[1]]);
-      else if (inp == "inp1")
-        setRangeValues((prev) => [prev[0], e.target.value]);
-    };
-  };
 
   const handleLogout = async () => {
     // notify("hello", 200);
@@ -85,15 +55,7 @@ const SideMenu = () => {
   useEffect(() => {
     dis(getCookieUser());
   }, [path]);
-  // range
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setSearchRangeValues([rangeValues[0], rangeValues[1]]);
-    }, 500);
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [rangeValues]);
+
   return (
     <div>
       <div
@@ -186,90 +148,6 @@ const SideMenu = () => {
           </div>
         </div>
         <Divider sx={{ marginBlock: "1.1rem" }} />
-        {showFilterOptionsPath.includes(String(path)) ? (
-          <>
-            {/* filter */}
-            <div className="filter-section">
-              {/* menutitle */}
-              <div className="side-menu-title ml-7 my-3 flex items-center">
-                <TuneIcon className="mr-2" />
-                <p className="text-xl font-bold ">Filter</p>
-              </div>
-              {/* pricerange */}
-              <div className="price-range-section">
-                <p className="price-text pl-7 py-3 text-md font-bold">Price</p>
-                <div className="price-range flex flex-col items-center justify-center">
-                  <Box sx={{ width: 200 }}>
-                    <Slider
-                      disableSwap
-                      value={rangeValues}
-                      onChange={handleChange}
-                      min={0}
-                      max={100000}
-                    />
-                  </Box>
-                  <div className="range-text mt-3  w-[80%] flex justify-around items-center">
-                    <p className="text-sm">
-                      Min
-                      <input
-                        value={rangeValues[0]}
-                        onChange={handleInputValueChange("inp0")}
-                        className="border border-2 border-gray-200 ml-2 rounded-md outline-none py-1 px-1 w-[60px] text-center"
-                      />
-                    </p>
-                    <p>-</p>
-                    <p className="text-sm">
-                      Max
-                      <input
-                        value={rangeValues[1]}
-                        onChange={handleInputValueChange("inp1")}
-                        className="border border-2 border-gray-200 ml-2 rounded-md outline-none py-1 px-1 w-[60px] text-center"
-                      />
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* <p>
-          searchnow {searchRangeValues[0]} - {searchRangeValues[1]}
-        </p> */}
-            </div>
-            {/* price high to low  */}
-            <div className="stock-section ml-4 mt-3">
-              <Checkbox
-                checked={lowHigh === "highToLow"}
-                onChange={() => handleLowHighChage("highToLow")}
-                id="highToLow"
-              />
-              <label htmlFor="highToLow" className="cursor-pointer">
-                High To Lows
-              </label>
-            </div>
-            {/* price low to high  */}
-            <div className="stock-section ml-4">
-              <Checkbox
-                checked={lowHigh === "lowToHigh"}
-                onChange={() => handleLowHighChage("lowToHigh")}
-                id="lowToHigh"
-              />
-              <label htmlFor="lowToHigh" className="cursor-pointer">
-                Low to High
-              </label>
-            </div>
-            {/* availabe in stock  */}
-            <p className="stock-text pl-7 pt-3 pb-1 text-md font-bold">Stock</p>
-            <div className="stock-section ml-4">
-              <Checkbox id="available" />
-              <label htmlFor="available" className="cursor-pointer">
-                Available in Stock
-              </label>
-            </div>
-            <Divider sx={{ marginBlock: "1.1rem" }} />
-          </>
-        ) : (
-          // dont show filter option
-          ""
-          // <p>not allowed</p>
-        )}
 
         {/* account */}
 
