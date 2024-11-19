@@ -49,7 +49,7 @@ class TrainModelClass:
             else:
                 print("Dataset 'cachedpreprocessedsentences' not found.")
         print("done")
-        print("Creating tf array")
+        print("Creating vocabulary array")
 
         vocabulary = self.tfidf.createVocabulary(loadedPreprocessedSentences)
         print("Done")

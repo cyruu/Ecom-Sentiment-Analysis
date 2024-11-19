@@ -61,8 +61,11 @@ class TfIdfClass:
         print("calculating totalDocContainingTokenCount values")
         # check for all token in vocab
         # iterate through all token in vocab
+        i=1
         for token in vocabulary:
             # check for every sentence
+            print("counting for token ",token,i)
+            i+=1
             for sentence in sentences:
                 tokenizedSentence = sentence.split()
                 # if token in sentence add one to dict for that token
