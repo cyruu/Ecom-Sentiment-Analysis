@@ -1,9 +1,8 @@
 "use client";
-import { useState } from "react";
-// import searchResult from "@/app/api/search/route";
+import { useEffect, useState } from "react";
 import SearchIcon from "@mui/icons-material/Search";
 import { useRouter } from "next/navigation";
-// import { encode } from "punycode";
+
 const SearchInput = () => {
   const [searchQuery, setSearchQuery] = useState("");
   // const [resultArr, setResultArr]= useState([])
@@ -12,17 +11,23 @@ const SearchInput = () => {
 
   const onSearch = (event: React.FormEvent) => {
     event.preventDefault();
+    if (searchQuery.trim() == "") {
+      return false;
+    }
     // const encodedSearchQuery=encodeURI(searchQuery);
     setSearchQuery("");
     router.push(`/search?q=${searchQuery}`);
 
     // console.log("current query", encodedSearchQuery);
   };
+
   return (
     <div>
       <div className="border rounded-lg overflow-hidden">
         <form onSubmit={onSearch}>
           <input
+            id="searchbar"
+            autoComplete="off"
             placeholder="Search"
             className="w-[500px] px-3 py-1 border-none outline-none"
             value={searchQuery}
