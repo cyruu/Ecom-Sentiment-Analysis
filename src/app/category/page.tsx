@@ -87,10 +87,10 @@ const Category = () => {
     };
   }, [rangeValues, OriginalCatProducts]);
 
-  // // high low checkbox
-  // useEffect(() => {
-  //   updateLowHighProducts();
-  // }, [lowHigh]);
+  // high low checkbox
+  useEffect(() => {
+    updateLowHighProducts();
+  }, [lowHigh]);
 
   return (
     <div>
@@ -142,7 +142,7 @@ const Category = () => {
         </p> */}
           </div>
           {/* price high to low  */}
-          <div className="stock-section ml-9  mt-8">
+          <div className="stock-section ml-9 mt-8">
             <FormControlLabel
               control={
                 <Checkbox
@@ -179,7 +179,7 @@ const Category = () => {
             <div className="poppins font-thinner flex my-5 text-3xl justify-center items-center">
               {cname} Products
             </div>
-            <div className="cardListRow grid mt-5 mx-10 grid-cols-5 gap-6 items-start">
+            <div className="cardListRow grid grid-cols-4 items-center pl-12">
               {catProducts.map((product: any) => {
                 return <Card key={product._id} product={product} />;
               })}

@@ -64,7 +64,7 @@ const Header = () => {
           </Link>
         </div>
 
-        <SearchInput/>
+        <SearchInput />
         {/* <div className="border rounded-lg overflow-hidden">
           <input
             type="text"
@@ -141,9 +141,15 @@ const Header = () => {
               </Menu>
             </>
           )}
-          <Link href="/cart" className="ml-8">
-            <ShoppingBagOutlinedIcon sx={{ fontSize: "1.8rem" }} />
-          </Link>
+          {loggedInUser ? (
+            <Link href={`/cart?uid=${loggedInUser.userId}`} className="ml-8">
+              <ShoppingBagOutlinedIcon sx={{ fontSize: "1.8rem" }} />
+            </Link>
+          ) : (
+            <Link href="/login" className="ml-8">
+              <ShoppingBagOutlinedIcon sx={{ fontSize: "1.8rem" }} />
+            </Link>
+          )}
         </div>
       </nav>
     </>

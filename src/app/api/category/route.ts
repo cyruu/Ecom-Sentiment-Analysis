@@ -8,11 +8,11 @@ export async function POST(request: NextRequest) {
   console.log("connected");
   const reqbody = await request.json();
   const { cid } = reqbody;
-  console.log(cid);
+  // console.log(cid);
   const CategoryProducts = await Product.find({
     categoryId: new mongoose.Types.ObjectId(String(cid)),
   });
-  console.log(CategoryProducts);
+  // console.log(CategoryProducts);
 
   return NextResponse.json({
     msg: "Search found ",
