@@ -9,7 +9,7 @@ print("loaded from cache")
 # loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
 # import  h5py
 
-# # Cached preprocessed sentences
+# Cached preprocessed sentences
 # print("Cached preprocessed sentences Array")
 # with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
 #     if 'cachedpreprocessedsentences' in f:
@@ -32,20 +32,15 @@ print("loaded from cache")
 
 
 # cached Tf array
-print("Cached Tf Matrix")
-with h5py.File('cachedtfarray.h5', 'r') as f:
-    if 'cachedtfarray' in f:
-        loadedTfArray = f['cachedtfarray'][:] # type: ignore
-        # tf_array = np.array(f['cachedtfarray'], dtype=int)
-        # formatted_array = np.array2string(tf_array, separator=',')
-        loadedTfArray = [bs.decode('utf-8') for bs in loadedTfArray] # type: ignore
-        print(loadedTfArray)
-        # print(formatted_array)
-        
-        df = pd.DataFrame(loadedTfArray, )
-        print(df)
-    else:
-        print("Dataset 'cachedtfarray' not found.")
+# print("Cached Tf Matrix")
+# with h5py.File('cachedtfarray.h5', 'r') as f:
+#     if 'cachedtfarray' in f:
+#         loadedTfArray = f['cachedtfarray'][:] # type: ignore
+#         # loadedTfArray = [bs.decode('utf-8') for bs in loadedTfArray] # type: ignore
+#         print(loadedTfArray)
+#     else:
+#         print("Dataset 'cachedtfarray' not found.")
+
 
 
 # # cached IDF array
