@@ -16,7 +16,7 @@ export async function GET() {
     }
     categoryList = await Category.find({});
     if (categoryList) {
-      await redis.set("categoryList", JSON.stringify(categoryList), "EX", 60);
+      await redis.set("categoryList", JSON.stringify(categoryList));
       return NextResponse.json({
         msg: "Category list found",
         categoryList,
