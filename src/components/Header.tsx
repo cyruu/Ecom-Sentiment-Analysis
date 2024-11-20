@@ -126,10 +126,17 @@ const Header = () => {
                   "aria-labelledby": "basic-button",
                 }}
               >
-                <MenuItem className="px-4">
-                  <PersonOutlinedIcon />
-                  <p className="ml-1">Profile</p>
-                </MenuItem>
+                <Link href={`/profile?uid=${loggedInUser.userId}`}>
+                  <MenuItem
+                    className="px-4"
+                    onClick={() => {
+                      handleClose();
+                    }}
+                  >
+                    <PersonOutlinedIcon />
+                    <p className="ml-1">Profile</p>
+                  </MenuItem>
+                </Link>
                 <MenuItem className="px-4 mt-2">
                   <CategoryOutlinedIcon />
                   <p className="ml-2">My Products</p>

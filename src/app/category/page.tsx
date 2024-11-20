@@ -56,7 +56,7 @@ const Category = () => {
   async function getCategoryProducts() {
     try {
       // setLoading(true);
-      const { data: resData } = await axios.post("api/category", { cid });
+      const { data: resData } = await axios.post("/api/category", { cid });
       console.log("API Response:", resData.CategoryProducts);
       setCatProducts(resData.CategoryProducts);
       setOriginalCatProducts(resData.CategoryProducts);
@@ -122,7 +122,7 @@ const Category = () => {
                     <input
                       value={rangeValues[0]}
                       onChange={handleInputValueChange("inp0")}
-                      className="border border-2 border-gray-200 ml-2 rounded-md outline-none py-1 px-1 w-[60px] text-center"
+                      className="border-2 border-gray-200 ml-2 rounded-md outline-none py-1 px-1 w-[60px] text-center"
                     />
                   </p>
                   <p>-</p>
@@ -131,7 +131,7 @@ const Category = () => {
                     <input
                       value={rangeValues[1]}
                       onChange={handleInputValueChange("inp1")}
-                      className="border border-2 border-gray-200 ml-2 rounded-md outline-none py-1 px-1 w-[60px] text-center"
+                      className="border-2 border-gray-200 ml-2 rounded-md outline-none py-1 px-1 w-[60px] text-center"
                     />
                   </p>
                 </div>

@@ -6,8 +6,7 @@ import "../css/sidebar.css";
 import "../css/landingpage.css";
 import { ThemeProvider } from "@mui/material";
 import { theme } from "@/helper/theme";
-import Header from "@/components/Header";
-import SideMenu from "@/components/SideMenu";
+import { Header, SideMenu } from "@/index";
 import { Provider } from "react-redux";
 import { store } from "@/slices/store";
 export default function RootLayout({

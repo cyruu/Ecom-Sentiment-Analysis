@@ -46,7 +46,7 @@ const SideMenu = () => {
     const { data: resData } = await axios.get(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/getcategory`
     );
-    console.log("categories in sidemenu", resData.categoryList);
+    // console.log("categories in sidemenu", resData.categoryList);
     setCategoryList(resData.categoryList);
   }
   useEffect(() => {
