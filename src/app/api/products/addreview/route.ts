@@ -36,9 +36,9 @@ export async function POST(request: NextRequest) {
 
     await redis.set(
       `ReviewsList/${pId}`,
-      JSON.stringify(cachedReviews)
-      // "EX",
-      // 60
+      JSON.stringify(cachedReviews),
+      "EX",
+      60
     );
 
     return NextResponse.json({

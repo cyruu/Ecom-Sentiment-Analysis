@@ -13,6 +13,8 @@ import {
   Slider,
   FormControlLabel,
 } from "@mui/material";
+import AllCategoryLists from "@/components/AllCategoryLists";
+import { log } from "console";
 const Search = () => {
   const [SearchProducts, setSearchProducts] = useState([]);
   const [OriginalSearchProducts, setOriginalSearchProducts] = useState([]);
@@ -50,6 +52,7 @@ const Search = () => {
     const { data: resData } = await axios.post("api/search", {
       searchQuery,
     });
+
     setOriginalSearchProducts(resData.SearchProducts);
     setSearchProducts(resData.SearchProducts);
     setLoading(false);
@@ -93,7 +96,7 @@ const Search = () => {
   }, [lowHigh]);
   return (
     <div className="search-page-container flex">
-      <div className="filter-menu w-[300px] h-[90vh] bg-white fixed top-[10vh]">
+      <div className="filter-menu w-[300px] h-[90vh] bg-white fixed top-[10vh] overflow-y-auto">
         <>
           {/* filter */}
           <div className="filter-section mt-10">
@@ -167,6 +170,10 @@ const Search = () => {
             />
           </div>{" "}
           {/* <Divider sx={{ marginBlock: "1.1rem" }} /> */}
+          <Divider
+            sx={{ marginBlock: "1.1rem", width: "90%", marginInline: "auto" }}
+          />
+          <AllCategoryLists />
         </>
       </div>
       {/* prouct cards */}

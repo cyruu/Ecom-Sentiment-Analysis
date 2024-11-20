@@ -9,6 +9,7 @@ import { theme } from "@/helper/theme";
 import { Header, SideMenu } from "@/index";
 import { Provider } from "react-redux";
 import { store } from "@/slices/store";
+import Footer from "@/components/Footer";
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -22,10 +23,11 @@ export default function RootLayout({
             <title>Ecom</title>
             <link rel="icon" href="/favicon.ico" type="image/x-icon" />
           </head>
-          <body className="mainbody min-h-screen min-w-screen">
+          <body className="flex flex-col min-h-screen">
             <Header />
             <SideMenu />
-            {children}
+            <main className="flex-grow">{children}</main>
+            <Footer />
           </body>
         </html>
       </ThemeProvider>

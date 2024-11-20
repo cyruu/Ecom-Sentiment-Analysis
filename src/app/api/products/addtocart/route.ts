@@ -39,9 +39,9 @@ export async function POST(request: NextRequest) {
 
   await redis.set(
     `cartItemsList`,
-    JSON.stringify(cachedCartItemsList)
-    // "EX",
-    // 60
+    JSON.stringify(cachedCartItemsList),
+    "EX",
+    60
   );
   return NextResponse.json({
     msg: "Product Added to Cart",

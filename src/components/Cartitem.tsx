@@ -10,8 +10,16 @@ import { useSelector } from "react-redux";
 import { usePathname, useRouter } from "next/navigation";
 import { log } from "console";
 import { ToastContainer } from "react-toastify";
-const Cartitem = ({ product, setCartItemUpdated }: any) => {
+const Cartitem = ({
+  product,
+  setCartItemUpdated,
+  setquantityChange,
+  setupdatedCartList,
+  cartList,
+}: any) => {
   //get userid
+  console.log("product from cart db", product);
+
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const userid = loggedInUser?.userId;
   const router = useRouter();
@@ -49,7 +57,13 @@ const Cartitem = ({ product, setCartItemUpdated }: any) => {
           <p className="text-[1.2rem] font-light">{product.productName}</p>
           <h1 className="mt-[5px] poppins font-medium ">Rs. {product.price}</h1>
           <div className="absolute top-[65px] left-[100px]">
-            <Plusminus quan={product.quantity} />
+            <Plusminus
+              quan={product.quantity}
+              cartId={product._id}
+              setquantityChange={setquantityChange}
+              setupdatedCartList={setupdatedCartList}
+              cartList={cartList}
+            />
           </div>
           <p className="absolute w-max items-center justify-center top-[110px] text-[0.8rem] font-light">
             <DoneIcon

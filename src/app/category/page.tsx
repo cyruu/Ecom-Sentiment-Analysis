@@ -1,10 +1,11 @@
 "use client";
 import { Card, removeSidebar, SearchPageSkeleton } from "@/index";
-import { Box, Checkbox, FormControlLabel, Slider } from "@mui/material";
+import { Box, Checkbox, Divider, FormControlLabel, Slider } from "@mui/material";
 import axios from "axios";
 import TuneIcon from "@mui/icons-material/Tune";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import AllCategoryLists from "@/components/AllCategoryLists";
 const Category = () => {
   // const [categoryProducts, setCategoryProducts] = useState([]);
   const [catProducts, setCatProducts] = useState([]);
@@ -94,7 +95,7 @@ const Category = () => {
 
   return (
     <div>
-      <div className="filter-menu w-[300px] h-[90vh] bg-white fixed top-[10vh]">
+      <div className="filter-menu w-[300px] h-[90vh] bg-white fixed top-[10vh] overflow-y-auto">
         <>
           {/* filter */}
           <div className="filter-section mt-10">
@@ -167,7 +168,10 @@ const Category = () => {
               className="cursor-pointer"
             />
           </div>{" "}
-          {/* <Divider sx={{ marginBlock: "1.1rem" }} /> */}
+          <Divider sx={{ marginBlock: "1.1rem", width:"90%", marginInline:"auto" }} />
+          {/* Category list*/}
+          <AllCategoryLists/>
+          
         </>
       </div>
       {/* category products */}

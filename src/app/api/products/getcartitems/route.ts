@@ -30,9 +30,9 @@ export async function POST(request: NextRequest) {
     if (cartItemsList) {
       await redis.set(
         "cartItemsList",
-        JSON.stringify(cartItemsList)
-        // "EX",
-        // 60
+        JSON.stringify(cartItemsList),
+        "EX",
+        60
       );
       return NextResponse.json({
         msg: "Cart Items list found",
