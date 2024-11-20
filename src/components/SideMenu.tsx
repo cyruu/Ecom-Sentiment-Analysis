@@ -109,19 +109,17 @@ const SideMenu = () => {
           <div className="categories">
             {categoryList.slice(0, showCount).map((category: any) => {
               return (
-                <Link href={`/category?cid=${category._id}&cname=${category.categoryName}`}>
-                
-                <div
+                <Link
+                  href={`/category?cid=${category._id}&cname=${category.categoryName}`}
                   key={category._id}
-                  className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]"
                 >
-                  <p className="">{category.categoryName}</p>
-                  <KeyboardArrowRightIcon
-                    sx={{ fontSize: "1.4rem", color: "gray" }}
-                  />
-                </div>
+                  <div className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
+                    <p className="">{category.categoryName}</p>
+                    <KeyboardArrowRightIcon
+                      sx={{ fontSize: "1.4rem", color: "gray" }}
+                    />
+                  </div>
                 </Link>
-
               );
             })}
             {categoryList.length < 5 ? (

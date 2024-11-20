@@ -34,7 +34,7 @@ class TrainModelClass:
 
 
 
-    def trainVocabulary(self,loadedPreprocessedSentences):
+    def trainVocabulary(self):
         startTime = datetime.datetime.now()
         print()
         print("-----------------------------------------------------------------------------")
