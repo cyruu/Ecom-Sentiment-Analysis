@@ -6,17 +6,19 @@ import axios from "axios";
 import { Button, Divider } from "@mui/material";
 import AddShoppingCartOutlinedIcon from "@mui/icons-material/AddShoppingCartOutlined";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 const page = () => {
   const router = useRouter();
-  const loggedInUser = useSelector((state: any) => state.loggedInUser);
+  // const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const [cartItemUpdated, setCartItemUpdated] = useState(true);
   // console.log("cart directliy reload", loggedInUser);
   const [loading, setLoading] = useState(true);
   // const [loading, setLoading] = useState(false);
   const [cartList, setcartList] = useState([]);
   var totalPrice = 0;
+  const search = useSearchParams();
+  const uid = search ? search.get("uid") : null;
   useEffect(() => {
     pullCartItems();
   }, [cartItemUpdated]);
@@ -27,7 +29,7 @@ const page = () => {
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/getcartitems`,
       {
         msg: "sending user id",
-        userId: loggedInUser.userId,
+        userId: uid,
       }
     );
     setcartList(resData.cartItemsList);

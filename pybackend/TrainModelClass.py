@@ -34,7 +34,7 @@ class TrainModelClass:
 
 
 
-    def trainVocabulary(self,loadedPreprocessedSentences):
+    def trainVocabulary(self):
         startTime = datetime.datetime.now()
         print()
         print("-----------------------------------------------------------------------------")
@@ -187,8 +187,13 @@ class TrainModelClass:
         loadedTfArray = np.array(loadedTfArray)
         loadedTfArray = pd.DataFrame(loadedTfArray,columns=loadedVocabulary)
         loadedIdfArray = np.array(loadedTfArray)
-        loadedIdfArray = pd.DataFrame(loadedIdfArray,columns=loadedVocabulary)
+        loadedIdfArray = pd.DataFrame(loadedIdfArray[0],columns=loadedVocabulary)
         print("done")
+
+        print(f"Shape of loadedTfArray: {loadedTfArray.shape}")
+        print(f"Length of loadedVocabulary: {len(loadedVocabulary)}")
+
+        print("...........")
         print("Creating Tf-Idf array")
         tfIdfMatrix = self.tfidf.calculateTfIdfMatrix(loadedPreprocessedSentences,loadedTfArray,loadedIdfArray,loadedVocabulary)
         print("done")

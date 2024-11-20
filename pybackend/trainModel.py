@@ -4,12 +4,12 @@ import pandas as pd
 trainModel = TrainModelClass()
 
 # working with test sentences (correct)
-sentences = [
-    "i love food",
-    "great service",
-    "i hate ambiance"
+# sentences = [
+#     "i love food",
+#     "great service",
+#     "i hate ambiance"
 
-]
+# ]
 
 df = pd.read_csv("test.csv")
 sentences = df["review"].to_numpy()
@@ -21,7 +21,7 @@ sentences = df["review"].to_numpy()
 # 4. train IDF Matrix
 # 5. train TF-IDF Matrix
 
-trainModel.trainPreprocessSentences(sentences)
+# trainModel.trainPreprocessSentences(sentences)
 
 # trainModel.trainVocabulary(sentences)
 
@@ -29,7 +29,7 @@ trainModel.trainPreprocessSentences(sentences)
 
 # trainModel.trainIdfMatrix()
 
-# trainModel.trainTfIdfMatrix()
+trainModel.trainTfIdfMatrix()
 
 
 

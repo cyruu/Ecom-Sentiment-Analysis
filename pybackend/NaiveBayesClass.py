@@ -155,4 +155,3 @@ class NaiveBayesClass:
                 print("negative")
                 return "negative"
 
-
