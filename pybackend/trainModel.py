@@ -11,7 +11,7 @@ trainModel = TrainModelClass()
 
 # ]
 
-df = pd.read_csv("cyrustest.csv")
+df = pd.read_csv("test.csv")
 sentences = df["review"].to_numpy()
 # label = df["label"].to_numpy()
 
@@ -23,13 +23,13 @@ sentences = df["review"].to_numpy()
 
 # trainModel.trainPreprocessSentences(sentences)
 
-# trainModel.trainVocabulary()
+# trainModel.trainVocabulary(sentences)
 
-trainModel.trainTfMatrix()
+# trainModel.trainTfMatrix()
 
 # trainModel.trainIdfMatrix()
 
-# trainModel.trainTfIdfMatrix()
+trainModel.trainTfIdfMatrix()
 
 
 

@@ -21,14 +21,14 @@ print("loaded from cache")
 #         print("Dataset 'cachedpreprocessedsentences' not found.")
 
 # cached vocabulary
-print("Cached Vocabulary Array")
-with h5py.File('cachedvocabulary.h5', 'r') as f:
-    if 'cachedvocabulary' in f:
-        loadedVocabulary = f['cachedvocabulary'][:] # type: ignore
-        loadedVocabulary = [bs.decode('utf-8') for bs in loadedVocabulary] # type: ignore
-        print(loadedVocabulary,len(loadedVocabulary))
-    else:
-        print("Dataset 'cachedvocabulary' not found.")
+# print("Cached Vocabulary Array")
+# with h5py.File('cachedvocabulary.h5', 'r') as f:
+#     if 'cachedvocabulary' in f:
+#         loadedVocabulary = f['cachedvocabulary'][:] # type: ignore
+#         loadedVocabulary = [bs.decode('utf-8') for bs in loadedVocabulary] # type: ignore
+#         print(loadedVocabulary,len(loadedVocabulary))
+#     else:
+#         print("Dataset 'cachedvocabulary' not found.")
 
 
 # cached Tf array
