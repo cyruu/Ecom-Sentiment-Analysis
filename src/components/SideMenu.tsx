@@ -100,7 +100,7 @@ const SideMenu = () => {
           </Link>
         </div>
         {/* category section */}
-        <div className="category-section ">
+        <div onClick={removeSidebar} className="category-section ">
           {/* menutitle */}
           <div className="side-menu-title ml-7 my-3 flex items-center">
             <AppsIcon className="mr-2" />
