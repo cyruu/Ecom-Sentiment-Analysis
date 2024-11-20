@@ -11,6 +11,7 @@ import BookmarkAddIcon from "@mui/icons-material/BookmarkAdd";
 import { ToastContainer } from "react-toastify";
 import { Button, Skeleton } from "@mui/material";
 import { ProductDetailSkeleton } from "@/index";
+
 const ProductDescription = ({ product, loading, productReviews }: any) => {
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const [sentimentCount, setSentimentCount] = useState({
@@ -49,7 +50,12 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
     <div className="min-h-[90vh] flex flex-col items-center">
       <ToastContainer />
       {/* <ProductPageSkeleton /> */}
-      <div className="flex items-start w-full h-[550px] rounded-lg shadow-md bg-white mx-auto my-10">
+      <div
+        style={{
+          background: "linear-gradient(60deg, green 25%, gray 75%, red 100%)",
+        }}
+        className="flex items-start w-full h-[550px] rounded-lg shadow-md bg-blue-400 mx-auto my-10"
+      >
         <div className="imageContainer  rounded-lg  overflow-hidden w-[400px] m-5">
           {loading ? (
             <Skeleton
@@ -87,7 +93,7 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
             </div>
             {/* positive bar */}
             <div className="positive-review-section w-full flex items-center">
-              <div className="gray-bg w-1/2 h-[5px] rounded-lg bg-gray-200 overflow-hidden flex">
+              <div className="gray-bg w-1/2 h-[15px] rounded-lg bg-gray-200 overflow-hidden flex">
                 <div
                   className={`positive-bg h-full bg-green-400`}
                   style={{
@@ -106,7 +112,7 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
             </div>
             {/* negative bar */}
             <div className="negative-review-section w-full flex items-center">
-              <div className="gray-bg w-1/2 h-[5px] rounded-lg bg-gray-200 overflow-hidden flex">
+              <div className="gray-bg w-1/2 h-[15px] rounded-lg bg-gray-200 overflow-hidden flex">
                 <div
                   className={`negative-bg h-full bg-red-400`}
                   style={{
@@ -125,7 +131,7 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
             </div>
             {/* neutral bar */}
             <div className="neutral-review-section w-full flex items-center">
-              <div className="gray-bg w-1/2 h-[5px] rounded-lg bg-gray-200 overflow-hidden flex">
+              <div className="gray-bg w-1/2 h-[15px] rounded-lg bg-gray-200 overflow-hidden flex">
                 <div
                   className={`neutral-bg h-full bg-gray-400`}
                   style={{
@@ -142,6 +148,11 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
                 %
               </p>
             </div>
+
+            {/* <div className="bg-gray-300 flex items-center justify-center font-normal text-xl  h-[50px] rounded-full w-[200px]">
+              Reviews
+            </div> */}
+
             {/* price */}
             <p className="text-xl my-2 font-medium poppins">
               Rs. {product.price}
