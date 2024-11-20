@@ -10,15 +10,18 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 const page = () => {
   const router = useRouter();
+  const [quantityChange, setquantityChange] = useState(true);
   // const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const [cartItemUpdated, setCartItemUpdated] = useState(true);
   // console.log("cart directliy reload", loggedInUser);
   const [loading, setLoading] = useState(true);
   // const [loading, setLoading] = useState(false);
   const [cartList, setcartList] = useState([]);
+  const [updatedCartList, setupdatedCartList] = useState([]);
   var totalPrice = 0;
   const search = useSearchParams();
   const uid = search ? search.get("uid") : null;
+
   useEffect(() => {
     pullCartItems();
   }, [cartItemUpdated]);
@@ -33,6 +36,7 @@ const page = () => {
       }
     );
     setcartList(resData.cartItemsList);
+    setupdatedCartList(resData.cartItemsList);
     setLoading(false);
     // console.log("frontend");
   }
@@ -57,13 +61,18 @@ const page = () => {
                 <Cartitem
                   key={cartItem._id}
                   product={cartItem}
+                  cartList={cartList}
                   setCartItemUpdated={setCartItemUpdated}
-                  // setcartChanged={setcartChanged}
+                  setquantityChange={setquantityChange} // setcartChanged={setcartChanged}
+                  setupdatedCartList={setupdatedCartList} // setcartChanged={setcartChanged}
                 />
               ))}
             </div>
             <div id="bill" className="w-[40%] h-[400px] ">
-              <Cartbill />
+              <Cartbill
+                items={updatedCartList}
+                quantityChange={quantityChange} // setcartChanged={setcartChanged}
+              />
             </div>
           </div>
         ) : (
