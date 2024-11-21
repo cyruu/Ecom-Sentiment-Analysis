@@ -3,7 +3,7 @@ import React from "react";
 
 const CardSkeleton = () => {
   return (
-    <div className="mr-2 w-[230px] h-[250px] flex flex-col justify-center">
+    <div className=" ml-2 mt-2 mr-2 w-[230px] h-[250px] flex flex-col justify-center">
       <Skeleton
         variant="rectangular"
         width={230}
