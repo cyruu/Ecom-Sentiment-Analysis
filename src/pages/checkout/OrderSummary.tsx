@@ -5,38 +5,15 @@ import { Button, Divider } from "@mui/material";
 import { useSelector } from "react-redux";
 import axios from "axios";
 
-const OrderSummary = () => {
-  const [total, settotal] = useState(0);
-  const [VAT, setVAT] = useState(0);
-  const [finalTotal, setfinalTotal] = useState(0);
-  //
-  const loggedInUser = useSelector((state: any) => state.loggedInUser);
-  const userid = loggedInUser?.userId;
-  // const [loading, setLoading] = useState(false);
-  const [checkoutCartList, setcheckoutCartList] = useState([]);
-  // const [cartChanged, setcartChanged] = useState(true);
+const OrderSummary = ({
+  uid,
+  checkoutCartList,
+  total,
+  VAT,
+  finalTotal,
+}: any) => {
   var totalPrice = 0;
-  useEffect(() => {
-    // router.refresh();
-    if (userid) {
-      pullCartItems(userid); // Pass userid as a parameter
-    }
-  }, []);
-  async function pullCartItems(userid: string) {
-    // console.log(userid);
 
-    const { data: resData }: any = await axios.post(
-      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/getcartitems`,
-      {
-        msg: "sending user id",
-        userId: userid,
-      }
-    );
-    console.log(resData.cartItemsList);
-    setcheckoutCartList(resData.cartItemsList);
-    // console.log(checkoutCartList);
-    console.log(resData.msg);
-  }
   //addorder funciton
   async function addOrder() {
     const { data: resData }: any = await axios.post(
@@ -49,16 +26,7 @@ const OrderSummary = () => {
     );
     console.log(resData.msg);
   }
-  useEffect(() => {
-    let subtotal = 0;
-    checkoutCartList.map((eachItem: any) => {
-      subtotal += eachItem.quantity * eachItem.price;
-      settotal(subtotal);
-    });
-    let tempVAT = (13 / 100) * subtotal;
-    setVAT(Math.floor(tempVAT));
-    setfinalTotal(Math.floor(subtotal + tempVAT));
-  }, [checkoutCartList]);
+
   // console.log("frontend");
   return (
     <div className="w-[40%] h-max ml-14 bg-white px-10 pb-10 rounded-2xl shadow-md">
