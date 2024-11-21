@@ -36,6 +36,8 @@ const page = () => {
     const { data: resData } = await axios.post("/api/users/getprofiledata", {
       uid,
     });
+    console.log("profile data", resData);
+
     // profile Data found
     if (resData.statusCode == 200) {
       const { profileData } = resData;

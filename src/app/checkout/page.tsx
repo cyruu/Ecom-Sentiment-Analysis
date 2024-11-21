@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { OrderSummary, ContactInformation, SummaryCart } from "@/index";
+import { OrderSummary, ContactInformation } from "@/index";
 import { useSearchParams } from "next/navigation";
 import axios from "axios";
 import { useForm } from "react-hook-form";
@@ -8,6 +8,7 @@ import { error } from "console";
 
 const Checkout = () => {
   const query = useSearchParams();
+  const [loading, setloading] = useState(true);
   const [total, settotal] = useState(0);
   const [VAT, setVAT] = useState(0);
   const [finalTotal, setfinalTotal] = useState(0);
@@ -51,16 +52,16 @@ const Checkout = () => {
   async function submit(data: any) {
     let country = "Nepal";
     const { firstName, lastName, email, phone, address, city } = data;
-    console.log(
-      "checkout data",
-      firstName,
-      lastName,
-      email,
-      phone,
-      address,
-      city,
-      country
-    );
+    // console.log(
+    //   "checkout data",
+    //   firstName,
+    //   lastName,
+    //   email,
+    //   phone,
+    //   address,
+    //   city,
+    //   country
+    // );
     // checkoutCartList and finalTotal available here
     const { data: resData }: any = await axios.post(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/order`,
@@ -90,20 +91,19 @@ const Checkout = () => {
         userId: userid,
       }
     );
-    console.log(resData.cartItemsList);
+    // console.log(resData.cartItemsList);
     setcheckoutCartList(resData.cartItemsList);
-    // console.log(checkoutCartList);
     console.log(resData.msg);
   }
   useEffect(() => {
+    setloading(true);
     getProfileData();
-  }, [uid]);
-  useEffect(() => {
-    // router.refresh();
     if (uid) {
       pullCartItems(uid); // Pass userid as a parameter
     }
-  }, []);
+    setloading(false);
+  }, [uid]);
+
   // caclulate price
   useEffect(() => {
     let subtotal = 0;
@@ -126,6 +126,7 @@ const Checkout = () => {
           errors={errors}
           setValue={setValue}
           register={register}
+          loading={loading}
         />
       </form>
       <OrderSummary
@@ -134,8 +135,8 @@ const Checkout = () => {
         total={total}
         VAT={VAT}
         finalTotal={finalTotal}
+        loading={loading}
       />
-      {/* <SummaryCart/> */}
     </div>
   );
 };

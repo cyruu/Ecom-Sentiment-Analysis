@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Cartitem, Cartbill, CartProductSkeleton } from "@/index";
 import { useSelector } from "react-redux";
 import axios from "axios";
-import { Button, Divider } from "@mui/material";
+import { Button, Divider, Skeleton } from "@mui/material";
 import AddShoppingCartOutlinedIcon from "@mui/icons-material/AddShoppingCartOutlined";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -51,8 +51,34 @@ const page = () => {
         </div>
         {loading ? (
           <>
-            <CartProductSkeleton />
-            <CartProductSkeleton />
+            <div className="flex">
+              <div className="flex flex-col">
+                <CartProductSkeleton />
+                <CartProductSkeleton />
+              </div>
+              <div className="summary-skeleton ml-16 mt-16">
+                <Skeleton variant="rounded" height={150} width={300} />
+                <Skeleton
+                  variant="rounded"
+                  height={20}
+                  width={300}
+                  className="mt-4 mb-4"
+                />
+                <Skeleton
+                  variant="rounded"
+                  height={20}
+                  width={300}
+                  className="mt-4 "
+                />
+                <Divider sx={{ margin: "1rem 0" }} />
+                <Skeleton
+                  variant="rounded"
+                  height={20}
+                  width={300}
+                  className="mt-2 "
+                />
+              </div>
+            </div>
           </>
         ) : cartList.length != 0 ? (
           <div className="flex">

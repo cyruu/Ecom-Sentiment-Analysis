@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import SearchIcon from "@mui/icons-material/Search";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { Avatar, Button, Menu, MenuItem } from "@mui/material";
@@ -18,16 +18,15 @@ import { usePathname } from "next/navigation";
 import { getCookieUser } from "@/slices/appslice";
 import { ThunkDispatch } from "@reduxjs/toolkit";
 import SearchInput from "./SearchInput";
+import axios from "axios";
 const Header = () => {
+  const cartItemsCount = useSelector((state: any) => state.cartItemsCount);
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const dis = useDispatch<ThunkDispatch<any, any, any>>();
   const path = usePathname();
 
-  useEffect(() => {
-    dis(getCookieUser());
-  }, [path]);
   //required here
   function handleBurgerclick() {
     const sidebar = document.querySelector(".sidebar");
@@ -51,6 +50,11 @@ const Header = () => {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
+  useEffect(() => {
+    dis(getCookieUser());
+  }, [path]);
+
   return (
     <>
       <nav className="flex h-[10vh] items-center justify-between px-[15px] py-[20px] sticky top-0 z-10 bg-white shadow-md">
@@ -78,7 +82,7 @@ const Header = () => {
           </button>
         </div> */}
 
-        <div className="w-72 flex bg-red-0 justify-start poppins">
+        <div className="w-72 flex bg-red-0 justify-start items-center poppins">
           {/* not logged in */}
           {!loggedInUser ? (
             <Link href="/login" className="flex items-center">
@@ -155,13 +159,20 @@ const Header = () => {
               </Menu>
             </>
           )}
+
           {loggedInUser ? (
             <Link href={`/cart?uid=${loggedInUser.userId}`} className="ml-8">
-              <ShoppingBagOutlinedIcon sx={{ fontSize: "1.8rem" }} />
+              <ShoppingBagOutlinedIcon
+                sx={{ fontSize: "1.8rem" }}
+                className="text-gray-500"
+              />
             </Link>
           ) : (
             <Link href="/login" className="ml-8">
-              <ShoppingBagOutlinedIcon sx={{ fontSize: "1.8rem" }} />
+              <ShoppingBagOutlinedIcon
+                sx={{ fontSize: "1.8rem" }}
+                className="text-gray-500"
+              />
             </Link>
           )}
         </div>
