@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
     const OrderList = await Order.find({
       uid: uid,
     });
-    console.log(OrderList);
+    // console.log("orderlist",OrderList);
 
     //     let cartItemsList: any = await redis.get("cartItemsList");
     //     if (cartItemsList) {

@@ -1,4 +1,5 @@
 "use client";
+import EachOrder from "@/components/EachOrder";
 import axios from "axios";
 import { log } from "console";
 import { useSearchParams } from "next/navigation";
@@ -7,6 +8,7 @@ import { useSelector } from "react-redux";
 
 const Order = () => {
   const [orderlist, setorderlist] = useState([]);
+
   const search = useSearchParams();
   const uid = search ? search.get("uid") : null;
   console.log(uid);
@@ -23,9 +25,9 @@ const Order = () => {
 
   return (
     <div>
-      {/* {orderlist.map((eachItem)=>(
-        
-    ))} */}
+      {orderlist.map((eachItem) => (
+        <EachOrder item={eachItem} />
+      ))}
     </div>
   );
 };
