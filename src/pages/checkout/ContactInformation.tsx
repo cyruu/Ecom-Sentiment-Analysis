@@ -187,10 +187,12 @@ const ContactInformation = ({
         <div className="inp-field text-sm mb-4 flex flex-col flex-1 ml-5">
           <p className="mb-1 text-gray-500">Country</p>
           <TextField
+            value={"Nepal"}
             className="w-full"
             id="outlined-basic"
             variant="outlined"
             size="small"
+            disabled
           />
         </div>
       </div>
