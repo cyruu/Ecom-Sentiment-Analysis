@@ -71,7 +71,8 @@ const page = () => {
             <div id="bill" className="w-[40%] h-[400px] ">
               <Cartbill
                 items={updatedCartList}
-                quantityChange={quantityChange} // setcartChanged={setcartChanged}
+                quantityChange={quantityChange}
+                uid={uid}
               />
             </div>
           </div>

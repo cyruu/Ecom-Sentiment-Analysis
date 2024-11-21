@@ -44,13 +44,13 @@ const OrderSummary = () => {
       settotal(subtotal);
     });
     let tempVAT = (13 / 100) * subtotal;
-    setVAT(tempVAT);
-    setfinalTotal(subtotal + tempVAT);
+    setVAT(Math.floor(tempVAT));
+    setfinalTotal(Math.floor(subtotal + tempVAT));
   }, [checkoutCartList]);
   // console.log("frontend");
   return (
-    <div className="w-[40%] ml-14 bg-white px-10 pb-10 rounded-2xl shadow-md">
-      <p className="text-xl font-bold my-4 poppins">Order Summary</p>
+    <div className="w-[40%] h-max ml-14 bg-white px-10 pb-10 rounded-2xl shadow-md">
+      <p className="text-xl my-4 poppins mb-7">Order Summary</p>
       <div className="products-price">
         <div className="orderproducts">
           {checkoutCartList.map((eachProduct: any) => (
@@ -77,9 +77,6 @@ const OrderSummary = () => {
           </div>
         </div>
         <Divider sx={{ marginBlock: "1rem" }} />
-        <Button variant="contained" className="w-full">
-          Confirm Order
-        </Button>
       </div>
     </div>
   );
