@@ -137,10 +137,17 @@ const Header = () => {
                     <p className="ml-1">Profile</p>
                   </MenuItem>
                 </Link>
-                <MenuItem className="px-4 mt-2">
-                  <CategoryOutlinedIcon />
-                  <p className="ml-2 poppins">My Products</p>
-                </MenuItem>
+                <Link href={`/order?uid=${loggedInUser.userId}`}>
+                  <MenuItem
+                    className="px-4 mt-2"
+                    onClick={() => {
+                      handleClose();
+                    }}
+                  >
+                    <CategoryOutlinedIcon />
+                    <p className="ml-2 poppins">My Order</p>
+                  </MenuItem>
+                </Link>
                 <MenuItem className="px-4 mt-2">
                   <BookmarkBorderOutlinedIcon />
                   <p className="ml-2 poppins">Favorites</p>
