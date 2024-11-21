@@ -37,6 +37,18 @@ const OrderSummary = () => {
     // console.log(checkoutCartList);
     console.log(resData.msg);
   }
+  //addorder funciton
+  async function addOrder() {
+    const { data: resData }: any = await axios.post(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/order`,
+      {
+        finalTotal,
+        checkoutCartList,
+        msg: "sending order details",
+      }
+    );
+    console.log(resData.msg);
+  }
   useEffect(() => {
     let subtotal = 0;
     checkoutCartList.map((eachItem: any) => {
@@ -77,7 +89,7 @@ const OrderSummary = () => {
           </div>
         </div>
         <Divider sx={{ marginBlock: "1rem" }} />
-        <Button variant="contained" className="w-full">
+        <Button variant="contained" className="w-full" onClick={addOrder}>
           Confirm Order
         </Button>
       </div>
