@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Divider, Button } from "@mui/material";
 import Link from "next/link";
-const Cartbill = ({ items, quantityChange }: any) => {
+const Cartbill = ({ items, quantityChange, uid }: any) => {
   const [total, settotal] = useState(0);
   const [VAT, setVAT] = useState(0);
   const [finalTotal, setfinalTotal] = useState(0);
@@ -16,8 +16,8 @@ const Cartbill = ({ items, quantityChange }: any) => {
       settotal(subtotal);
     });
     let tempVAT = (13 / 100) * subtotal;
-    setVAT(tempVAT);
-    setfinalTotal(subtotal + tempVAT);
+    setVAT(Math.floor(tempVAT));
+    setfinalTotal(Math.floor(subtotal + tempVAT));
   }, [items]);
   return (
     <div className="bg-[rgb(243,247,255)] p-[30px] w-[420px] ml-[30px] mt-[30px] rounded-xl font-light text-[0.9rem]">
@@ -38,7 +38,7 @@ const Cartbill = ({ items, quantityChange }: any) => {
         <p>Order total</p>
         <p className="poppins">Rs. {finalTotal}</p>
       </div>
-      <Link href="/checkout">
+      <Link href={`/checkout?uid=${uid}`}>
         <Button variant="contained" className="w-full mt-6">
           Checkout
         </Button>
