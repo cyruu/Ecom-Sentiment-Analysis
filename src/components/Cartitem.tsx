@@ -24,7 +24,7 @@ const Cartitem = ({
   const userid = loggedInUser?.userId;
   const router = useRouter();
 
-  console.log(product);
+  // console.log(product);
   //fucntion
   async function handleDelete() {
     console.log(product);

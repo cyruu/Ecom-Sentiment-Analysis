@@ -14,13 +14,13 @@ const CartProductSkeleton = () => {
         <Skeleton
           variant="rectangular"
           height={20}
-          width={670}
+          width={500}
           className="rounded-md mb-3"
         />
         <Skeleton
           variant="rectangular"
           height={115}
-          width={670}
+          width={500}
           className="rounded-md"
         />
       </div>

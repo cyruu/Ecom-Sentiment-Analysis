@@ -178,7 +178,7 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
                   onClick={handleCart}
                   variant="contained"
                   color="primary"
-                  className="w-[40%] rounded-lg "
+                  className=" rounded-lg "
                 >
                   <ShoppingCartOutlinedIcon className="mr-2 text-md" />
                   <p className="text-lg">Add to Cart</p>
