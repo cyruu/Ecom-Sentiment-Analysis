@@ -19,6 +19,7 @@ import SearchPageSkeleton from "./components/SearchPageSkeleton";
 import ReviewSkeleton from "./components/ReviewSkeleton";
 import ProductDetailSkeleton from "./components/ProductDetailSkeleton";
 import CartProductSkeleton from "./components/CartProductSkeleton";
+import ProfileSkeleton from "./components/ProfileSkeleton";
 //array
 import { products } from "@/products/products";
 // functions
@@ -47,6 +48,7 @@ export {
   ReviewSkeleton,
   CartProductSkeleton,
   SearchPageSkeleton,
+  ProfileSkeleton,
   //functions
   removeSidebar,
   notify,

@@ -33,7 +33,12 @@ body {
   background-color: rgb(247, 250, 255);
   overflow-x: hidden;
 }
-
+/* Apply this in your global or component-specific CSS */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
 /* Navbar styles */
 /* .navbar {
   color: black;
