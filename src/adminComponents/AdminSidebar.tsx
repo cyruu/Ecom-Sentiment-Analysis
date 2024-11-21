@@ -3,7 +3,7 @@ import React from "react";
 
 const AdminSidebar = () => {
   return (
-    <div>
+    <div className="h-[90vh] w-[200px] bg-gray-300">
       <Link href="addProduct" className="">
         <p>Add product</p>
       </Link>

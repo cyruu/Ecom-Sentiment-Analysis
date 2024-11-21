@@ -56,7 +56,7 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
             // background: "linear-gradient(60deg, green 25%, gray 75%, red 100%)",
           }
         }
-        className="flex items-start w-full h-[550px] rounded-lg shadow-md  mx-auto my-10"
+        className="flex items-start w-full h-[550px] rounded-lg bg-white shadow-md  mx-auto my-10"
       >
         <div className="imageContainer  rounded-lg  overflow-hidden w-[400px] m-5">
           {loading ? (
