@@ -10,7 +10,7 @@ const Plusminus = ({
   cartList,
 }: any) => {
   const [quantity, setQuantity] = useState(quan);
-  console.log("cart id for quantity ", cartId);
+  // console.log("cart id for quantity ", cartId);
 
   function ChangeQuantity(operation: String) {
     return () => {

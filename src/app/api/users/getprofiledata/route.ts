@@ -1,17 +1,26 @@
 "use server";
 import { dbconnect } from "@/helper/dbconnect";
+import redis from "@/helper/redis";
 import ProfileData from "@/models/ProfileDataModel";
 import mongoose from "mongoose";
 import { NextRequest, NextResponse } from "next/server";
 dbconnect();
 export async function POST(request: NextRequest) {
-  console.log("connected");
   const reqbody = await request.json();
   const { uid } = reqbody;
-  const profileData = await ProfileData.findOne({
+  let profileData: any = await redis.get("profileData");
+  if (profileData) {
+    return NextResponse.json({
+      msg: "Redis Profile data found ",
+      profileData: JSON.parse(profileData),
+      statusCode: 200,
+    });
+  }
+  profileData = await ProfileData.findOne({
     uid: String(uid),
   });
   if (profileData) {
+    await redis.set("profileData", JSON.stringify(profileData), "EX", 60 * 60);
     return NextResponse.json({
       msg: "Profile data found ",
       // savedUser,
