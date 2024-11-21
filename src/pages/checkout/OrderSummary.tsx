@@ -14,19 +14,6 @@ const OrderSummary = ({
 }: any) => {
   var totalPrice = 0;
 
-  //addorder funciton
-  async function addOrder() {
-    const { data: resData }: any = await axios.post(
-      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/order`,
-      {
-        finalTotal,
-        checkoutCartList,
-        msg: "sending order details",
-      }
-    );
-    console.log(resData.msg);
-  }
-
   // console.log("frontend");
   return (
     <div className="w-[40%] h-max ml-14 bg-white px-10 pb-10 rounded-2xl shadow-md">

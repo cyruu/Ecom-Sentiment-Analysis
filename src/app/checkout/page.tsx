@@ -62,6 +62,22 @@ const Checkout = () => {
       country
     );
     // checkoutCartList and finalTotal available here
+    const { data: resData }: any = await axios.post(
+      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/order`,
+      {
+        uid,
+        firstName,
+        lastName,
+        email,
+        phone,
+        address,
+        city,
+        country,
+        finalTotal,
+        checkoutCartList,
+      }
+    );
+    console.log(resData.msg);
   }
   // pull cart items
   async function pullCartItems(userid: string) {

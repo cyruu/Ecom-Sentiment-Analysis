@@ -9,36 +9,31 @@ export async function POST(request: NextRequest) {
     const reqbody = await request.json();
     console.log("ram", reqbody);
 
-    const { finalTotal, checkoutCartList } = reqbody;
-    // console.log(finalTotal);
-    // console.log(checkoutCartList);
-    // const {
-    //   uid,
-    //   firstName,
-    //   lastName,
-    //   email,
-    //   phone,
-    //   address,
-    //   city,
-    //   country,
-    //   total,
-    //   orderitems,
-    // } = reqbody;
+    const {
+      uid,
+      firstName,
+      lastName,
+      email,
+      phone,
+      address,
+      city,
+      country,
+      finalTotal,
+      checkoutCartList,
+    } = reqbody;
 
     const newOrder = new Order({
       //   uid: new mongoose.Types.ObjectId(String(uid)),
-      uid: "545465",
-      firstName: "ram",
-      lastName: "shyam",
-      email: "rasmfmeksmkmfeks",
-      phone: "74884",
-      address: "ktm",
-      city: "ktm",
-      country: "ktm",
+      uid,
+      firstName,
+      lastName,
+      email,
+      phone,
+      address,
+      city,
+      country,
       total: finalTotal,
-      //   total: 89898,
       orderitems: checkoutCartList,
-      // orderitems: [],
     });
     const savedNewOrder = await newOrder.save();
     return NextResponse.json({
