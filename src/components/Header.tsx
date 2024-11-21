@@ -78,7 +78,7 @@ const Header = () => {
           </button>
         </div> */}
 
-        <div className="w-72 flex bg-red-0 justify-start ">
+        <div className="w-72 flex bg-red-0 justify-start poppins">
           {/* not logged in */}
           {!loggedInUser ? (
             <Link href="/login" className="flex items-center">
@@ -89,7 +89,7 @@ const Header = () => {
                 U
               </Avatar>
               <p className="flex items-center poppins text-gray-500">
-                <span className="mr-1 ml-2">Hello, User</span>
+                <span className="mr-1 ml-2 poppins">Hello, User</span>
               </p>
             </Link>
           ) : (
@@ -109,7 +109,7 @@ const Header = () => {
                 >
                   {loggedInUser.username[0].toUpperCase()}
                 </Avatar>
-                <span className="mr-1 ml-2 text-gray-500">
+                <span className="mr-1 ml-2 text-gray-500 poppins">
                   {loggedInUser.username}
                 </span>
                 <KeyboardArrowDownIcon
@@ -117,7 +117,7 @@ const Header = () => {
                 />
               </Button>
               <Menu
-                className="mt-4"
+                className="mt-4 "
                 id="basic-menu"
                 anchorEl={anchorEl}
                 open={open}
@@ -126,17 +126,17 @@ const Header = () => {
                   "aria-labelledby": "basic-button",
                 }}
               >
-                <MenuItem className="px-4">
+                <MenuItem className="px-4 ">
                   <PersonOutlinedIcon />
-                  <p className="ml-1">Profile</p>
+                  <p className="ml-1 poppins">Profile</p>
                 </MenuItem>
-                <MenuItem className="px-4 mt-2">
+                <MenuItem className="px-4 mt-2 ">
                   <CategoryOutlinedIcon />
-                  <p className="ml-2">My Products</p>
+                  <p className="ml-2 poppins">My Products</p>
                 </MenuItem>
                 <MenuItem className="px-4 mt-2">
                   <BookmarkBorderOutlinedIcon />
-                  <p className="ml-2">Favorites</p>
+                  <p className="ml-2 poppins">Favorites</p>
                 </MenuItem>
               </Menu>
             </>

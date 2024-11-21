@@ -8,7 +8,7 @@ import Slider from "@mui/material/Slider";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
 import AppsIcon from "@mui/icons-material/Apps";
-import { Box, Button } from "@mui/material";
+import { Avatar, Box, Button } from "@mui/material";
 import Checkbox from "@mui/material/Checkbox";
 import CloseIcon from "@mui/icons-material/Close";
 import { useSelector } from "react-redux";
@@ -66,7 +66,36 @@ const SideMenu = () => {
       <ToastContainer />
       <div className="sidebar fixed-scrollbar w-[300px] h-[100vh] fixed top-0 overflow-y-auto overflow-x-hidden">
         <div className="hello-user sticky top-0 h-[70px] bg-[rgb(50,50,50)] flex items-center justify-between">
-          <p className="ml-7 text-xl text-white font-bold">Hello, User</p>
+          {/* // */}
+          {!cookieLoggedInUser ? (
+            <Link href="/login" className="flex items-center ml-7">
+              <Avatar
+                className="text-sm"
+                sx={{ height: "1.8rem", width: "1.8rem" }}
+              >
+                U
+              </Avatar>
+              <p className="flex items-center poppins text-gray-500">
+                <span className="mr-1 ml-2">Hello, User</span>
+              </p>
+            </Link>
+          ) : (
+            <>
+              {/* logged in */}
+              <Button className="text-white ml-7" id="basic-button">
+                <Avatar
+                  className="text-sm"
+                  sx={{ height: "1.8rem", width: "1.8rem" }}
+                >
+                  {cookieLoggedInUser.username[0].toUpperCase()}
+                </Avatar>
+                <span className="mr-1 ml-2 text-white-500 poppins">
+                  {cookieLoggedInUser.username}
+                </span>
+              </Button>
+            </>
+          )}
+          {/* // */}
           <Button onClick={removeSidebar}>
             <CloseIcon
               sx={{ color: "white", fontSize: "2rem", marginRight: "1rem" }}
