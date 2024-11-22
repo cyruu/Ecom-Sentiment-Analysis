@@ -1,5 +1,6 @@
 "use server";
 import { dbconnect } from "@/helper/dbconnect";
+import redis from "@/helper/redis";
 import Order from "@/models/OrderModel";
 import mongoose from "mongoose";
 import { NextRequest, NextResponse } from "next/server";
@@ -7,8 +8,6 @@ dbconnect();
 export async function POST(request: NextRequest) {
   try {
     const reqbody = await request.json();
-    console.log("ram", reqbody);
-
     const {
       uid,
       firstName,
@@ -21,7 +20,6 @@ export async function POST(request: NextRequest) {
       finalTotal,
       checkoutCartList,
     } = reqbody;
-
     const newOrder = new Order({
       //   uid: new mongoose.Types.ObjectId(String(uid)),
       uid,
@@ -36,9 +34,25 @@ export async function POST(request: NextRequest) {
       orderitems: checkoutCartList,
     });
     const savedNewOrder = await newOrder.save();
+    //sort and add in redis
+    let cachedOrderList: any = await redis.get(`OrderList/${uid}`);
+    cachedOrderList = JSON.parse(cachedOrderList);
+    // console.log("cached reviews",cachedOrderList);
+    cachedOrderList.push(savedNewOrder);
+    cachedOrderList = cachedOrderList.sort(
+      (a: any, b: any) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+    await redis.set(
+      `OrderList/${uid}`,
+      JSON.stringify(cachedOrderList)
+      // "EX",
+      // 60
+    );
+
     return NextResponse.json({
       msg: "New Order Added",
-      //   savedNewOrder,
+      savedNewOrder,
       statusCode: 200,
     });
   } catch (error: any) {

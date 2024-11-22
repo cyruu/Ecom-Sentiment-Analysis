@@ -39,6 +39,19 @@ input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
+.rotatearrow {
+  transform: rotate(180deg);
+}
+.order-cart-items.show {
+  max-height: 1000px;
+  opacity: 1;
+}
+.order-cart-items {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out 0.02s;
+}
 /* Navbar styles */
 /* .navbar {
   color: black;

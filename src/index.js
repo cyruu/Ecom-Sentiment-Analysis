@@ -15,6 +15,7 @@ import SingleProductReview from "./components/SingleProductReview";
 import RelatedProducts from "./components/RelatedProducts";
 //skeleton
 import CardSkeleton from "./components/CardSkeleton";
+import OrderListSkeleton from "./components/OrderListSkeleton";
 import SearchPageSkeleton from "./components/SearchPageSkeleton";
 import ReviewSkeleton from "./components/ReviewSkeleton";
 import ProductDetailSkeleton from "./components/ProductDetailSkeleton";
@@ -48,6 +49,7 @@ export {
   CardSkeleton,
   ProductDetailSkeleton,
   ReviewSkeleton,
+  OrderListSkeleton,
   CartProductSkeleton,
   SearchPageSkeleton,
   ProfileSkeleton,

@@ -1,27 +1,51 @@
-import React from "react";
+"use client";
+import React, { forwardRef, useEffect } from "react";
 import EachOrderProduct from "./EachOrderProduct";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+const EachOrder = forwardRef<any, { item: any }>(
+  ({ item }: any, orderRef: any) => {
+    const dateOnly = item.createdAt.split("T")[0];
+    function handleShowOrderProducts() {
+      if (orderRef) {
+        const orderCartItems =
+          orderRef.current.querySelector(".order-cart-items");
+        const arrowicon = orderRef.current.querySelector(".downarrow");
+        //toggle hidden class
 
-const EachOrder = ({ item }: any) => {
-  const dateOnly = item.createdAt.split("T")[0];
-  return (
-    <div className="bg-gray-300 rounded h-[200px] mb-5 flex w-max">
-      <div className="font-light">
-        <p>FirstName : {item.firstName}</p>
-        <p>LastName : {item.lastName}</p>
-        <p>Email : {item.email}</p>
-        <p>Ph no. : {item.phone}</p>
-        <p>Address : {item.address}</p>
-        <p>City : {item.city}</p>
-        <p>Country : {item.country}</p>
-        <p>Date : {dateOnly}</p>
+        orderCartItems.classList.toggle("show");
+        arrowicon.classList.toggle("rotatearrow");
+      }
+    }
+
+    return (
+      <div
+        className="border rounded-lg h-max px-5 pt-5 mb-5 flex flex-col w-full bg-white shadow-sm cursor-pointer"
+        ref={orderRef}
+        onClick={handleShowOrderProducts}
+      >
+        <div className="order-details w-full grid grid-cols-6 ">
+          <div className="name-email ">
+            <p className="text-sm font-medium poppins">{`${item.firstName} ${item.lastName}`}</p>
+            <p className="text-xs text-gray-500 poppins">{item.email}</p>
+            <p className="text-xs mt-2 poppins">Date : {dateOnly}</p>
+          </div>
+          <p className="text-sm poppins">{item.phone}</p>
+          <p className="text-sm poppins">{item.address}</p>
+          <p className="text-sm poppins">{item.city}</p>
+          <p className="text-sm poppins">{item.country}</p>
+          <div className="price-btn  flex justify-between">
+            <p className="text-lg  font-medium poppins">Rs. {item.total}</p>
+            <KeyboardArrowDownIcon className="downarrow transition-all ease-in" />
+          </div>
+        </div>
+        <div className="order-cart-items grid grid-cols-6 items-center mt-5">
+          {item.orderitems.map((item: any) => (
+            <EachOrderProduct item={item} key={item._id} />
+          ))}
+        </div>
       </div>
-      <div className="flex">
-        {item.orderitems.map((item: any) => (
-          <EachOrderProduct item={item} />
-        ))}
-      </div>
-    </div>
-  );
-};
+    );
+  }
+);
 
 export default EachOrder;
