@@ -1,18 +1,22 @@
+import { Button } from "@mui/material";
 import Link from "next/link";
 import React from "react";
 
-const AdminSidebar = () => {
+const AdminSidebar = ({ setActiveComponent }: any) => {
   return (
-    <div className="h-[90vh] w-[200px] bg-gray-300">
-      <Link href="addProduct" className="">
+    <div className="h-[90vh] w-[200px] flex flex-col bg-gray-300">
+      <Button onClick={() => setActiveComponent("A")}>
         <p>Add product</p>
-      </Link>
-      <Link href="editProduct">
+      </Button>
+      <Button onClick={() => setActiveComponent("B")}>
         <p>Edit product</p>
-      </Link>
-      <Link href="addCategory">
+      </Button>
+      <Button onClick={() => setActiveComponent("C")}>
         <p>Add Category</p>
-      </Link>
+      </Button>
+      <Button onClick={() => setActiveComponent("D")}>
+        <p>Products</p>
+      </Button>
     </div>
   );
 };
