@@ -5,6 +5,9 @@ import React from "react";
 const AdminSidebar = ({ setActiveComponent }: any) => {
   return (
     <div className="h-[90vh] w-[200px] flex flex-col bg-gray-300">
+      <Button onClick={() => setActiveComponent("E")}>
+        <p>Admin Dashboard</p>
+      </Button>
       <Button onClick={() => setActiveComponent("A")}>
         <p>Add product</p>
       </Button>

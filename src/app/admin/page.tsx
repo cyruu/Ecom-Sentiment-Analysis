@@ -9,7 +9,7 @@ import AdminProductList from "@/adminComponents/AdminProductList";
 import AdminDashboard from "@/adminComponents/AdminDashboard";
 
 const page = () => {
-  const [activeComponent, setActiveComponent] = useState("A");
+  const [activeComponent, setActiveComponent] = useState("E");
   const renderComponent = () => {
     switch (activeComponent) {
       case "A":
@@ -20,8 +20,9 @@ const page = () => {
         return <AddCategory />;
       case "D":
         return <AdminProductList />;
-      default:
+      case "E":
         return <AdminDashboard />;
+      default:
     }
   };
   return (
