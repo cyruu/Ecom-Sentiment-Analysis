@@ -1,5 +1,6 @@
 import redis from "@/helper/redis";
 import ProfileData from "@/models/ProfileDataModel";
+import mongoose from "mongoose";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
@@ -45,15 +46,29 @@ export async function POST(request: NextRequest) {
       { $set: { firstName, lastName, email, phone, address, city } }
     );
     if (updatedProfileData) {
+      const updatedAgain = {
+        _id: fetchedProfileData._id,
+        uid,
+        firstName,
+        lastName,
+        email,
+        phone,
+        address,
+        city,
+        createdAt: fetchedProfileData.createdAt,
+        updatedAt: fetchedProfileData.updatedAt,
+        __v: 0,
+      };
+
       await redis.set(
         `profileData/${uid}`,
-        JSON.stringify(updatedProfileData),
+        JSON.stringify(updatedAgain),
         "EX",
         60 * 60
       );
       return NextResponse.json({
         msg: "Sucessfully updated",
-        updatedProfileData,
+        updatedAgain,
         statusCode: 200,
       });
     } else {
