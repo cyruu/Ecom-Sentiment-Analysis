@@ -93,118 +93,119 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
 
             {/* review */}
 
-            <p className="text-sm poppins text-[#666] mt-5 mb-2 flex-1">
+            <p className="text-sm poppins text-gray-500 mt-5 mb-2 flex-1">
               {product.description}
             </p>
 
-            {/* // review section start */}
-            <div className="relative group flex  items-center">
-              <div
-                onMouseEnter={handleMouseEnter}
-                onMouseLeave={handleMouseLeave}
-                className=" p-2 h-[80px] rounded w-[130px] rounded-xl cursor-pointer bg-gray-100 text-"
-              >
-                {" "}
-                <p>Postive ratings</p>
-                <p className=" h-[60%] font-light text-2xl flex items-center justify-center">
-                  {" "}
-                  {Math.floor(
-                    (sentimentCount.positive / productReviews.length) * 100 || 0
-                  )}
-                  %
-                </p>
-              </div>
-              {/* <div className="absolute ml-[170px] w-[250px] opacity-0 transform scale-95 duration-300 ease-in-out group-hover:opacity-100 "> */}
-              <div
-                className={`absolute ml-[130px] w-[250px] transform scale-95 duration-300 ease-in-out ${
-                  visible
-                    ? "opacity-100 scale-110 translate-x-[40px]"
-                    : "opacity-0 -translate-x-[10px]"
-                }`}
-              >
-                {/* <div className="tempcontainer flex">
+            <div className="price-positive-percent flex items-center justify-between w-full">
+              {/* price */}
+              <p className="text-lg my-2 fontlight poppins">
+                Rs. {product.price}
+              </p>
+              {/* // review section start */}
+              <div className="relative flex items-center">
+                <div
+                  onMouseEnter={handleMouseEnter}
+                  onMouseLeave={handleMouseLeave}
+                  className="p-2 rounded-xl cursor-pointer"
+                >
+                  <p className="text-lg mb-1 h-[60px] w-[60px] bg-green-400 font-bold mx-auto text-white rounded-full flex items-center justify-center">
+                    {/* {Math.floor(
+                      (sentimentCount.positive / productReviews.length) * 100 ||
+                        0
+                    )} */}
+                    0%
+                  </p>
+                  <p className="text-sm text-gray-500">Postive Ratings</p>
+                </div>
+                {/* <div className="absolute ml-[170px] w-[250px] opacity-0 transform scale-95 duration-300 ease-in-out group-hover:opacity-100 "> */}
+                <div
+                  className={`absolute -left-[240px] transform translate-x-0 scale-100 w-[250px]  duration-300 ease-in-out ${
+                    visible
+                      ? "opacity-100  -translate-x-5 scale-120"
+                      : "opacity-0 "
+                  }`}
+                >
+                  {/* <div className="tempcontainer flex">
                   <p>Reviews: {productReviews.length}</p>
                   <p>Positive:{sentimentCount.positive}</p>
                   <p>Negative:{sentimentCount.negative}</p>
                   <p>Neutral:{sentimentCount.neutral}</p>
                 </div> */}
-                {/* positive bar */}
-                <div className="positive-review-section w-full flex items-center">
-                  <div className="gray-bg w-[180px] h-[10px] rounded-lg bg-gray-200 overflow-hidden flex">
-                    <div
-                      className={`positive-bg h-full bg-green-400`}
-                      style={{
-                        width: `${
-                          (sentimentCount.positive / productReviews.length) *
-                          100
-                        }%`,
-                      }}
-                    ></div>
+                  {/* positive bar */}
+                  <div className="positive-review-section my-1 w-full flex items-center justify-between  ">
+                    <p className="text-sm  text-gray-500">
+                      {Math.floor(
+                        (sentimentCount.positive / productReviews.length) *
+                          100 || 0
+                      )}
+                      %
+                    </p>
+                    <div className="gray-bg w-[210px] h-[10px] rounded-lg bg-gray-200 overflow-hidden flex">
+                      <div
+                        className={`positive-bg h-full bg-green-400`}
+                        style={{
+                          width: `${
+                            (sentimentCount.positive / productReviews.length) *
+                            100
+                          }%`,
+                        }}
+                      ></div>
+                    </div>
                   </div>
-                  <p className="text-sm ml-2">
-                    {Math.floor(
-                      (sentimentCount.positive / productReviews.length) * 100 ||
-                        0
-                    )}
-                    %
-                  </p>
-                </div>
-                {/* negative bar */}
-                <div className="negative-review-section w-full flex items-center">
-                  <div className="gray-bg w-[180px] h-[10px] rounded-lg bg-gray-200 overflow-hidden flex">
-                    <div
-                      className={`negative-bg h-full bg-red-400`}
-                      style={{
-                        width: `${
-                          (sentimentCount.negative / productReviews.length) *
-                          100
-                        }%`,
-                      }}
-                    ></div>
+                  {/* negative bar */}
+                  <div className="negative-review-section my-1 w-full flex items-center justify-between ">
+                    <p className="text-sm  text-gray-500">
+                      {Math.floor(
+                        (sentimentCount.negative / productReviews.length) *
+                          100 || 0
+                      )}
+                      %
+                    </p>
+                    <div className="gray-bg w-[210px] h-[10px] rounded-lg bg-gray-200 overflow-hidden flex">
+                      <div
+                        className={`negative-bg h-full bg-red-400`}
+                        style={{
+                          width: `${
+                            (sentimentCount.negative / productReviews.length) *
+                            100
+                          }%`,
+                        }}
+                      ></div>
+                    </div>
                   </div>
-                  <p className="text-sm ml-2">
-                    {Math.floor(
-                      (sentimentCount.negative / productReviews.length) * 100 ||
-                        0
-                    )}
-                    %
-                  </p>
-                </div>
-                {/* neutral bar */}
-                <div className="neutral-review-section w-full flex items-center">
-                  <div className="gray-bg w-[180px] h-[10px] rounded-lg bg-gray-200 overflow-hidden flex">
-                    <div
-                      className={`neutral-bg h-full bg-gray-400`}
-                      style={{
-                        width: `${
-                          (sentimentCount.neutral / productReviews.length) * 100
-                        }%`,
-                      }}
-                    ></div>
+                  {/* neutral bar */}
+                  <div className="neutral-review-section my-1 w-full flex justify-between items-center ">
+                    <p className="text-sm  text-gray-500">
+                      {Math.floor(
+                        (sentimentCount.neutral / productReviews.length) *
+                          100 || 0
+                      )}
+                      %
+                    </p>
+                    <div className="gray-bg w-[210px] h-[10px] rounded-lg bg-gray-200 overflow-hidden flex">
+                      <div
+                        className={`neutral-bg h-full bg-gray-400`}
+                        style={{
+                          width: `${
+                            (sentimentCount.neutral / productReviews.length) *
+                            100
+                          }%`,
+                        }}
+                      ></div>
+                    </div>
                   </div>
-                  <p className="text-sm ml-2">
-                    {Math.floor(
-                      (sentimentCount.neutral / productReviews.length) * 100 ||
-                        0
-                    )}
-                    %
-                  </p>
                 </div>
               </div>
             </div>
-
-            {/* price */}
-            <p className="text-xl my-2 font-medium poppins">
-              Rs. {product.price}
-            </p>
-            <div className="buttons w-full mt-5">
+            <div className="buttons w-full ">
               {!loggedInUser ? (
                 <>
                   <Link href="/login">
                     <Button
                       variant="contained"
                       color="primary"
-                      className="w-[40%] rounded-lg"
+                      className="w-[40%] rounded-lg py-2 bg-gray-600"
                     >
                       <ShoppingCartOutlinedIcon className="mr-2 text-md" />
                       <p className="text-lg">Add to Cart</p>
@@ -216,7 +217,7 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
                   onClick={handleCart}
                   variant="contained"
                   color="primary"
-                  className=" rounded-lg "
+                  className="w-[40%] rounded-lg  py-2 bg-gray-600"
                 >
                   <ShoppingCartOutlinedIcon className="mr-2 text-md" />
                   <p className="text-lg">Add to Cart</p>
