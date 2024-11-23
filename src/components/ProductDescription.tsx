@@ -110,11 +110,11 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
                   className="p-2 rounded-xl cursor-pointer"
                 >
                   <p className="text-lg mb-1 h-[60px] w-[60px] bg-green-400 font-bold mx-auto text-white rounded-full flex items-center justify-center">
-                    {/* {Math.floor(
+                    {Math.floor(
                       (sentimentCount.positive / productReviews.length) * 100 ||
                         0
-                    )} */}
-                    0%
+                    )}
+                    %{/* 0% */}
                   </p>
                   <p className="text-sm text-gray-500">Postive Ratings</p>
                 </div>
