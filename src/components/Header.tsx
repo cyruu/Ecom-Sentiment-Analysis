@@ -19,14 +19,31 @@ import { getCookieUser } from "@/slices/appslice";
 import { ThunkDispatch } from "@reduxjs/toolkit";
 import SearchInput from "./SearchInput";
 import axios from "axios";
+import { useRouter } from "next/navigation";
+import LogoutIcon from "@mui/icons-material/Logout";
+import { notify } from "@/helper/notify";
+import { ToastContainer } from "react-toastify";
 const Header = () => {
   const cartItemsCount = useSelector((state: any) => state.cartItemsCount);
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const router = useRouter();
   const open = Boolean(anchorEl);
   const dis = useDispatch<ThunkDispatch<any, any, any>>();
   const path = usePathname();
-
+  //logout
+  const handleLogout = async () => {
+    handleClose();
+    // notify("hello", 200);
+    const { data: resData } = await axios.get("/api/users/logout");
+    notify(resData.msg, resData.statusCode);
+    if (resData.statusCode == 200) {
+      setTimeout(() => {
+        router.push("/login");
+        // window.location.href = "/";
+      }, 200);
+    }
+  };
   //required here
   function handleBurgerclick() {
     const sidebar = document.querySelector(".sidebar");
@@ -59,6 +76,7 @@ const Header = () => {
     <>
       <nav className="flex h-[10vh] items-center justify-between px-[15px] py-[20px] sticky top-0 z-10 bg-white shadow-md">
         <div className=" flex items-center ">
+          <ToastContainer />
           <Button onClick={handleBurgerclick} sx={{ color: "white" }}>
             <MenuIcon sx={{ cursor: "pointer", color: "black" }} />
           </Button>
@@ -138,7 +156,7 @@ const Header = () => {
                     }}
                   >
                     <PersonOutlinedIcon />
-                    <p className="ml-1">Profile</p>
+                    <p className="ml-1 ">Profile</p>
                   </MenuItem>
                 </Link>
                 <Link href={`/order?uid=${loggedInUser.userId}`}>
@@ -149,12 +167,12 @@ const Header = () => {
                     }}
                   >
                     <CategoryOutlinedIcon />
-                    <p className="ml-2 poppins">My Order</p>
+                    <p className="ml-2 poppins pr-3">My Order</p>
                   </MenuItem>
                 </Link>
-                <MenuItem className="px-4 mt-2">
-                  <BookmarkBorderOutlinedIcon />
-                  <p className="ml-2 poppins">Favorites</p>
+                <MenuItem onClick={handleLogout} className="px-4 mt-2">
+                  <LogoutIcon />
+                  <p className="ml-2 poppins">Logout</p>
                 </MenuItem>
               </Menu>
             </>

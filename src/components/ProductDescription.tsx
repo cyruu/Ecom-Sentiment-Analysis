@@ -86,7 +86,7 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
         {loading ? (
           <ProductDetailSkeleton />
         ) : (
-          <div className="detailcontainer h-[500px] p-10 pr-20 flex flex-col items-start flex-1 flex-wrap ">
+          <div className="detailcontainer h-[500px] pl-10 pt-10 pb-2 pr-20 flex flex-col items-start flex-1 flex-wrap ">
             <h3 className="text-5xl dancingscript font-bold text-[#333] mt-10 mr-4 mb-4">
               {product.productName}
             </h3>
@@ -122,7 +122,7 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
                 <div
                   className={`absolute -left-[240px] transform translate-x-0 scale-100 w-[250px]  duration-300 ease-in-out ${
                     visible
-                      ? "opacity-100  -translate-x-5 scale-120"
+                      ? "opacity-100  -translate-x-[20px] scale-120"
                       : "opacity-0 "
                   }`}
                 >
