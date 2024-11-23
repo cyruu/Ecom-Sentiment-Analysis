@@ -11,10 +11,12 @@ const EachOrderProduct = ({ item }: any) => {
         />
       </div>
       <div className="details flex-1 flex flex-col justify-between  p-3">
-        <p className="text-xs flex-1 text-gray-500">{item.productName}</p>
+        <p className="text-xs flex-1 text-gray-500 poppins">
+          {item.productName}
+        </p>
         <p className="price-quantity flex  justify-between items-center">
           <p className="text-sm font-medium">Rs. {item.price}</p>
-          <p className="text-xs font-medium bg-gray-400 text-white flex items-center justify-center rounded-full h-[20px] w-[20px]">
+          <p className="text-xs font-medium poppins bg-gray-400 text-white flex items-center justify-center rounded-full h-[20px] w-[20px]">
             {item.quantity}
           </p>
         </p>
