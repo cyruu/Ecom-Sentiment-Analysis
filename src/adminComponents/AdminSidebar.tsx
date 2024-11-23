@@ -1,3 +1,5 @@
+// import { Button } from "@mui/material";
+
 import { Button } from "@mui/material";
 import React from "react";
 
@@ -7,7 +9,9 @@ const AdminSidebar = ({ setActiveComponent }: any) => {
       <Button onClick={() => setActiveComponent("E")}>
         <p>Admin Dashboard</p>
       </Button>
-
+      <Button href="https://test-pay.khalti.com/?pidx=JQT6WRZe9cbpzowYBgQGha">
+        pay
+      </Button>
       <Button onClick={() => setActiveComponent("A")}>
         <p>Add product</p>
       </Button>
