@@ -18,9 +18,9 @@ def calcsentiment():
         return jsonify({"sentiment":"neutral"})
 
 
-    sentiment = nb.calculateSentiment(sentence)
+    # sentiment = nb.calculateSentiment(sentence)
     # sentiment = nb.trainModel()
-    return jsonify({"sentiment":sentiment})
+    return jsonify({"sentiment":"neutral"})
     # return jsonify({"sentiment":"positive"})
 
 if __name__ == "__main__":

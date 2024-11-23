@@ -56,9 +56,15 @@ const page = () => {
                 <CartProductSkeleton />
                 <CartProductSkeleton />
               </div>
-              <div className="summary-skeleton ml-16 mt-16">
-                <Skeleton variant="rounded" height={150} width={300} />
+              <div className="summary-skeleton ml-16 ">
+                <Skeleton variant="rounded" height={30} width={300} />
                 <Skeleton
+                  variant="rounded"
+                  height={130}
+                  width={300}
+                  className="mt-3"
+                />
+                {/* <Skeleton
                   variant="rounded"
                   height={20}
                   width={300}
@@ -69,11 +75,11 @@ const page = () => {
                   height={20}
                   width={300}
                   className="mt-4 "
-                />
-                <Divider sx={{ margin: "1rem 0" }} />
+                /> */}
+                <Divider sx={{ margin: ".8rem 0" }} />
                 <Skeleton
                   variant="rounded"
-                  height={20}
+                  height={30}
                   width={300}
                   className="mt-2 "
                 />

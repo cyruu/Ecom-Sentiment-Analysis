@@ -6,10 +6,8 @@ const Cartbill = ({ items, quantityChange, uid }: any) => {
   const [VAT, setVAT] = useState(0);
   const [finalTotal, setfinalTotal] = useState(0);
 
-  console.log("in cartBill", items);
+  // console.log("in cartBill", items);
   useEffect(() => {
-    console.log("ramis gay");
-
     let subtotal = 0;
     items.map((eachItem: any) => {
       subtotal += eachItem.quantity * eachItem.price;
@@ -20,7 +18,7 @@ const Cartbill = ({ items, quantityChange, uid }: any) => {
     setfinalTotal(Math.floor(subtotal + tempVAT));
   }, [items]);
   return (
-    <div className=" p-[30px] w-[420px] ml-[30px] mt-[30px] rounded-xl font-light text-[0.9rem]">
+    <div className="px-7 w-[420px] ml-[30px] rounded-xl font-light text-[0.9rem]">
       <p className="poppins font-normal mb-[15px] text-[1.1rem]">
         Order Summary
       </p>

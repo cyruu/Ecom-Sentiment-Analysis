@@ -1,8 +1,17 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import { notify, SingleProductReview, ReviewSkeleton } from "@/index";
-import { Avatar, Button, TextField } from "@mui/material";
+import {
+  Avatar,
+  Box,
+  Button,
+  Modal,
+  TextField,
+  Typography,
+} from "@mui/material";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import SendIcon from "@mui/icons-material/Send";
+import CloseIcon from "@mui/icons-material/Close";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
 import axios from "axios";
@@ -23,6 +32,7 @@ const ProductReviews = ({
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   const userid = loggedInUser?.userId;
   const [postingLoading, setPostingLoading] = useState(false);
+  const [sentiment, setSentiment] = useState("neutral");
   // react hook form
   const { register, handleSubmit, formState, reset } = useForm<any>();
   const { errors } = formState;
@@ -52,25 +62,100 @@ const ProductReviews = ({
         pId,
       }
     );
+    setSentiment(sentimentResult);
     setReviewUpdated((prev: any) => !prev);
-
+    handleOpen();
     // notify(reviewData.msg, reviewData.statusCode);
     // router.push("/");
   }
 
   //submit function
   async function submit(data: any) {
-    setPostingLoading(true);
     const { review } = data;
     // console.log(review);
-
+    if (review.trim() == "") {
+      return false;
+    }
+    setPostingLoading(true);
     await handlePostReview(review);
     reset();
     setPostingLoading(false);
   }
-
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
   return (
     <div className="bg-white shadow-md w-full mx-auto px-10 py-5 mb-10 rounded-lg">
+      {/* modal start */}
+      {/* <Button onClick={handleOpen}>Open modal</Button> */}
+      <Modal
+        className="flex items-center justify-center"
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <Box
+          sx={{
+            background: "white",
+            height: "max-content",
+            width: "30vw",
+            borderRadius: "1rem",
+            padding: "2rem",
+          }}
+        >
+          <div className="text-center">
+            <CheckCircleIcon
+              className={`text-9xl ${
+                sentiment == "positive"
+                  ? "text-green-400"
+                  : sentiment == "negative"
+                  ? "text-red-400"
+                  : sentiment == "neutral"
+                  ? "text-gray-400"
+                  : "text-gray-400"
+              } `}
+            />
+            <p className="text-3xl font-bold mt-2 poppins text-gray-700">
+              Review posted
+            </p>
+          </div>
+          <p className="text-md text-center my-7 text-gray-500">
+            {sentiment == "positive" ? (
+              <span>
+                Thank you for your positive review! Hope to see you shop with us
+                again.
+              </span>
+            ) : sentiment == "negative" ? (
+              <span>
+                We&apos;re sorry to hear this. Thank you for letting us know.
+                We&apos;ll work on improving.
+              </span>
+            ) : sentiment == "neutral" ? (
+              <span>
+                Thank you for your feedback! We&apos;re always working to make
+                products better.
+              </span>
+            ) : (
+              <span>
+                Thank you for your feedback! We&apos;re always working to make
+                products better.
+              </span>
+            )}
+          </p>
+          <div className="button text-center">
+            <Button
+              onClick={handleClose}
+              variant="contained"
+              className="bg-gray-400 mt-2 w-full text-lg"
+              disableElevation
+            >
+              Close
+            </Button>
+          </div>
+        </Box>
+      </Modal>
+      {/* modal end */}
       <p className="mb-5 text-2xl">
         Reviews
         <span className="text-md">
@@ -81,7 +166,7 @@ const ProductReviews = ({
       </p>
       {/* add a review */}
       <form
-        className="addreview flex items-center mb-7"
+        className="addreview flex items-start mb-7"
         onSubmit={handleSubmit(submit)}
       >
         <Avatar className="mr-3">
