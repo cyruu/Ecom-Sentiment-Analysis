@@ -1,3 +1,4 @@
+import redis from "@/helper/redis";
 import ProfileData from "@/models/ProfileDataModel";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -19,6 +20,13 @@ export async function POST(request: NextRequest) {
       });
       const savedProfileData = await newProfileData.save();
       if (savedProfileData) {
+        await redis.set(
+          `profileData/${uid}`,
+          JSON.stringify(savedProfileData),
+          "EX",
+          60 * 60
+        );
+
         return NextResponse.json({
           msg: "New Profile Data Added",
           savedProfileData,
@@ -37,6 +45,12 @@ export async function POST(request: NextRequest) {
       { $set: { firstName, lastName, email, phone, address, city } }
     );
     if (updatedProfileData) {
+      await redis.set(
+        `profileData/${uid}`,
+        JSON.stringify(updatedProfileData),
+        "EX",
+        60 * 60
+      );
       return NextResponse.json({
         msg: "Sucessfully updated",
         updatedProfileData,

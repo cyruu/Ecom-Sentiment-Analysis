@@ -8,7 +8,7 @@ dbconnect();
 export async function POST(request: NextRequest) {
   const reqbody = await request.json();
   const { uid } = reqbody;
-  let profileData: any = await redis.get("profileData");
+  let profileData: any = await redis.get(`profileData/${uid}`);
   if (profileData) {
     return NextResponse.json({
       msg: "Redis Profile data found ",
@@ -20,7 +20,12 @@ export async function POST(request: NextRequest) {
     uid: String(uid),
   });
   if (profileData) {
-    await redis.set("profileData", JSON.stringify(profileData), "EX", 60 * 60);
+    await redis.set(
+      `profileData/${uid}`,
+      JSON.stringify(profileData),
+      "EX",
+      60 * 60
+    );
     return NextResponse.json({
       msg: "Profile data found ",
       // savedUser,
