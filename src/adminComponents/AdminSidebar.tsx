@@ -6,12 +6,12 @@ import CategoryIcon from "@mui/icons-material/Category";
 import ViewListIcon from "@mui/icons-material/ViewList";
 import Image from "next/image";
 import SupervisedUserCircleOutlinedIcon from "@mui/icons-material/SupervisedUserCircleOutlined";
-import logo from "@/app/logopac.ico";
+import logo from "@/app/favicon.ico";
 import { Height } from "@mui/icons-material";
 
 const AdminSidebar = ({ setActiveComponent }: any) => {
   return (
-    <div className="w-[100%] h-[100%] flex flex-col font-light text-[1rem]">
+    <div className="w-[100%] h-[100%] flex flex-col font-light text-[1.1rem]">
       <div className="flex justify-center items-center py-5">
         <Image
           src={logo}
@@ -20,7 +20,7 @@ const AdminSidebar = ({ setActiveComponent }: any) => {
           className="rounded-full mr-3"
         />
         <div className="">
-          <p className="valofont text-[1.2rem]">PAC.IFY</p>
+          <p className="valofont text-[1.5rem]">PAC.IFY</p>
           <p className="text-gray-600 text-xs ">Admin</p>
         </div>
       </div>

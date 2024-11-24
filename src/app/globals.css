@@ -82,6 +82,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 .adminSideButtons p {
   margin-left: 8px;
+  
   /* background-color: blue; */
   font-family: "Poppins", sans-serif;
 }

@@ -27,9 +27,9 @@ const page = () => {
   return (
     <div className="flex">
       <div className="w-[15vw] h-[90vh] bg-gray-300">
-        <AdminSidebar setActiveComponent={setActiveComponent} />
+        {/* <AdminSidebar setActiveComponent={setActiveComponent} /> */}
       </div>
-      <div className="w-[85vw] h-[90vh] bg-gray-200">{renderComponent()}</div>
+      <div className="w-[85vw] h-[90vh] bg-white">{renderComponent()}</div>
     </div>
   );
 };

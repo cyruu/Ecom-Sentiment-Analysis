@@ -95,7 +95,7 @@ const Search = () => {
     updateLowHighProducts();
   }, [lowHigh]);
   return (
-    <div className="search-page-container flex">
+    <div className="search-page-container flex ">
       <div className="filter-menu w-[300px] h-[90vh] bg-white fixed top-[10vh] overflow-y-auto">
         <>
           {/* filter */}
@@ -182,7 +182,7 @@ const Search = () => {
           <SearchPageSkeleton />
         ) : (
           <>
-            <div className=" flex my-5 text-md justify-center items-center">
+            <div className=" flex my-5 text-md justify-center items-center ">
               Searched items for <b className="ml-2">'{searchQuery}'</b>
             </div>
             {SearchProducts.length == 0 ? (
