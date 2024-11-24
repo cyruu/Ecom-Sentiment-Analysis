@@ -1,29 +1,71 @@
-// import { Button } from "@mui/material";
-
-import { Button } from "@mui/material";
 import React from "react";
+import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
+import AddBoxOutlinedIcon from "@mui/icons-material/AddBoxOutlined";
+import DriveFileRenameOutlineOutlinedIcon from "@mui/icons-material/DriveFileRenameOutlineOutlined";
+import CategoryIcon from "@mui/icons-material/Category";
+import ViewListIcon from "@mui/icons-material/ViewList";
+import Image from "next/image";
+import SupervisedUserCircleOutlinedIcon from "@mui/icons-material/SupervisedUserCircleOutlined";
+import logo from "@/app/logopac.ico";
+import { Height } from "@mui/icons-material";
 
 const AdminSidebar = ({ setActiveComponent }: any) => {
   return (
-    <div className="h-[90vh] w-[50vw] flex flex-col bg-gray-300">
-      <Button onClick={() => setActiveComponent("E")}>
-        <p>Admin Dashboard</p>
-      </Button>
-      <Button href="https://test-pay.khalti.com/?pidx=JQT6WRZe9cbpzowYBgQGha">
-        pay
-      </Button>
-      <Button onClick={() => setActiveComponent("A")}>
-        <p>Add product</p>
-      </Button>
-      <Button onClick={() => setActiveComponent("B")}>
-        <p>Edit product</p>
-      </Button>
-      <Button onClick={() => setActiveComponent("C")}>
-        <p>Add Category</p>
-      </Button>
-      <Button onClick={() => setActiveComponent("D")}>
+    <div className="w-[100%] h-[100%] flex flex-col font-light text-[1rem]">
+      <div className="flex justify-center items-center py-5">
+        <Image
+          src={logo}
+          alt="pacify"
+          height={80}
+          className="rounded-full mr-3"
+        />
+        <div className="">
+          <p className="valofont text-[1.2rem]">PAC.IFY</p>
+          <p className="text-gray-600 text-xs ">Admin</p>
+        </div>
+      </div>
+      <button
+        className="adminSideButtons"
+        onClick={() => setActiveComponent("E")}
+      >
+        <DashboardOutlinedIcon />
+        <p>Dashboard</p>
+      </button>
+      <button
+        className="adminSideButtons"
+        onClick={() => setActiveComponent("D")}
+      >
+        <ViewListIcon />
         <p>Products</p>
-      </Button>
+      </button>
+      <button
+        className="adminSideButtons"
+        onClick={() => setActiveComponent("A")}
+      >
+        <AddBoxOutlinedIcon />
+        <p>Add product</p>
+      </button>
+      {/* <button
+        className="adminSideButtons"
+        onClick={() => setActiveComponent("B")}
+      >
+        <DriveFileRenameOutlineOutlinedIcon />
+        <p>Edit product</p>
+      </button> */}
+      <button
+        className="adminSideButtons"
+        onClick={() => setActiveComponent("C")}
+      >
+        <CategoryIcon />
+        <p>Categoies</p>
+      </button>
+      <button
+        className="adminSideButtons"
+        onClick={() => setActiveComponent("F")}
+      >
+        <SupervisedUserCircleOutlinedIcon />
+        <p>Users</p>
+      </button>
     </div>
   );
 };

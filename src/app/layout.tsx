@@ -21,7 +21,7 @@ export default function RootLayout({
         <html lang="en">
           <head>
             <title>Ecom</title>
-            <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+            <link rel="icon" href="/src/app/logopac.ico" type="image/x-icon" />
           </head>
           <body className="flex flex-col min-h-screen">
             <Header />
