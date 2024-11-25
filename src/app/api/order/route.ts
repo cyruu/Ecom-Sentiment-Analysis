@@ -1,6 +1,7 @@
 "use server";
 import { dbconnect } from "@/helper/dbconnect";
 import redis from "@/helper/redis";
+import Cart from "@/models/CartModel";
 import Order from "@/models/OrderModel";
 import mongoose from "mongoose";
 import { NextRequest, NextResponse } from "next/server";
@@ -50,9 +51,19 @@ export async function POST(request: NextRequest) {
       // 60
     );
 
+    //REmove items from cart
+     const isCartDeleted = await Cart.deleteMany({
+      userid: new mongoose.Types.ObjectId(uid),
+    });
+    //remove from redis also
+     if (isCartDeleted) {
+        await redis.set("cartItemsList", "", "EX",60);
+    }
+
     return NextResponse.json({
       msg: "New Order Added",
       savedNewOrder,
+      isCartDeleted,
       statusCode: 200,
     });
   } catch (error: any) {

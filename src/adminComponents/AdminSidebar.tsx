@@ -11,13 +11,12 @@ import { Height } from "@mui/icons-material";
 
 const AdminSidebar = ({ setActiveComponent }: any) => {
   return (
-    <div className="w-[100%] h-[100%] flex flex-col font-light text-[1.1rem]">
+    <div className="w-[100%] h-[100%] flex flex-col  font-light text-[1.1rem]">
       <div className="flex justify-center items-center py-5">
         <Image
           src={logo}
           alt="pacify"
-          height={80}
-          className="rounded-full mr-3"
+          className="rounded-full mr-3 h-[100px] w-[100px]"
         />
         <div className="">
           <p className="valofont text-[1.5rem]">PAC.IFY</p>

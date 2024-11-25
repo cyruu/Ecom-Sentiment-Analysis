@@ -5,6 +5,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
 @import url("https://fonts.cdnfonts.com/css/valorant");
 @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -21,6 +22,12 @@
 html {
   scroll-padding-top: 12vh;
   scroll-behavior: smooth;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 * {
   margin: 0;
@@ -82,7 +89,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 .adminSideButtons p {
   margin-left: 8px;
-  
+
   /* background-color: blue; */
   font-family: "Poppins", sans-serif;
 }

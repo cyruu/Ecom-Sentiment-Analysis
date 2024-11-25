@@ -1,10 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { OrderSummary, ContactInformation } from "@/index";
+import { OrderSummary, ContactInformation, notify } from "@/index";
 import { useSearchParams } from "next/navigation";
 import axios from "axios";
 import { useForm } from "react-hook-form";
 import { error } from "console";
+import { ToastContainer } from "react-toastify";
 
 const Checkout = () => {
   const query = useSearchParams();
@@ -52,16 +53,7 @@ const Checkout = () => {
   async function submit(data: any) {
     let country = "Nepal";
     const { firstName, lastName, email, phone, address, city } = data;
-    // console.log(
-    //   "checkout data",
-    //   firstName,
-    //   lastName,
-    //   email,
-    //   phone,
-    //   address,
-    //   city,
-    //   country
-    // );
+
     // checkoutCartList and finalTotal available here
     const { data: resData }: any = await axios.post(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/order`,
@@ -78,7 +70,8 @@ const Checkout = () => {
         checkoutCartList,
       }
     );
-    console.log(resData.msg);
+    notify(resData.msg, resData.statusCode);
+    console.log(resData.msg, "is deleted", resData.isCartDeleted);
   }
   // pull cart items
   async function pullCartItems(userid: string) {
@@ -117,6 +110,7 @@ const Checkout = () => {
   }, [checkoutCartList]);
   return (
     <div className="w-[80%] mt-10 mx-auto flex">
+      <ToastContainer />
       <form onSubmit={handleSubmit(submit)} className="w-[100%] flex">
         <ContactInformation
           // profileDataObject={profileDataObject}
