@@ -20,7 +20,7 @@ const ProductLIstRow = () => {
     getProducts();
   }, []);
   return (
-    <div className="cardListOneRow p-5 pb-10 rounded-xl flex flex-col w-full bg-white shadow-md">
+    <div className="cardListOneRow p-5 pb-10 rounded-xl flex flex-col w-full h-max  bg-red-500 shadow-md">
       <p className="cardListTitle text-xl mb-3 poppins font-light">Explore</p>
       <div className="cardListRow grid grid-cols-5 gap-6 items-start">
         {loading

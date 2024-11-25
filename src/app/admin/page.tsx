@@ -26,10 +26,12 @@ const page = () => {
   };
   return (
     <div className="flex h-[90vh] bg-red-600">
-      <div className="w-[15vw] h-[100vh] bg-gray-300">
+      <div className="w-[15vw] min-h-full fixed top-10 pt-5 left-0  bg-gray-300">
         <AdminSidebar setActiveComponent={setActiveComponent} />
       </div>
-      <div className="w-[85vw] h-[90vh] bg-white">{renderComponent()}</div>
+      <div className="w-[85vw]  min-h-[90vh] h-auto bg-white ml-[15vw]">
+        {renderComponent()}
+      </div>
     </div>
   );
 };
