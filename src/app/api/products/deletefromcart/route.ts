@@ -7,17 +7,20 @@ import { NextResponse, NextRequest } from "next/server";
 dbconnect();
 export async function POST(request: NextRequest) {
   const reqbody = await request.json();
-  const { product } = reqbody;
+  const { product, uid } = reqbody;
   const cartId = product._id;
   console.log(cartId);
 
   try {
-    let cachedCartItemsList: any = await redis.get(`cartItemsList`);
+    let cachedCartItemsList: any = await redis.get(`cartItemsList/${uid}`);
     cachedCartItemsList = JSON.parse(cachedCartItemsList);
     cachedCartItemsList = cachedCartItemsList.filter(
       (cartItem: any) => cartItem._id != cartId
     );
-    await redis.set("cartItemsList", JSON.stringify(cachedCartItemsList));
+    await redis.set(
+      `cartItemsList/${uid}`,
+      JSON.stringify(cachedCartItemsList)
+    );
     const cartItemsList = await Cart.deleteOne({
       _id: new mongoose.Types.ObjectId(cartId),
     });

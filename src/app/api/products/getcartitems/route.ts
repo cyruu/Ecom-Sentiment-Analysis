@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
   console.log(reqbody);
 
   try {
-    let cartItemsList: any = await redis.get("cartItemsList");
+    let cartItemsList: any = await redis.get(`cartItemsList/${uid}`);
     if (cartItemsList) {
       return NextResponse.json({
         msg: "Redis Cart items list found",
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
 
     if (cartItemsList) {
       await redis.set(
-        "cartItemsList",
+        `cartItemsList/${uid}`,
         JSON.stringify(cartItemsList),
         "EX",
         60

@@ -18,8 +18,10 @@ const Order = () => {
     const { data: resData }: any = await axios.post("/api/getorder", { uid });
     // console.log("sas", resData);
     // console.log("hello", resData.OrderList);
-
-    setorderlist(resData.OrderList);
+    let completePaymentOrderList = resData.OrderList.filter(
+      (order: any) => order.paymentStatus == "complete"
+    );
+    setorderlist(completePaymentOrderList);
     setLoading(false);
   }
   useEffect(() => {

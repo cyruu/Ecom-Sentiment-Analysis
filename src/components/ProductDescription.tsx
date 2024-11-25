@@ -120,15 +120,9 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
                 </div>
                 {/* <div className="absolute ml-[170px] w-[250px] opacity-0 transform scale-95 duration-300 ease-in-out group-hover:opacity-100 "> */}
                 <div
-<<<<<<< HEAD
-                  className={`absolute -left-[235px] mb-5 transform translate-x-0 scale-100 w-[250px]  duration-300 ease-in-out ${
-                    visible
-                      ? "opacity-100  -translate-x-[25px] scale-120"
-=======
                   className={`absolute -left-[220px] transform translate-x-[0px] w-[250px]  duration-300 ease-in-out ${
                     visible
                       ? "opacity-100 scale-110 -translate-x-[50px]"
->>>>>>> 0df10255d2e272f94c58b35eb5ccecac23665548
                       : "opacity-0 "
                   }`}
                 >

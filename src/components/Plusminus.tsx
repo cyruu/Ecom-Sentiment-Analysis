@@ -7,6 +7,7 @@ const Plusminus = ({
   cartId,
   setquantityChange,
   setupdatedCartList,
+  uid,
   cartList,
 }: any) => {
   const [quantity, setQuantity] = useState(quan);
@@ -32,6 +33,7 @@ const Plusminus = ({
       {
         cartId,
         quantity,
+        uid,
       }
     );
   }

@@ -32,13 +32,13 @@ export async function POST(request: NextRequest) {
   });
   const savedCart = await newCartProduct.save();
 
-  let cachedCartItemsList: any = await redis.get(`cartItemsList`);
+  let cachedCartItemsList: any = await redis.get(`cartItemsList/${userId}`);
   cachedCartItemsList = JSON.parse(cachedCartItemsList);
   // console.log("cached reviews",cachedReviews);
   cachedCartItemsList.push(savedCart);
 
   await redis.set(
-    `cartItemsList`,
+    `cartItemsList/${userId}`,
     JSON.stringify(cachedCartItemsList),
     "EX",
     60

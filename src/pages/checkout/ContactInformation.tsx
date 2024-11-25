@@ -52,6 +52,7 @@ const ContactInformation = ({
                   <Checkbox
                     size="small"
                     checked={useProfileData}
+                    disabled={loading}
                     onChange={() => setuseProfileData((prev) => !prev)}
                   />
                 }
