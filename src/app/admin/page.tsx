@@ -8,7 +8,7 @@ import AdminDashboard from "@/adminComponents/AdminDashboard";
 import AdminSidebar from "@/adminComponents/AdminSidebar";
 
 const page = () => {
-  const [activeComponent, setActiveComponent] = useState("E");
+  const [activeComponent, setActiveComponent] = useState("C");
   const renderComponent = () => {
     switch (activeComponent) {
       case "A":
@@ -25,11 +25,13 @@ const page = () => {
     }
   };
   return (
-    <div className="flex">
-      <div>
+    <div className="flex h-[90vh] bg-red-600">
+      <div className="w-[15vw] min-h-full fixed top-10 pt-5 left-0  bg-gray-300">
         <AdminSidebar setActiveComponent={setActiveComponent} />
       </div>
-      <div className="w-[80vw] h-[90vh] bg-gray-200">{renderComponent()}</div>
+      <div className="w-[85vw]  min-h-[90vh] h-auto bg-white ml-[15vw]">
+        {renderComponent()}
+      </div>
     </div>
   );
 };

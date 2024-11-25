@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { OrderSummary, ContactInformation } from "@/index";
+import { OrderSummary, ContactInformation, notify } from "@/index";
 import { useSearchParams } from "next/navigation";
 import CryptoJS from "crypto-js";
 
