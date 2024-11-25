@@ -29,7 +29,7 @@ const page = () => {
       <div className="w-[15vw] min-h-full fixed top-10 pt-5 left-0  bg-gray-300">
         <AdminSidebar setActiveComponent={setActiveComponent} />
       </div>
-      <div className="w-[85vw]  min-h-[90vh] h-auto bg-white ml-[15vw]">
+      <div className="w-[85vw] min-h-[100vh] h-max bg-white ml-[15vw]">
         {renderComponent()}
       </div>
     </div>

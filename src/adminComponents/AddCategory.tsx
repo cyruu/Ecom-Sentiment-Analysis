@@ -5,6 +5,7 @@ import { Box, Button, Divider, Modal, TextField } from "@mui/material";
 import axios from "axios";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import { ToastContainer } from "react-toastify";
+import { RoundedCorner } from "@mui/icons-material";
 
 const style = {
   position: "absolute",
@@ -31,19 +32,36 @@ function ChildModal() {
 
   return (
     <React.Fragment>
-      <Button onClick={handleOpen}>Open Child Modal</Button>
+      <Button variant="contained" onClick={handleOpen}>
+        Delete
+      </Button>
       <Modal
         open={open}
         onClose={handleClose}
         aria-labelledby="child-modal-title"
         aria-describedby="child-modal-description"
       >
-        <Box sx={{ ...style, width: 200 }}>
-          <h2 id="child-modal-title">Text in a child modal</h2>
-          <p id="child-modal-description">
-            Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-          </p>
-          <Button onClick={handleClose}>Close Child Modal</Button>
+        <Box sx={{ ...style, width: 300 }}>
+          <h2 className="poppins font-extralight text-2xl text-center mb-5">
+            Confirm Delete ?
+          </h2>
+          <div className="flex justify-between">
+            <Button
+              type="submit"
+              variant="contained"
+              className="bg-green-500"
+              onClick={handleClose}
+            >
+              DELETE
+            </Button>
+            <Button
+              variant="contained"
+              className="bg-red-500"
+              onClick={handleClose}
+            >
+              CANCEL
+            </Button>
+          </div>
         </Box>
       </Modal>
     </React.Fragment>
@@ -53,6 +71,7 @@ function ChildModal() {
 const page = () => {
   const [categoryName, setCategoryName] = useState("");
   const [categoryList, setCategoryList] = useState([]);
+  const [addCategoryShow, setaddCategoryShow] = useState(false);
 
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => {
@@ -80,64 +99,108 @@ const page = () => {
       }
     );
     notify(resData.msg, resData.statusCode);
+    setCategoryName("");
+  }
+  function showAdd() {
+    setaddCategoryShow((prev) => !prev);
+    // console.log("this is ", addCategoryShow);
   }
   useEffect(() => {
     getCategories();
-  }, []);
+  }, [categoryName]);
   return (
-    <div className="bg-gray-50 h-[100%] px-[50px] py-[30px]">
+    <div className="bg-gray-50 min-h-[100%] px-[50px] py-[60px] flex items-start ">
       {/* pull categories */}
-      <div className="bg-red-300 w-[25vw] h-max ml-10">
+      <div className=" w-[25vw] h-max ml-10">
         <p className=" ml-10 mb-1 text-2xl poppins">CATEGORIES</p>
         <Divider className=" bg-black" />
 
         {categoryList.map((category: any) => (
-          <div
-            key={category._id}
-            className="flex items-center justify-between mb-2 "
-          >
-            <p className="poppins font-extralight text-xl  w-[85%] ">
-              {category.categoryName}
-            </p>
-            <button
-              onClick={handleOpen}
-              className="w-[30px] h-[30px]  rounded-[50%] transition duration-300 ease-in-out hover:rotate-45 hover:scale-110"
+          <div>
+            <div
+              key={category._id}
+              className="flex items-center justify-between mb-2 "
             >
-              <SettingsOutlinedIcon className="" sx={{ color: "black" }} />
-            </button>
-            <Divider className=" bg-black" />
+              <p className="poppins font-extralight text-xl  w-[85%] ">
+                {category.categoryName}
+              </p>
+              <button
+                onClick={handleOpen}
+                className="w-[30px] h-[30px]  rounded-[50%] transition duration-300 ease-in-out hover:rotate-45 hover:scale-110"
+              >
+                <SettingsOutlinedIcon className="" sx={{ color: "black" }} />
+              </button>
+              <Modal
+                BackdropProps={{
+                  style: { backgroundColor: "rgba(0, 0, 0, 0.1)" }, // Red with transparency
+                }}
+                open={open}
+                onClose={handleClose}
+                aria-labelledby="parent-modal-title"
+                aria-describedby="parent-modal-description"
+              >
+                <Box sx={{ ...style, width: 400, borderRadius: "20px" }}>
+                  <form id="addForm" onSubmit={handleAddCategory}>
+                    <TextField
+                      className="w-[300px] ml-8 mt-5 mb-5 poppins font-extralight text-xl"
+                      label="Category Name"
+                      variant="outlined"
+                      value={categoryName}
+                      required
+                      onChange={({ target }) => setCategoryName(target.value)}
+                    />
 
-            <Modal
-              BackdropProps={{
-                style: { backgroundColor: "rgba(0, 0, 0, 0.1)" }, // Red with transparency
-              }}
-              open={open}
-              onClose={handleClose}
-              aria-labelledby="parent-modal-title"
-              aria-describedby="parent-modal-description"
-            >
-              <Box sx={{ ...style, width: 400 }}>
-                <h2 id="parent-modal-title">Text in a modal</h2>
-                <p id="parent-modal-description">
-                  Duis mollis, est non commodo luctus, nisi erat porttitor
-                  ligula.
-                </p>
-                <ChildModal />
-              </Box>
-            </Modal>
+                    <div className="flex justify-around">
+                      <Button
+                        type="submit"
+                        variant="contained"
+                        className="poppins font-extralight text-base"
+                      >
+                        EDIT
+                      </Button>
+                      <ChildModal />
+                    </div>
+                  </form>
+                </Box>
+              </Modal>
+            </div>
+            <Divider className=" bg-gray" />
           </div>
         ))}
+        <div className="flex items-center justify-between mt-2 ml-5">
+          <p
+            onClick={showAdd}
+            className="addButton poppins font-light text-xl  w-[85%] cursor-pointer hover:text-gray-500  "
+          >
+            + Add Category
+          </p>
+        </div>
       </div>
 
       {/* categorey add */}
-      <form onSubmit={handleAddCategory}>
-        <p>Category</p>
+      <form
+        id="addForm"
+        onSubmit={handleAddCategory}
+        className={`addForm bg-green ml-32 flex-col ${
+          addCategoryShow ? "flex" : "hidden"
+        }`}
+      >
+        <p className="mb-1 text-2xl poppins">ADD CATEGORY</p>
+
         <TextField
+          className="w-[300px] ml-8 mt-5 mb-5 poppins font-extralight text-xl"
+          label="Category Name"
           variant="outlined"
           value={categoryName}
+          required
           onChange={({ target }) => setCategoryName(target.value)}
         />
-        <Button type="submit" variant="contained">
+
+        <Button
+          type="submit"
+          variant="contained"
+          className="poppins font-extralight text-base w-[200px] ml-8 "
+        >
           Add category
         </Button>
       </form>
