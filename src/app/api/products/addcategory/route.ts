@@ -30,9 +30,9 @@ export async function POST(request: NextRequest) {
       statusCode: 200,
     });
   } catch (error: any) {
-    console.log("its addproduct reoute", error.message);
+    console.log("its add category reoute", error.message);
     return NextResponse.json({
-      msg: "Internal Server Error, addproductRoute",
+      msg: "Internal Server Error, addCategoryRoute",
       error: error.message,
       statusCode: 200,
     });
