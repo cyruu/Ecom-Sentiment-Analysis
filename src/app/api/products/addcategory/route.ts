@@ -1,5 +1,6 @@
 "use server";
 import { dbconnect } from "@/helper/dbconnect";
+import redis from "@/helper/redis";
 import Category from "@/models/CategoryModel";
 import { NextRequest, NextResponse } from "next/server";
 dbconnect();
@@ -11,6 +12,18 @@ export async function POST(request: NextRequest) {
       categoryName,
     });
     const savedNewCategory = await newCategory.save();
+    
+    let cachedCategoryList: any = await redis.get(`categoryList`);
+    cachedCategoryList = JSON.parse(cachedCategoryList);
+    // console.log("cached reviews",cachedReviews);
+    cachedCategoryList.push(savedNewCategory);
+
+    await redis.set(
+      `categoryList`,
+      JSON.stringify(cachedCategoryList),
+      "EX",
+      60
+    );
     return NextResponse.json({
       msg: "New Category Added",
       savedNewCategory,
