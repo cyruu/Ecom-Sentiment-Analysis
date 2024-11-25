@@ -8,7 +8,7 @@ import AdminDashboard from "@/adminComponents/AdminDashboard";
 import AdminSidebar from "@/adminComponents/AdminSidebar";
 
 const page = () => {
-  const [activeComponent, setActiveComponent] = useState("E");
+  const [activeComponent, setActiveComponent] = useState("C");
   const renderComponent = () => {
     switch (activeComponent) {
       case "A":

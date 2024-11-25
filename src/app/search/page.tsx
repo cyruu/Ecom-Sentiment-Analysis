@@ -95,7 +95,7 @@ const Search = () => {
     updateLowHighProducts();
   }, [lowHigh]);
   return (
-    <div className="search-page-container flex ">
+    <div className="search-page-container flex min-h-[90vh]">
       <div className="filter-menu w-[300px] h-[90vh] bg-white fixed top-[10vh] overflow-y-auto">
         <>
           {/* filter */}

@@ -1,10 +1,13 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import CurrencyRupeeOutlinedIcon from "@mui/icons-material/CurrencyRupeeOutlined";
 import RateReviewOutlinedIcon from "@mui/icons-material/RateReviewOutlined";
-import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
-import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
+import Image from "next/image";
+import categoryImage from "@/adminComponents/Category.png";
+import usersImage from "@/adminComponents/users.png";
+import reviewsImage from "@/adminComponents/review.png";
+import salesImage from "@/adminComponents/sales.png";
+import productsImage from "@/adminComponents/products.png";
 
 const AdminDashboard = () => {
   const [dashboardData, setDashboardData] = useState({
@@ -37,14 +40,16 @@ const AdminDashboard = () => {
     getDashboardDetails();
   }, []);
   return (
-    <div className="px-[80px] pt-[30px] pb-[90px]">
+    <div className="px-[80px] pt-[30px] pb-[90px]  bg-gray-50">
       <p className="mb-16 ml-10 text-2xl poppins">ADMIN DASHBOARD</p>
-      <div className="h-[100%] w-[100%] grid grid-cols-3 gap-y-10 bg-gray-50 ">
+      <div className="h-[100%] w-[100%] grid grid-cols-3 gap-y-10 ">
         {/* / */}
-        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl">
-          <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center">
-            <Inventory2OutlinedIcon
-              sx={{ fontSize: "5.5rem", color: "black" }}
+        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl border">
+          <div className="absolute left-8 -top-11 bg-gray-200 overflow-hidden h-28 w-28 rounded-lg flex items-center justify-center  shadow-md">
+            <Image
+              src={productsImage}
+              className="h-28 object-contain  filter contrast-75"
+              alt="products"
             />
           </div>
           <p className="absolute bottom-5 right-7 poppins font-medium text-[1.3rem]">
@@ -55,9 +60,15 @@ const AdminDashboard = () => {
           </p>
         </div>
         {/* // */}
-        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl">
-          <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center">
-            <CategoryOutlinedIcon sx={{ fontSize: "5.5rem", color: "black" }} />
+        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl border">
+          <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center  shadow-md">
+            <Image
+              // src="https://cdn-icons-png.freepik.com/256/15483/15483787.png?semt=ais_hybrid"
+              // src="./Category.png"
+              src={categoryImage}
+              className="h-20 object-contain filter contrast-75"
+              alt="category"
+            />
           </div>
           <p className="absolute bottom-5 right-7 poppins font-medium text-[1.3rem]">
             Categories
@@ -67,10 +78,14 @@ const AdminDashboard = () => {
           </p>
         </div>
         {/* // */}
-        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl">
-          <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center">
-            <PeopleAltOutlinedIcon
-              sx={{ fontSize: "5.5rem", color: "black" }}
+        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl border">
+          <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center  shadow-md">
+            <Image
+              // src="https://cdn-icons-png.freepik.com/256/15483/15483787.png?semt=ais_hybrid"
+              // src="./Category.png"
+              src={usersImage}
+              className="h-20 object-contain  filter contrast-75"
+              alt="users"
             />
           </div>
           <p className="absolute bottom-5 right-7 poppins font-medium text-[1.3rem]">
@@ -81,10 +96,14 @@ const AdminDashboard = () => {
           </p>
         </div>
         {/* // */}
-        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl">
-          <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center">
-            <RateReviewOutlinedIcon
-              sx={{ fontSize: "5.5rem", color: "black" }}
+        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl border">
+          <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center  shadow-md">
+            <Image
+              // src="https://cdn-icons-png.freepik.com/256/15483/15483787.png?semt=ais_hybrid"
+              // src="./Category.png"
+              src={reviewsImage}
+              className="h-20 object-contain  filter contrast-75"
+              alt="users"
             />
           </div>
           <p className="absolute bottom-5 right-7 poppins font-medium text-[1.3rem]">
@@ -96,10 +115,14 @@ const AdminDashboard = () => {
         </div>
         {/* // */}
         {/* / */}
-        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl">
-          <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center">
-            <CurrencyRupeeOutlinedIcon
-              sx={{ fontSize: "5.5rem", color: "black" }}
+        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl border">
+          <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center  shadow-md">
+            <Image
+              // src="https://cdn-icons-png.freepik.com/256/15483/15483787.png?semt=ais_hybrid"
+              // src="./Category.png"
+              src={salesImage}
+              className="h-24 object-contain  filter contrast-75"
+              alt="sales"
             />
           </div>
           <p className="absolute bottom-5 right-7  poppins font-medium text-[1.3rem]">
