@@ -13,15 +13,20 @@ export async function POST(request: NextRequest) {
     const uid = reqbody.uid;
     let OrderList: any = await redis.get(`OrderList/${uid}`);
     if (OrderList) {
+      console.log("redis order found");
+
       return NextResponse.json({
         msg: "Redis OrderList list found",
         OrderList: JSON.parse(OrderList),
         statusCode: 200,
       });
     }
+    console.log("orders from db");
+
     //fetch form db
     OrderList = await Order.find({
       uid: uid,
+      paymentStatus: "complete",
     }).sort({ createdAt: -1 });
     if (OrderList) {
       await redis.set(

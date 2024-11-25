@@ -116,7 +116,7 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
                     )}
                     %{/* 0% */}
                   </p>
-                  <p className="text-sm text-gray-500">Postive Ratings</p>
+                  <p className="text-xs text-gray-500">Postive Ratings</p>
                 </div>
                 {/* <div className="absolute ml-[170px] w-[250px] opacity-0 transform scale-95 duration-300 ease-in-out group-hover:opacity-100 "> */}
                 <div

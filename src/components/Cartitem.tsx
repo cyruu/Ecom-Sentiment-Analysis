@@ -12,6 +12,7 @@ import { log } from "console";
 import { ToastContainer } from "react-toastify";
 const Cartitem = ({
   product,
+  uid,
   setCartItemUpdated,
   setquantityChange,
   setupdatedCartList,
@@ -20,8 +21,6 @@ const Cartitem = ({
   //get userid
   console.log("product from cart db", product);
 
-  const loggedInUser = useSelector((state: any) => state.loggedInUser);
-  const userid = loggedInUser?.userId;
   const router = useRouter();
 
   // console.log(product);
@@ -32,6 +31,7 @@ const Cartitem = ({
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/deletefromcart`,
       {
         product,
+        uid,
       }
     );
     console.log(resData);
@@ -60,6 +60,7 @@ const Cartitem = ({
             <Plusminus
               quan={product.quantity}
               cartId={product._id}
+              uid={uid}
               setquantityChange={setquantityChange}
               setupdatedCartList={setupdatedCartList}
               cartList={cartList}

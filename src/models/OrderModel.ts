@@ -32,6 +32,10 @@ const OrderSchema = new mongoose.Schema(
     orderitems: {
       type: Array,
     },
+    paymentStatus: {
+      type: String,
+      default: "none",
+    },
   },
   { timestamps: true }
 );

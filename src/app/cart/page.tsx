@@ -94,6 +94,7 @@ const page = () => {
                   key={cartItem._id}
                   product={cartItem}
                   cartList={cartList}
+                  uid={uid}
                   setCartItemUpdated={setCartItemUpdated}
                   setquantityChange={setquantityChange} // setcartChanged={setcartChanged}
                   setupdatedCartList={setupdatedCartList} // setcartChanged={setcartChanged}

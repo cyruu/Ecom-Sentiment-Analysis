@@ -2,10 +2,10 @@
 import React, { useEffect, useState } from "react";
 import { OrderSummary, ContactInformation, notify } from "@/index";
 import { useSearchParams } from "next/navigation";
+import CryptoJS from "crypto-js";
 import axios from "axios";
+import { v4 as uuidv4 } from "uuid";
 import { useForm } from "react-hook-form";
-import { error } from "console";
-import { ToastContainer } from "react-toastify";
 
 const Checkout = () => {
   const query = useSearchParams();
@@ -17,7 +17,22 @@ const Checkout = () => {
     useForm<any>();
 
   const { errors } = formState;
+  // esewa
+  const [formData, setFormData] = useState<any>({
+    amount: "0",
+    tax_amount: "0", // Adjust based on your tax calculation
+    total_amount: "0", // Ensure this matches the amount breakdown
+    transaction_uuid: "", // Use the generated order ID as the transaction ID
+    product_service_charge: "0",
+    product_delivery_charge: "0",
+    product_code: "EPAYTEST",
+    success_url: `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/paymentsuccess`,
+    failure_url: `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/paymentfailure`,
+    signed_field_names: "total_amount,transaction_uuid,product_code",
 
+    signature: "",
+    secret: "8gBm/:&EnhH.1/q", // Use your secret key from eSewa
+  });
   const [checkoutCartList, setcheckoutCartList] = useState([]);
   const uid = query ? query.get("uid") : null;
   const [profileDataObject, setprofileDataObject] = useState({
@@ -49,11 +64,23 @@ const Checkout = () => {
       });
     }
   }
+  // generate signature
+  const generateSignature = (
+    total_amount: any,
+    transaction_uuid: any,
+    product_code: any,
+    secret: any
+  ) => {
+    const hashString = `total_amount=${total_amount},transaction_uuid=${transaction_uuid},product_code=${product_code}`;
+    const hash = CryptoJS.HmacSHA256(hashString, secret);
+    const hashedSignature = CryptoJS.enc.Base64.stringify(hash);
+    return hashedSignature;
+  };
+
   // main submit function
   async function submit(data: any) {
     let country = "Nepal";
     const { firstName, lastName, email, phone, address, city } = data;
-
     // checkoutCartList and finalTotal available here
     const { data: resData }: any = await axios.post(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/order`,
@@ -70,9 +97,50 @@ const Checkout = () => {
         checkoutCartList,
       }
     );
-    notify(resData.msg, resData.statusCode);
-    console.log(resData.msg, "is deleted", resData.isCartDeleted);
+    // order added to database successfull
+    if (resData.statusCode == 200) {
+      console.log("order placed: ", resData);
+      // get order id
+      const orderId = resData.savedNewOrder._id;
+      // generate signature and update state
+      const hashedSignature = generateSignature(
+        finalTotal,
+        orderId,
+        formData.product_code,
+        formData.secret
+      );
+      // create a new updated form data
+      const updatedFormData = {
+        ...formData,
+        transaction_uuid: orderId,
+        signature: hashedSignature,
+        amount: String(finalTotal),
+        total_amount: String(finalTotal),
+      };
+      console.log("final updatd form", updatedFormData);
+
+      // crate a form element and submit it to esewa endpoint
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = "https://rc-epay.esewa.com.np/api/epay/main/v2/form";
+      form.target = "_blank"; // Open in a new tab
+
+      Object.keys(updatedFormData).forEach((key) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = updatedFormData[key];
+        form.appendChild(input);
+      });
+      // console.log(form);
+
+      document.body.appendChild(form);
+      form.submit();
+    } else {
+      console.log("failed to add order", resData);
+    }
   }
+
   // pull cart items
   async function pullCartItems(userid: string) {
     // console.log(userid);
@@ -108,10 +176,16 @@ const Checkout = () => {
     setVAT(Math.floor(tempVAT));
     setfinalTotal(Math.floor(subtotal + tempVAT));
   }, [checkoutCartList]);
+
   return (
     <div className="w-[80%] mt-10 mx-auto flex">
-      <ToastContainer />
-      <form onSubmit={handleSubmit(submit)} className="w-[100%] flex">
+      <form
+        onSubmit={handleSubmit(submit)}
+        // action="https://rc-epay.esewa.com.np/api/epay/main/v2/form"
+        // method="POST"
+        // target="_blank"
+        className="w-[100%] flex"
+      >
         <ContactInformation
           // profileDataObject={profileDataObject}
           // errors={errors}
