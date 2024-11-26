@@ -40,7 +40,7 @@ export default function RootLayout({
             <Header />
             <SideMenu />
             <main className="flex-grow">{children}</main>
-            <Footer />
+            {/* <Footer /> */}
           </body>
         </html>
       </ThemeProvider>

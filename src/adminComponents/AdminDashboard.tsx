@@ -3,11 +3,11 @@ import React, { useEffect, useState } from "react";
 import CurrencyRupeeOutlinedIcon from "@mui/icons-material/CurrencyRupeeOutlined";
 import RateReviewOutlinedIcon from "@mui/icons-material/RateReviewOutlined";
 import Image from "next/image";
-import categoryImage from "@/adminComponents/Category.png";
-import usersImage from "@/adminComponents/users.png";
-import reviewsImage from "@/adminComponents/review.png";
-import salesImage from "@/adminComponents/sales.png";
-import productsImage from "@/adminComponents/products.png";
+import categoryImage from "@/adminComponents/dashboardImages/Category.png";
+import usersImage from "@/adminComponents/dashboardImages/users.png";
+import reviewsImage from "@/adminComponents/dashboardImages/review.png";
+import salesImage from "@/adminComponents/dashboardImages/sales.png";
+import productsImage from "@/adminComponents/dashboardImages/products.png";
 
 const AdminDashboard = () => {
   const [dashboardData, setDashboardData] = useState({
@@ -44,7 +44,7 @@ const AdminDashboard = () => {
       <p className="mb-16 ml-10 text-2xl poppins">ADMIN DASHBOARD</p>
       <div className="h-[100%] w-[100%] grid grid-cols-3 gap-y-10 ">
         {/* / */}
-        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl border">
+        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md hover:shadow-lg transition ease-in-out duration-200 rounded-2xl border">
           <div className="absolute left-8 -top-11 bg-gray-200 overflow-hidden h-28 w-28 rounded-lg flex items-center justify-center  shadow-md">
             <Image
               src={productsImage}
@@ -60,7 +60,7 @@ const AdminDashboard = () => {
           </p>
         </div>
         {/* // */}
-        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl border">
+        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md hover:shadow-lg transition ease-in-out duration-200 rounded-2xl border">
           <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center  shadow-md">
             <Image
               // src="https://cdn-icons-png.freepik.com/256/15483/15483787.png?semt=ais_hybrid"
@@ -78,7 +78,7 @@ const AdminDashboard = () => {
           </p>
         </div>
         {/* // */}
-        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl border">
+        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md hover:shadow-lg transition ease-in-out duration-200 rounded-2xl border">
           <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center  shadow-md">
             <Image
               // src="https://cdn-icons-png.freepik.com/256/15483/15483787.png?semt=ais_hybrid"
@@ -96,7 +96,7 @@ const AdminDashboard = () => {
           </p>
         </div>
         {/* // */}
-        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl border">
+        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md hover:shadow-lg transition ease-in-out duration-200 rounded-2xl border">
           <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center  shadow-md">
             <Image
               // src="https://cdn-icons-png.freepik.com/256/15483/15483787.png?semt=ais_hybrid"
@@ -115,7 +115,7 @@ const AdminDashboard = () => {
         </div>
         {/* // */}
         {/* / */}
-        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md rounded-2xl border">
+        <div className="relative h-[130px] w-[300px] m-6 bg-white shadow-md hover:shadow-lg transition ease-in-out duration-200 rounded-2xl border">
           <div className="absolute left-8 -top-11 bg-gray-200 h-28 w-28 rounded-lg flex items-center justify-center  shadow-md">
             <Image
               // src="https://cdn-icons-png.freepik.com/256/15483/15483787.png?semt=ais_hybrid"

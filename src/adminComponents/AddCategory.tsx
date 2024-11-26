@@ -1,11 +1,19 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { notify, ProductForm } from "@/index";
-import { Box, Button, Divider, Modal, TextField } from "@mui/material";
+import {
+  Box,
+  Button,
+  Divider,
+  Modal,
+  Skeleton,
+  TextField,
+} from "@mui/material";
 import axios from "axios";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import { ToastContainer } from "react-toastify";
 import { CastForEducation, RoundedCorner } from "@mui/icons-material";
+import { useForm } from "react-hook-form";
 
 const style = {
   position: "absolute",
@@ -160,12 +168,18 @@ function ChildModal2({ id, categoryName, setReloadCategories }: any) {
 }
 
 const page = () => {
-  const [categoryName, setCategoryName] = useState("");
+  // const [categoryName, setCategoryName] = useState("");
   const [categoryList, setCategoryList] = useState([]);
   const [reloadCategories, setReloadCategories] = useState(false); // State to trigger category reload
 
   const [addCategoryShow, setaddCategoryShow] = useState(false);
   const [openModals, setOpenModals] = useState<{ [key: string]: boolean }>({});
+  //ref for making cursor in the form
+  const textFieldRef = useRef<any>(null); // Declare the ref for the TextField input
+
+  //react hook
+  const { register, reset, handleSubmit, formState, watch } = useForm<any>();
+  const { errors } = formState;
 
   const [open, setOpen] = React.useState(false);
   // Function to handle opening a specific modal
@@ -186,8 +200,9 @@ const page = () => {
     setCategoryList(resData.categoryList);
   }
 
-  async function handleAddCategory(e: any) {
+  async function handleAddCategory(data: any, e: any) {
     e.preventDefault();
+    const { categoryName } = data;
     const { data: resData } = await axios.post(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/addcategory`,
       {
@@ -195,16 +210,20 @@ const page = () => {
       }
     );
     notify(resData.msg, resData.statusCode);
-    setCategoryName("");
+    reset();
+    setReloadCategories((prev: any) => !prev); // Trigger category reload after successful edit
   }
 
   function showAdd() {
     setaddCategoryShow((prev) => !prev);
+    if (textFieldRef.current) {
+      textFieldRef.current.focus(); // Focus on the TextField when toggled on
+    }
     // console.log("this is ", addCategoryShow);
   }
   useEffect(() => {
     getCategories();
-  }, [categoryName, reloadCategories]);
+  }, [reloadCategories]);
   return (
     <div className="bg-gray-50 min-h-[100%] px-[50px] py-[60px] flex items-start ">
       {/* pull categories */}
@@ -212,58 +231,82 @@ const page = () => {
         <p className=" ml-10 mb-1 text-2xl poppins">CATEGORIES</p>
         <Divider className=" bg-black" />
 
-        {categoryList.map((category: any) => (
-          <div key={category._id}>
-            <div className="flex items-center justify-between mb-2">
-              <p className="poppins font-extralight text-xl w-[85%]">
-                {category.categoryName}
-              </p>
-              <button
-                onClick={() => handleOpen(category._id, category.categoryName)}
-                className="w-[30px] h-[30px] rounded-[50%] transition duration-300 ease-in-out hover:rotate-45 hover:scale-110"
-              >
-                <SettingsOutlinedIcon sx={{ color: "black" }} />
-              </button>
-              <Modal
-                BackdropProps={{
-                  style: { backgroundColor: "rgba(0, 0, 0, 0.4)" },
-                }}
-                open={!!openModals?.[category._id]}
-                onClose={() => handleClose(category._id)}
-                aria-labelledby="parent-modal-title"
-                aria-describedby="parent-modal-description"
-              >
-                <Box sx={{ ...style, width: 400, borderRadius: "20px" }}>
-                  <TextField
-                    className="w-[300px] ml-8 mt-5 mb-5 poppins font-extralight text-xl"
-                    label="Category Name"
-                    variant="outlined"
-                    value={category.categoryName}
-                    InputProps={{
-                      readOnly: true, // Set this to make the TextField readonly
+        {categoryList && categoryList.length > 0 ? (
+          <>
+            {categoryList.map((category: any) => (
+              <div key={category._id}>
+                <div className="flex items-center justify-between mb-2">
+                  <p className="poppins font-extralight text-xl w-[85%]">
+                    {category.categoryName}
+                  </p>
+                  <button
+                    onClick={() =>
+                      handleOpen(category._id, category.categoryName)
+                    }
+                    className="w-[30px] h-[30px] rounded-[50%] transition duration-300 ease-in-out hover:rotate-45 hover:scale-110"
+                  >
+                    <SettingsOutlinedIcon sx={{ color: "black" }} />
+                  </button>
+                  <Modal
+                    BackdropProps={{
+                      style: { backgroundColor: "rgba(0, 0, 0, 0.4)" },
                     }}
-                  />
-                  <div className="flex justify-around">
-                    <ChildModal2
-                      id={category._id}
-                      categoryName={category.categoryName}
-                      setReloadCategories={setReloadCategories}
-                    />
-                    <ChildModal
-                      id={category._id}
-                      setReloadCategories={setReloadCategories}
-                    />
-                  </div>
-                </Box>
-              </Modal>
-            </div>
-            <Divider className="bg-gray" />
+                    open={!!openModals?.[category._id]}
+                    onClose={() => handleClose(category._id)}
+                    aria-labelledby="parent-modal-title"
+                    aria-describedby="parent-modal-description"
+                  >
+                    <Box sx={{ ...style, width: 400, borderRadius: "20px" }}>
+                      <TextField
+                        className="w-[300px] ml-8 mt-5 mb-5 poppins font-extralight text-xl"
+                        label="Category Name"
+                        variant="outlined"
+                        value={category.categoryName}
+                        InputProps={{
+                          readOnly: true, // Set this to make the TextField readonly
+                        }}
+                      />
+                      <div className="flex justify-around">
+                        <ChildModal2
+                          id={category._id}
+                          categoryName={category.categoryName}
+                          setReloadCategories={setReloadCategories}
+                        />
+                        <ChildModal
+                          id={category._id}
+                          setReloadCategories={setReloadCategories}
+                        />
+                      </div>
+                    </Box>
+                  </Modal>
+                </div>
+                <Divider className="bg-gray" />
+              </div>
+            ))}
+          </>
+        ) : (
+          <div>
+            {/* Skeleton loader for categories */}
+            {[...Array(5)].map((_, index) => (
+              <>
+                <div
+                  key={index}
+                  className="flex h-10 items-center justify-between mb-2"
+                >
+                  <Skeleton variant="text" width={300} height={30} />
+                  <Skeleton variant="circular" width={30} height={30} />
+                </div>
+                <Divider className="bg-gray" />
+              </>
+            ))}
           </div>
-        ))}
+        )}
+
+        {/* Always show the Add Category button */}
         <div className="flex items-center justify-between mt-2 ml-5">
           <p
             onClick={showAdd}
-            className="addButton poppins font-light text-xl  w-[85%] cursor-pointer hover:text-gray-500  "
+            className="addButton poppins font-light text-xl w-[85%] cursor-pointer hover:text-gray-500"
           >
             + Add Category
           </p>
@@ -273,26 +316,35 @@ const page = () => {
       {/* categorey add */}
       <form
         id="addForm"
-        onSubmit={handleAddCategory}
+        onSubmit={handleSubmit(handleAddCategory)}
         className={`addForm bg-green ml-32 flex-col ${
           addCategoryShow ? "flex" : "hidden"
         }`}
       >
-        <p className="mb-1 text-2xl poppins">ADD CATEGORY</p>
+        <p className="mb-1 ml-8 text-2xl poppins">ADD CATEGORY</p>
 
         <TextField
-          className="w-[300px] ml-8 mt-5 mb-5 poppins font-extralight text-xl"
+          inputRef={textFieldRef} // Attach ref for focusing
+          className="w-[300px] ml-8 mt-5 poppins font-extralight text-xl"
           label="Category Name"
           variant="outlined"
-          value={categoryName}
+          color={errors.username ? "error" : "primary"}
+          {...register("categoryName", {
+            pattern: {
+              value: /^[A-Za-z]+(?:\s[A-Za-z]+)*$/,
+              message: "Only letters and cannot be spaces-only",
+            },
+          })}
           required
-          onChange={({ target }) => setCategoryName(target.value)}
+          // onChange={({ target }) => setCategoryName(target.value)}
         />
-
+        <p className="text-xs text-red-700 ml-8">
+          {errors.categoryName && String(errors.categoryName.message)}
+        </p>
         <Button
           type="submit"
           variant="contained"
-          className="poppins font-extralight text-base w-[200px] ml-8 "
+          className="poppins font-extralight text-base w-[200px] ml-8 mt-5"
         >
           Add category
         </Button>
