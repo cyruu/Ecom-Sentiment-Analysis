@@ -12,9 +12,9 @@ trainModel = TrainModelClass()
 
 # ]
 
-# df = pd.read_csv("5000.csv")
-# sentences = df["review"].to_numpy()
-# label = df["label"].to_numpy()
+df = pd.read_csv("test.csv")
+sentences = df["review"].to_numpy()
+label = df["label"].to_numpy()
 
 # 1. train preprocess sentences
 # 2. train create vocabulary
@@ -22,15 +22,15 @@ trainModel = TrainModelClass()
 # 4. train IDF Matrix
 # 5. train TF-IDF Matrix
 
-# trainModel.trainPreprocessSentences(sentences)
+trainModel.trainPreprocessSentences(sentences)
 
-# trainModel.trainVocabulary()
+trainModel.trainVocabulary()
 
-# trainModel.trainTfMatrix()
+trainModel.trainTfMatrix()
 
-# trainModel.trainIdfMatrix()
+trainModel.trainIdfMatrix()
 
-# trainModel.trainTfIdfMatrix()
+trainModel.trainTfIdfMatrix()
 
 
 
