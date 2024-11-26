@@ -1,10 +1,13 @@
 
 import datetime
+import pickle
 import h5py
 from DataClass import DataClass
 from TfIdfClass import TfIdfClass
 import numpy as np
 import pandas as pd
+from scipy.sparse import csr_matrix, save_npz, load_npz
+
 class TrainModelClass:
 
 
@@ -19,12 +22,12 @@ class TrainModelClass:
         print("-----------------------------------------------------------------------------")
         print("Started Training raw sentences to preprocessed sentences...")
         preprocessedSentences = self.dc.preprocessSentences(sentences)
-        #save as np
-        # np.save("cachedpreprocessedsentences.npy", preprocessedSentences)
-        # save as h5py
-        with h5py.File('cachedpreprocessedsentences.h5', 'w') as f:
-            f.create_dataset('cachedpreprocessedsentences', data=preprocessedSentences)
-        print("Finished Training preprocessed sentences. Saving to cachedpreprocessedsentences.h5")
+        print("Finished Training preprocessed sentences. Saving to cachedpreprocessedsentences.pkl")
+        print("Writing result preprossed sentences into a file...")
+        # Preprocess and store
+        with open("cachedpreprocessedsentences.pkl", "wb") as f:
+            pickle.dump(preprocessedSentences, f)
+        print("Writing into file complete.")
         finishTime = datetime.datetime.now()
         totalTimeSeconds = (finishTime-startTime).total_seconds()
         print(f"Total Seconds = {totalTimeSeconds}")
@@ -40,23 +43,22 @@ class TrainModelClass:
         print("-----------------------------------------------------------------------------")
         print("Started training Vocabulary...")
         # load preprocessed sentences from file
-        print("loading preprocessed sentences from file")
         # loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
-        with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
-            if 'cachedpreprocessedsentences' in f:
-                loadedPreprocessedSentences = f['cachedpreprocessedsentences'][:] # type: ignore
-                loadedPreprocessedSentences = [bs.decode('utf-8') for bs in loadedPreprocessedSentences] # type: ignore
-            else:
-                print("Dataset 'cachedpreprocessedsentences' not found.")
-        print("done")
-        print("Creating tf array")
+       
+        print("loading preprocessed sentences from file...")
+        with open("cachedpreprocessedsentences.pkl", "rb") as f:
+            loadedPreprocessedSentences = pickle.load(f)
+        print("done.")
 
+        print("Creating vocabulary array...")
         vocabulary = self.tfidf.createVocabulary(loadedPreprocessedSentences)
-        print("Done")
+        print("Finished Training Vocabulary. Saving to cachedvocabulary.pkl")
         # np.save("cachedvocabulary.npy", vocabulary)
-        with h5py.File('cachedvocabulary.h5', 'w') as f:
-            f.create_dataset('cachedvocabulary', data=vocabulary)
-        print("Finished Training Vocabulary. Saving to cachedvocabulary.h5")
+        # create vocabulary and store
+        print("Writing result vocabulary array into a file...")
+        with open("cachedvocabulary.pkl", "wb") as f:
+            pickle.dump(vocabulary, f)
+        print("Writing into file complete.")
         finishTime = datetime.datetime.now()
         totalTimeSeconds = (finishTime-startTime).total_seconds()
         print(f"Total Seconds = {totalTimeSeconds}")
@@ -68,39 +70,36 @@ class TrainModelClass:
         print()
         print("-----------------------------------------------------------------------------")
         print("Started training TF array...")
+        # loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
         # load preprocessed sentences from file
-        print("loading preprocessed sentences from file")
-        # loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
-        with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
-            if 'cachedpreprocessedsentences' in f:
-                loadedPreprocessedSentences = f['cachedpreprocessedsentences'][:] # type: ignore
-                loadedPreprocessedSentences = [bs.decode('utf-8') for bs in loadedPreprocessedSentences] # type: ignore
-            else:
-                print("Dataset 'cachedpreprocessedsentences' not found.")
-        print("done")
+        print("loading preprocessed sentences from file...")
+        with open("cachedpreprocessedsentences.pkl", "rb") as f:
+            loadedPreprocessedSentences = pickle.load(f)
+        print("done.")
+
         # load Vocabulary from file
-        print("loading Vocabulary from file")
-        # loadedPreprocessedSentences = np.load("cachedpreprocessedsentences.npy")
-        with h5py.File('cachedvocabulary.h5', 'r') as f:
-            if 'cachedvocabulary' in f:
-                loadedVocabulary = f['cachedvocabulary'][:] # type: ignore
-                loadedVocabulary = [bs.decode('utf-8') for bs in loadedVocabulary] # type: ignore
-            else:
-                print("Dataset 'cachedvocabulary' not found.")
-        print("done")
-        print("creating tf array")
+        print("loading vocabulary from file...")
+        with open("cachedvocabulary.pkl", "rb") as f:
+            loadedVocabulary = pickle.load(f)
+        print("done.")
+
+        print("creating tf array...")
         tfMatrix = self.tfidf.createTfMatrix(loadedPreprocessedSentences,loadedVocabulary)
-        print("done")
-        
-        # save to file
-        with h5py.File('cachedtfarray.h5', 'w') as f:
-            f.create_dataset('cachedtfarray', data=tfMatrix)
-        print("Finished Training TF array. Saving to cachedtfmatrix.npy as 2D array.")
+        print("Done.")
+        print("Converting 2d tf array to sparse matrix...")
+        tfSparseMatrix = csr_matrix(tfMatrix)
+        print("Finished creating Tf sparse matrix. Saving to cachedtfsparsematrix.npz")
+        print("Writing result tf sparse matrix array into a file...")
+        # file
+        save_npz("cachedtfsparsematrix.npz", tfSparseMatrix)
+        print("Writing into file complete.")
         finishTime = datetime.datetime.now()
         totalTimeSeconds = (finishTime-startTime).total_seconds()
         print(f"Total Seconds = {totalTimeSeconds}")
         print(f"Total Minutes = {totalTimeSeconds/60}")
 
+    #     
+    #     
         pass
 
     def trainIdfMatrix(self):
@@ -108,31 +107,30 @@ class TrainModelClass:
         print()
         print("-----------------------------------------------------------------------------")
         print("Started training IDF array...")
-        # load preprocessed sentences from file
-        print("loading preprocessed sentences from file")
-        with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
-            if 'cachedpreprocessedsentences' in f:
-                loadedPreprocessedSentences = f['cachedpreprocessedsentences'][:] # type: ignore
-                loadedPreprocessedSentences = [bs.decode('utf-8') for bs in loadedPreprocessedSentences] # type: ignore
-            else:
-                print("Dataset 'cachedpreprocessedsentences' not found.")
-        print("done")
-        # load Vocabulary from file
-        print("loading vocabulary from file")
-        with h5py.File('cachedvocabulary.h5', 'r') as f:
-            if 'cachedvocabulary' in f:
-                loadedVocabulary = f['cachedvocabulary'][:] # type: ignore
-                loadedVocabulary = [bs.decode('utf-8') for bs in loadedVocabulary] # type: ignore
-            else:
-                print("Dataset 'cachedvocabulary' not found.")
-        print("done")
-        print("Creating Idf array")
-        idfMatrix = self.tfidf.createIdfMatrix(loadedPreprocessedSentences,loadedVocabulary)
-        print("done")
-        with h5py.File('cachedidfarray.h5', 'w') as f:
-            f.create_dataset('cachedidfarray', data=idfMatrix)
+       # load preprocessed sentences from file
+        print("loading preprocessed sentences from file...")
+        with open("cachedpreprocessedsentences.pkl", "rb") as f:
+            loadedPreprocessedSentences = pickle.load(f)
+        print("done.")
 
-        print("Finished Training IDF array. Saving to cachedidfarray.npy as 2D array.")
+        # load Vocabulary from file
+        print("loading vocabulary from file...")
+        with open("cachedvocabulary.pkl", "rb") as f:
+            loadedVocabulary = pickle.load(f)
+        print("done.")
+
+        print("creating idf array...")
+        idfMatrix = self.tfidf.createIdfMatrix(loadedPreprocessedSentences,loadedVocabulary)
+        print("done.")
+        
+        print("Converting 2d idf array to sparse matrix...")
+        idfSparseMatrix = csr_matrix(idfMatrix)
+        print("Finished creating IDF sparse matrix. Saving to cachedidfsparsematrix.npz")
+        print("Writing result IDF sparse matrix array into a file...")
+        # file
+        save_npz("cachedidfsparsematrix.npz", idfSparseMatrix)
+        print("Writing into file complete.")
+
         finishTime = datetime.datetime.now()
         totalTimeSeconds = (finishTime-startTime).total_seconds()
         print(f"Total Seconds = {totalTimeSeconds}")
@@ -144,63 +142,55 @@ class TrainModelClass:
         print()
         print("-----------------------------------------------------------------------------")
         print("Started training TF-IDF array...")
-        # load preprocessed sentences from file
-        print("loading preprocessed sentences from file")
-        with h5py.File('cachedpreprocessedsentences.h5', 'r') as f:
-            if 'cachedpreprocessedsentences' in f:
-                loadedPreprocessedSentences = f['cachedpreprocessedsentences'][:] # type: ignore
-                loadedPreprocessedSentences = [bs.decode('utf-8') for bs in loadedPreprocessedSentences] # type: ignore
-            else:
-                print("Dataset 'cachedpreprocessedsentences' not found.")
-        print("done")
-        # load Vocabulary from file
-        print("loading vocabulary from file")
-        with h5py.File('cachedvocabulary.h5', 'r') as f:
-            if 'cachedvocabulary' in f:
-                loadedVocabulary = f['cachedvocabulary'][:] # type: ignore
-                loadedVocabulary = [bs.decode('utf-8') for bs in loadedVocabulary] # type: ignore
-            else:
-                print("Dataset 'cachedvocabulary' not found.")
-        print("done")
-        # load TF array from file
-        print("loading Tf Array from file")
-        with h5py.File('cachedtfarray.h5', 'r') as f:
-            if 'cachedtfarray' in f:
-                loadedTfArray = f['cachedtfarray'][:] # type: ignore
-                # loadedTfArray = [bs.decode('utf-8') for bs in loadedTfArray] # type: ignore
-                # print(loadedTfArray)
-            else:
-                print("Dataset 'cachedtfarray' not found.")
-        print("done")
-        # load IDF array from file
-        print("loading IDF Array from file")
-        with h5py.File('cachedidfarray.h5', 'r') as f:
-            if 'cachedidfarray' in f:
-                loadedIdfArray = f['cachedidfarray'][:] # type: ignore
-                # loadedIdfArray = [bs.decode('utf-8') for bs in loadedIdfArray] # type: ignore
-                # print(loadedIdfArray)
-            else:
-                print("Dataset 'cachedidfarray' not found.")
+         # load preprocessed sentences from file
+        print("loading preprocessed sentences from file...")
+        with open("cachedpreprocessedsentences.pkl", "rb") as f:
+            loadedPreprocessedSentences = pickle.load(f)
+        print("done.")
 
-        print("done")
-        print("Converting Tf array and Idf array to dataframe")
+        # load Vocabulary from file
+        print("loading vocabulary from file...")
+        with open("cachedvocabulary.pkl", "rb") as f:
+            loadedVocabulary = pickle.load(f)
+        print("done.")
+
+        # load Tf sparse matrix from file
+        print("loading Tf sparse matrix from file...")
+        loadedTfArray = load_npz("cachedtfsparsematrix.npz")
+        print("done.")
+        print("converting tf sparse matrix into an 2d array...")
+        loadedTfArray = loadedTfArray.toarray()
+        print("done.")
+
+        # load IDF sparse matrix from file
+        print("loading IDF sparse matrix from file...")
+        loadedIdfArray = load_npz("cachedidfsparsematrix.npz")
+        print("done.")
+        print("converting IDF sparse matrix into an 2d array...")
+        loadedIdfArray = loadedIdfArray.toarray()
+        print("done.")
+        
+        print("Converting Tf array dataframe")
         loadedTfArray = np.array(loadedTfArray)
         loadedTfArray = pd.DataFrame(loadedTfArray,columns=loadedVocabulary)
-        loadedIdfArray = np.array(loadedTfArray)
-        loadedIdfArray = pd.DataFrame(loadedIdfArray[0],columns=loadedVocabulary)
-        print("done")
+        print("done.")
 
-        print(f"Shape of loadedTfArray: {loadedTfArray.shape}")
-        print(f"Length of loadedVocabulary: {len(loadedVocabulary)}")
-
-        print("...........")
-        print("Creating Tf-Idf array")
+        print("Converting IDF array dataframe")
+        loadedIdfArray = np.array(loadedIdfArray)
+        loadedIdfArray = pd.DataFrame(loadedIdfArray,columns=loadedVocabulary)
+        print("done.")
+        print("..............................")
+        print("Creating Tf-Idf array...")
         tfIdfMatrix = self.tfidf.calculateTfIdfMatrix(loadedPreprocessedSentences,loadedTfArray,loadedIdfArray,loadedVocabulary)
-        print("done")
-         # save to file
-        with h5py.File('cachedtfidfarray.h5', 'w') as f:
-            f.create_dataset('cachedtfidfarray', data=tfIdfMatrix)
-        print("Finished Training TF-IDF array. Saving to cachedtfidfmatrix.h5 as 2D array.")
+        print("done.")
+
+        print("Converting 2d TF-IDF array to sparse matrix...")
+        tfidfSparseMatrix = csr_matrix(tfIdfMatrix)
+        print("Finished creating TF-IDF sparse matrix. Saving to cachedtfidfsparsematrix.npz")
+        print("Writing result TF-IDF sparse matrix array into a file...")
+        # file
+        save_npz("cachedtfidfsparsematrix.npz", tfidfSparseMatrix)
+        print("Writing into file complete.")
         finishTime = datetime.datetime.now()
         totalTimeSeconds = (finishTime-startTime).total_seconds()
         print(f"Total Seconds = {totalTimeSeconds}")

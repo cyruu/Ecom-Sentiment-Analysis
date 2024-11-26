@@ -2,6 +2,9 @@ import h5py
 import pandas as pd
 import math
 
+
+
+
 class TfIdfClass:
 
     def __init__(self):
@@ -46,6 +49,7 @@ class TfIdfClass:
             finalTfMatrix.append(eachRowTfMatrix)
             print(f"Creating TF array of row {i} complele.")
             i += 1
+        # ouside loop
         return finalTfMatrix
 
     # create a IDF matrix

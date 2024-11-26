@@ -8,7 +8,8 @@
 *.h5
 # testing
 /coverage
-
+*.npz
+*.pkl
 # next.js
 /.next/
 /out/

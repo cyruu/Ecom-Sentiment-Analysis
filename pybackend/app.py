@@ -3,13 +3,13 @@ from flask_cors import CORS
 import pandas as pd
 import string
 # from NaiveBayesClass import NaiveBayesClass
+from TestNaiveBayesClass import TestNaiveBayesClass
 
 app = Flask(__name__)
 CORS(app)
 
 @app.route("/calcsentiment", methods=["POST"])
 def calcsentiment():
-    # nb = NaiveBayesClass()
     data = request.json
     sentence = data["sentence"] # type: ignore
     if(sentence.strip() == ""):
@@ -18,8 +18,8 @@ def calcsentiment():
         return jsonify({"sentiment":"neutral"})
 
 
-    # sentiment = nb.calculateSentiment(sentence)
-    # sentiment = nb.trainModel()
+    # tnb = TestNaiveBayesClass()
+    # sentiment = tnb.calculateSentiment(sentence)
     # return jsonify({"sentiment":"neutral"})
     return jsonify({"sentiment":"positive"})
 

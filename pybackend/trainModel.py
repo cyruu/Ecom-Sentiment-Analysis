@@ -1,4 +1,5 @@
 
+import pickle
 from TrainModelClass import TrainModelClass
 import pandas as pd
 trainModel = TrainModelClass()
@@ -11,8 +12,8 @@ trainModel = TrainModelClass()
 
 # ]
 
-df = pd.read_csv("test.csv")
-sentences = df["review"].to_numpy()
+# df = pd.read_csv("5000.csv")
+# sentences = df["review"].to_numpy()
 # label = df["label"].to_numpy()
 
 # 1. train preprocess sentences
@@ -23,13 +24,13 @@ sentences = df["review"].to_numpy()
 
 # trainModel.trainPreprocessSentences(sentences)
 
-# trainModel.trainVocabulary(sentences)
+# trainModel.trainVocabulary()
 
 # trainModel.trainTfMatrix()
 
 # trainModel.trainIdfMatrix()
 
-trainModel.trainTfIdfMatrix()
+# trainModel.trainTfIdfMatrix()
 
 
 

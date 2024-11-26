@@ -1,4 +1,5 @@
 import json
+import pickle
 import spacy
 from spacy.lang.en.stop_words import STOP_WORDS
 from getSingular import getSingular
@@ -109,4 +110,5 @@ class DataClass:
             print(f"Preprocess sentence {i} complete.")
             i += 1
         # outside loop
+        
         return lemmatizedSentences
