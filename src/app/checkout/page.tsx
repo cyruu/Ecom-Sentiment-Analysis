@@ -46,6 +46,7 @@ const Checkout = () => {
     country: "Nepal",
   });
   async function getProfileData() {
+    setloading(true);
     const { data: resData } = await axios.post("/api/users/getprofiledata", {
       uid,
     });
@@ -63,6 +64,7 @@ const Checkout = () => {
         country: "Nepal",
       });
     }
+    setloading(false);
   }
   // generate signature
   const generateSignature = (
@@ -157,12 +159,10 @@ const Checkout = () => {
     console.log(resData.msg);
   }
   useEffect(() => {
-    setloading(true);
     getProfileData();
     if (uid) {
       pullCartItems(uid); // Pass userid as a parameter
     }
-    setloading(false);
   }, [uid]);
 
   // caclulate price
