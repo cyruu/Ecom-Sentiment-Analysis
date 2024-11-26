@@ -92,23 +92,24 @@ function ChildModal({ id, setReloadCategories }: any) {
 }
 function ChildModal2({ id, categoryName, setReloadCategories }: any) {
   const [open, setOpen] = React.useState(false);
-  const [EditcategoryName, setEditCategoryName] = React.useState(categoryName);
   const _id = id;
-
+  //react hook
+  const { register, reset, handleSubmit, formState, watch } = useForm<any>();
+  const { errors } = formState;
   const handleOpen = () => {
-    setEditCategoryName(categoryName);
     setOpen(true);
   };
   const handleClose = () => {
     setOpen(false);
   };
-  async function handleEditCategory(e: any) {
+  async function handleEditCategory(data: any, e: any) {
     e.preventDefault();
+    const { editCategoryName } = data;
 
     const { data: resData } = await axios.post(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/admin/editcategory`,
       {
-        EditcategoryName,
+        editCategoryName,
         _id,
       }
     );
@@ -135,16 +136,27 @@ function ChildModal2({ id, categoryName, setReloadCategories }: any) {
         aria-describedby="child-modal-description"
       >
         <Box sx={{ ...style, width: 400, borderRadius: "20px" }}>
-          <form id="addForm" onSubmit={(e) => handleEditCategory(e)}>
+          <form id="addForm" onSubmit={handleSubmit(handleEditCategory)}>
             <TextField
-              className="w-[300px] ml-8 mt-5 mb-5 poppins font-extralight text-xl"
+              className="w-[300px] ml-8 mt-5 poppins font-extralight text-xl"
               label="Category Name"
               variant="outlined"
-              value={EditcategoryName}
+              defaultValue={categoryName}
+              color={errors.editCategoryName ? "error" : "primary"}
+              {...register("editCategoryName", {
+                pattern: {
+                  value: /^[A-Za-z]+(?:\s[A-Za-z]+)*$/,
+                  message: "Only letters and cannot be spaces-only",
+                },
+              })}
               required
-              onChange={({ target }) => setEditCategoryName(target.value)}
+              // onChange={({ target }) => setEditCategoryName(target.value)}
             />
-            <div className="flex justify-around">
+            <p className="text-xs text-red-700 ml-8">
+              {errors.editCategoryName &&
+                String(errors.editCategoryName.message)}
+            </p>
+            <div className="flex justify-around mt-5 ">
               <Button
                 type="submit"
                 variant="contained"
@@ -328,7 +340,7 @@ const page = () => {
           className="w-[300px] ml-8 mt-5 poppins font-extralight text-xl"
           label="Category Name"
           variant="outlined"
-          color={errors.username ? "error" : "primary"}
+          color={errors.categoryName ? "error" : "primary"}
           {...register("categoryName", {
             pattern: {
               value: /^[A-Za-z]+(?:\s[A-Za-z]+)*$/,
