@@ -23,6 +23,7 @@ export async function POST(request: NextRequest) {
       userId: userCheck._id,
       username: userCheck.username,
       userEmail: userCheck.email,
+      isadmin: userCheck.isadmin,
     };
     const token = jwt.sign(loggedInUser, process.env.JWT_SECRET_KEY!, {
       expiresIn: "1h",

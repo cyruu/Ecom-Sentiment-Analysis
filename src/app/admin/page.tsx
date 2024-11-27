@@ -11,7 +11,7 @@ import AdminEditProduct from "@/adminComponents/AdminEditProduct";
 
 const page = () => {
   const [editProduct, seteditProduct] = useState<any>({});
-  const [activeComponent, setActiveComponent] = useState("D");
+  const [activeComponent, setActiveComponent] = useState("E");
   const renderComponent = () => {
     switch (activeComponent) {
       case "A":
