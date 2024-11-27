@@ -35,9 +35,9 @@ print(cachedlabels,len(cachedlabels))
 # print("cachedpreprocessedsentences")
 # print(cachedpreprocessedsentences,len(cachedpreprocessedsentences))
 
-# # vocabulary
-# with open("cachedvocabulary.pkl", "rb") as f:
-#     cachedvocabulary = pickle.load(f)
+# vocabulary
+with open("cachedvocabulary.pkl", "rb") as f:
+    cachedvocabulary = pickle.load(f)
 # print("cachedvocabulary")
 # print(cachedvocabulary,len(cachedvocabulary))
 
@@ -61,4 +61,25 @@ print(cachedlabels,len(cachedlabels))
 # tfidfSparseMatrix = load_npz("cachedtfidfsparsematrix.npz")
 # tfidfSparseMatrix = tfidfSparseMatrix.toarray()
 # df = pd.DataFrame(tfidfSparseMatrix,columns=cachedvocabulary)
+# print(df)
+
+# # positive tfidf sparse matrix
+# print("cachedpositivetfidfsparsematrix")
+# cachedpositivetfidfsparsematrix = load_npz("cachedpositivetfidfsparsematrix.npz")
+# cachedpositivetfidfsparsematrix = cachedpositivetfidfsparsematrix.toarray()
+# df = pd.DataFrame(cachedpositivetfidfsparsematrix,columns=cachedvocabulary)
+# print(df)
+
+# # positive tfidf sparse matrix
+# print("cachedpositivetfidfsparsematrix")
+# cachedpositivetfidfsparsematrix = load_npz("cachedpositivetfidfsparsematrix.npz")
+# cachedpositivetfidfsparsematrix = cachedpositivetfidfsparsematrix.toarray()
+# df = pd.DataFrame(cachedpositivetfidfsparsematrix,columns=cachedvocabulary)
+# print(df)
+
+# # negative tfidf sparse matrix
+# print("cachednegativetfidfsparsematrix")
+# cachednegativetfidfsparsematrix = load_npz("cachednegativetfidfsparsematrix.npz")
+# cachednegativetfidfsparsematrix = cachednegativetfidfsparsematrix.toarray()
+# df = pd.DataFrame(cachednegativetfidfsparsematrix,columns=cachedvocabulary)
 # print(df)

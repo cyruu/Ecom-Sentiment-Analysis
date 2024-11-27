@@ -110,5 +110,5 @@ class DataClass:
             print(f"Preprocess sentence {i} complete.")
             i += 1
         # outside loop
-        
+        print("preprocessing step done.")
         return lemmatizedSentences
