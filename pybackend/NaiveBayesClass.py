@@ -1,5 +1,6 @@
 import datetime
 import pickle
+import string
 import pandas as pd
 import numpy as np
 from scipy.sparse import csr_matrix, save_npz, load_npz
@@ -10,33 +11,28 @@ class NaiveBayesClass:
 
     def __init__(self):
         # create TfIdfClass instance
-        self.tfidf = TfIdfClass()
+        # self.tfidf = TfIdfClass()
+        print("NAVIe bayes class constructor start")
         self.dc = DataClass()
-        # df = pd.read_csv("writtentest.csv")
-        # self.sentences = df["review"].to_numpy()
-        # self.label = df["label"].to_numpy()
-        # sample dataset for testing
-        # self.sentences = [
-        #     "i love food",
-        #     "great service",
-        #     "i hate ambiance",
-            
-        # ]
-        # self.label = [1,1,0]
-        # for preprocessing DataClass
-        # # for TF-IDF
-        # self.vocabulary = set()
-        # self.finalTfMatrix= []
-        # self.finalIdfMatrix = []
         
         # vocabulary
         with open("cachedvocabulary.pkl", "rb") as f:
             self.vocabulary = pickle.load(f)
-
+        
         # tfidf sparse matrix
         loadedTfIdfSaprseMatrix = load_npz("cachedtfidfsparsematrix.npz")
         loadedTfIdfArray = loadedTfIdfSaprseMatrix.toarray()
         self.finalTfIdfMartix = pd.DataFrame(loadedTfIdfArray,columns=self.vocabulary)
+
+        # positive tfidf sparse matrix
+        loadedPositiveTfIdfSaprseMatrix = load_npz("cachedpositivetfidfsparsematrix.npz")
+        loadedPositiveTfIdfArray = loadedPositiveTfIdfSaprseMatrix.toarray()
+        self.finalPositiveTfIdfMartix = pd.DataFrame(loadedPositiveTfIdfArray,columns=self.vocabulary)
+
+        # positive tfidf sparse matrix
+        loadedNegativeTfIdfSaprseMatrix = load_npz("cachednegativetfidfsparsematrix.npz")
+        loadedNegativeTfIdfArray = loadedNegativeTfIdfSaprseMatrix.toarray()
+        self.finalNegativeTfIdfMartix = pd.DataFrame(loadedNegativeTfIdfArray,columns=self.vocabulary)
 
         # for Naive Bayes
         # total sentences
@@ -56,9 +52,8 @@ class NaiveBayesClass:
         with open("cachedlabels.pkl", "rb") as f:
             self.label = pickle.load(f)
 
-        # self.totalPositiveSentence = self.label.count(1)
-        # self.totalNegativeSentence = self.label.count(0)
-        # print("pos sent = ",self.totalPositiveSentence,self.totalNegativeSentence)
+        
+        print("NAVIe bayes class constructor end")
 
 
     # main function
@@ -93,17 +88,36 @@ class NaiveBayesClass:
         # convert to list to use the same method
         sentence = self.dc.preprocessSentences(sentence)
         sentence = sentence[0]
-
+        # check and return
+        print("preprocessed sentence = ",sentence)
+        if(sentence.strip() == ""):
+            return "neutral"
+        if all(char in string.punctuation + string.digits for char in sentence):
+            return "neutral"
+        
+        print("Calculating prior probabilities for both pos and neg...")
         [priorPositiveProbability,priorNegativeProbability] = self.calculatePriorProbability()
+        print('Done.')
+        print("Converting sentence into tokens...")
         # split given sentence into tokens
         sentenceTokenized = sentence.split()
+        print('Done.')
         #calculate likelihood
+        print("calculating positive likelihood...")
         likelihoodPositive = self.calculateLikelihood(sentenceTokenized,1)
+        print('Done.')
+        print("calculating negative likelihood...")
         likelihoodNegative = self.calculateLikelihood(sentenceTokenized,0)
+        print('Done.')
         # calculate Posterior Probablility
+        print("calculating positive posterior(main) value...")
         posteriorPositiveProbablility = priorPositiveProbability * likelihoodPositive 
+        print('Done.')
+        print("calculating negative posterior(main) value...")
         posteriorNegativeProbablility = priorNegativeProbability * likelihoodNegative 
-
+        print('Done.')
+        print("positive posterior value: ",posteriorPositiveProbablility)
+        print("negative posterior value: ",posteriorNegativeProbablility)
         # display sentiiment
         return self.displaySentiment(posteriorPositiveProbablility,posteriorNegativeProbablility,sentence)
         # likelihoodPositive = self.calculateLikelihood(sentenceTokenized,1)
@@ -128,33 +142,50 @@ class NaiveBayesClass:
         # total value in token?
         totalTokenInGivenClass = 0
 
-        for i in range(self.totalSentences):
-            if(self.label[i]==classLabel):
-                for token in self.vocabulary:
-                    totalTokenInGivenClass += self.finalTfIdfMartix[token][i]
-        # print(totalTokenInGivenClass)
+        # calculating all the non zeros values of each class pos and neg
+        # 19999 * 60000 (inefficient)
+        # for i in range(self.totalSentences):
+        #     if(self.label[i]==classLabel):
+        #         for token in self.vocabulary:
+        #             totalTokenInGivenClass += self.finalTfIdfMartix[token][i]
+
         for token in sentenceTokenized:
             likelihoodOfGivenClass = 0
-            totalTokenPosOnGivenClass = 0
+            totalValueOfTokenInGivenClass = 0
 
             # check if token is the feature of the voacb in dataset
+            print(f"likelihood for token {token}")
             if(token in self.vocabulary):
-                totalNoOfToken = sum(self.finalTfIdfMartix[token])
+                print(f"calculating totalValueOfTokenInBothClass for token {token}")
+                totalValueOfTokenInBothClass = sum(self.finalTfIdfMartix[token])
+                print(f"done {totalValueOfTokenInBothClass}")
+                print(f"calculating totalValueOfTokenInGivenClass for class {classLabel}")
+                # positive case
+                if(classLabel == 1):
+                    totalValueOfTokenInGivenClass = sum(self.finalPositiveTfIdfMartix[token])
+                # negative case
+                elif(classLabel == 0):
+                    totalValueOfTokenInGivenClass = sum(self.finalNegativeTfIdfMartix[token])
+                print(f"done {totalValueOfTokenInGivenClass}")
+                #replaced by above code
+                #----
+                # for i in range (self.totalSentences):
+                #     if(self.finalTfIdfMartix[token][i] > 0 and self.label[i]==classLabel):
+                #         totalValueOfTokenInGivenClass += self.finalTfIdfMartix[token][i]
+                #----
 
-                for i in range (self.totalSentences):
-                    if(self.finalTfIdfMartix[token][i] > 0 and self.label[i]==classLabel):
-                        totalTokenPosOnGivenClass += self.finalTfIdfMartix[token][i]
                 # if the token not in given class in all dataset
                 # zero probability problem
-                if(totalTokenPosOnGivenClass == 0):
-                    likelihoodOfGivenClass = 1 / (totalNoOfToken + len(self.vocabulary))
+                if(totalValueOfTokenInGivenClass == 0):
+                    likelihoodOfGivenClass = 1 / (totalValueOfTokenInBothClass + len(self.vocabulary))
                 else:
-                    likelihoodOfGivenClass = totalTokenPosOnGivenClass / totalNoOfToken
+                    likelihoodOfGivenClass = totalValueOfTokenInGivenClass / totalValueOfTokenInBothClass
             # if the token not in dataset features
             # new word not known to daset (zero prob problem) 
             # likelihood =  1/total count of tokens in class C + len(vocab)
             else:
-                likelihoodOfGivenClass = 1 / (totalTokenInGivenClass + len(self.vocabulary))
+                # likelihoodOfGivenClass = 1 / (totalTokenInGivenClass + len(self.vocabulary))
+                likelihoodOfGivenClass = 1
 
             finalLikelihood *= likelihoodOfGivenClass
 
@@ -163,8 +194,6 @@ class NaiveBayesClass:
 
     # display sentiment based on posteriror probability
     def displaySentiment(self,posteriorPositiveProbablility,posteriorNegativeProbablility,sentence):
-        print("positive posterior: ",posteriorPositiveProbablility)
-        print("negative posterior: ",posteriorNegativeProbablility)
         threshold = 0.05
         print(sentence, " :")
         if(abs(posteriorPositiveProbablility - posteriorNegativeProbablility) <= threshold):

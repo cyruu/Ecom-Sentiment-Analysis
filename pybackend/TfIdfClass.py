@@ -84,7 +84,7 @@ class TfIdfClass:
         for token in vocabulary:
             tokenIdfValue = math.log10(totalNoOfDoc / totalDocContainingTokenCount[token])
             eachIdfValue.append(round(tokenIdfValue, 3))
-            print(f"Creating IDF value of token no [{i}] '{token}'  complele.")
+            print(f"Creating IDF value of token no [{i}] '{token}'  complete.")
             i += 1
         finalIdfMatrix.append(eachIdfValue)
         print("done")
