@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       msg: "Internal server error, login route",
       error: error.message,
-      statusCode: 200,
+      statusCode: 204,
     });
   }
 }

@@ -257,7 +257,7 @@ const page = () => {
             {categoryList.map((category: any) => (
               <div key={category._id}>
                 <div className="flex items-center justify-between mb-2">
-                  <p className="poppins font-extralight text-xl w-[85%]">
+                  <p className="poppins font-light text-xl w-[85%]">
                     {category.categoryName}
                   </p>
                   <button

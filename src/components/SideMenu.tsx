@@ -8,7 +8,7 @@ import Slider from "@mui/material/Slider";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
 import AppsIcon from "@mui/icons-material/Apps";
-import { Avatar, Box, Button } from "@mui/material";
+import { Avatar, Box, Button, Modal } from "@mui/material";
 import Checkbox from "@mui/material/Checkbox";
 import CloseIcon from "@mui/icons-material/Close";
 import { useSelector } from "react-redux";
@@ -22,7 +22,22 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import { notify, removeSidebar } from "@/index";
 import { ToastContainer } from "react-toastify";
+import DeleteForeverOutlinedIcon from "@mui/icons-material/DeleteForeverOutlined";
+import ClearOutlinedIcon from "@mui/icons-material/ClearOutlined";
 
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 400,
+  bgcolor: "background.paper",
+  border: "2px solid #000",
+  boxShadow: 0,
+  pt: 2,
+  px: 4,
+  pb: 3,
+};
 const SideMenu = () => {
   const cookieLoggedInUser = useSelector((state: any) => state.loggedInUser);
   const [categoryList, setCategoryList] = useState([]);
@@ -30,7 +45,13 @@ const SideMenu = () => {
   const path = usePathname();
   const router = useRouter();
   const dis = useDispatch<ThunkDispatch<any, any, any>>();
-
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => {
+    setOpen(true);
+  };
+  const handleClose = () => {
+    setOpen(false);
+  };
   const handleLogout = async () => {
     // notify("hello", 200);
     const { data: resData } = await axios.get("/api/users/logout");
@@ -187,15 +208,52 @@ const SideMenu = () => {
           <p className="text-xl font-bold ">Account</p>
         </div>
         {cookieLoggedInUser ? (
-          <div
-            onClick={handleLogout}
-            className="category pl-14 pr-7 py-3 mb-10 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]"
-          >
-            <p className="">Logout</p>
-            <KeyboardArrowRightIcon
-              sx={{ fontSize: "1.4rem", color: "gray" }}
-            />
-          </div>
+          <>
+            <div
+              onClick={handleOpen}
+              // onClick={handleLogout}
+              className="category pl-14 pr-7 py-3 mb-10 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]"
+            >
+              <p className="">Logout</p>
+              <KeyboardArrowRightIcon
+                sx={{ fontSize: "1.4rem", color: "gray" }}
+              />
+            </div>
+            <Modal
+              BackdropProps={{
+                style: { backgroundColor: "rgba(0,0 ,0 , 0.7)" },
+              }}
+              open={open}
+              onClose={handleClose}
+              aria-labelledby="child-modal-title"
+              aria-describedby="child-modal-description"
+            >
+              <Box sx={{ ...style, width: 300, borderRadius: "20px" }}>
+                <h2 className="poppins font-extralight text-2xl text-center mb-5">
+                  Confirm Logout ?
+                </h2>
+                <div className="flex justify-between">
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    className="bg-green-500"
+                    onClick={handleLogout}
+                  >
+                    <DeleteForeverOutlinedIcon />
+                    LOGOUT
+                  </Button>
+                  <Button
+                    variant="contained"
+                    className="bg-red-500"
+                    onClick={handleClose}
+                  >
+                    <ClearOutlinedIcon />
+                    CANCEL
+                  </Button>
+                </div>
+              </Box>
+            </Modal>
+          </>
         ) : (
           <>
             <Link href="/login">

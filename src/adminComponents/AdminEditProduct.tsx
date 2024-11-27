@@ -53,14 +53,16 @@ const AdminEditProduct = ({ editProduct }: any) => {
       );
 
       notify(resData.msg, resData.statusCode);
-      setName("");
-      setCategory("");
-      setPrice("");
-      setImage("");
-      setDisplayCategoryValue("SELECT");
-      setDescription("");
+      if (resData.statusCode == 200) {
+        setName("");
+        setCategory("");
+        setPrice("");
+        setImage("");
+        setDisplayCategoryValue("SELECT");
+        setDescription("");
+      }
     } catch (error) {
-      console.error("Error adding product:", error);
+      console.error("Error editing product:", error);
     }
   };
 
@@ -92,7 +94,7 @@ const AdminEditProduct = ({ editProduct }: any) => {
   }, [editProduct]);
   return (
     <div className="bg-gray-50 h-[100%] px-[50px] py-[30px]">
-      <p className=" ml-10 mb-1 text-2xl poppins">PRODUCT ADD</p>
+      <p className=" ml-10 mb-1 text-2xl poppins">PRODUCT EDIT</p>
       <div className=" flex">
         <form onSubmit={handleSubmit} className=" w-[50%] ml-10">
           <ToastContainer />

@@ -17,6 +17,7 @@ const ProductForm = () => {
   const [displayCategoryValue, setDisplayCategoryValue] = useState("SELECT");
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const [categoryList, setCategoryList] = useState([]);
+  const [CategoryCheck, setCategoryCheck] = useState(false);
   // category button handle
   const open = Boolean(anchorEl);
   const handleCategoryButtonClick = (
@@ -31,6 +32,7 @@ const ProductForm = () => {
       (category: any) => category.categoryName == e.target.innerText
     );
     setCategory(String(matchedCategory._id));
+    setCategoryCheck(false);
     handleClose();
   };
   const handleClose = () => {
@@ -39,30 +41,35 @@ const ProductForm = () => {
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
-
-    try {
-      const { data: resData } = await axios.post(
-        `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/addproduct`,
-        {
-          productName: name,
-          categoryId: category,
-          price,
-          image,
-          stock,
-          description,
+    console.log("cat", category);
+    if (category == "") {
+      setCategoryCheck(true);
+    } else {
+      try {
+        const { data: resData } = await axios.post(
+          `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/addproduct`,
+          {
+            productName: name,
+            categoryId: category,
+            price,
+            image,
+            stock,
+            description,
+          }
+        );
+        notify(resData.msg, resData.statusCode);
+        if (resData.statusCode == 200) {
+          setName("");
+          setCategory("");
+          setPrice("");
+          setImage("");
+          setCategory("");
+          setDisplayCategoryValue("SELECT");
+          setDescription("");
         }
-      );
-
-      notify(resData.msg, resData.statusCode);
-      setName("");
-      setCategory("");
-      setPrice("");
-      setImage("");
-      setCategory("");
-      setDisplayCategoryValue("SELECT");
-      setDescription("");
-    } catch (error) {
-      console.error("Error adding product:", error);
+      } catch (error) {
+        console.error("Error adding product:", error);
+      }
     }
   };
 
@@ -160,6 +167,13 @@ const ProductForm = () => {
                 );
               })}
             </Menu>
+            {CategoryCheck ? (
+              <p className="text-red-500 poppins font-light text-sm ml-5">
+                Please Select a Category
+              </p>
+            ) : (
+              <p></p>
+            )}
           </div>
           <div className="my-3 ">
             {/* <label>Stock:</label> */}
@@ -170,6 +184,7 @@ const ProductForm = () => {
               value={stock}
               onChange={(e: any) => setStock(e.target.value)}
               required
+              aria-valuemin={1}
               className="w-30%"
             />
           </div>

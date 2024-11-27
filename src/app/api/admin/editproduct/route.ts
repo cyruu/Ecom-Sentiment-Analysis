@@ -24,13 +24,13 @@ export async function POST(request: NextRequest) {
     findProduct.stock=stock;
     findProduct.description=description;
     
-    console.log("before catid");
+    // console.log("before catid");
     findProduct.categoryId = new mongoose.Types.ObjectId(String(categoryId));
-    console.log("aftercatid");
+    // console.log("aftercatid");
     const savedEditProduct = await findProduct.save();
 
     if (savedEditProduct) {
-      console.log("inside");
+      // console.log("inside");
 
      let productList: any = await redis.set("ProductsList", "");
       productList = await Product.find({});
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       msg: "Internal Server Error, edit product Route",
       error: error.message,
-      statusCode: 200,
+      statusCode: 204,
     });
   }
 }
