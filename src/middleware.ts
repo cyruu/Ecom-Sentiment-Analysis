@@ -8,7 +8,6 @@ export async function middleware(request: NextRequest) {
   // const adminPath = "/admin";
   // const isAdminPath = path === adminPath;
   // console.log("adminpath",isAdminPath);
-  
 
   const publicPath = ["/", "/aayush", ""];
   const token = request.cookies.get("loginToken")?.value || "";

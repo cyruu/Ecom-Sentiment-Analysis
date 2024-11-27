@@ -1,6 +1,8 @@
 import datetime
+import pickle
 import pandas as pd
 import numpy as np
+from scipy.sparse import csr_matrix, save_npz, load_npz
 from TfIdfClass import TfIdfClass
 from DataClass import DataClass
 
@@ -9,9 +11,10 @@ class NaiveBayesClass:
     def __init__(self):
         # create TfIdfClass instance
         self.tfidf = TfIdfClass()
-        df = pd.read_csv("writtentest.csv")
-        self.sentences = df["review"].to_numpy()
-        self.label = df["label"].to_numpy()
+        self.dc = DataClass()
+        # df = pd.read_csv("writtentest.csv")
+        # self.sentences = df["review"].to_numpy()
+        # self.label = df["label"].to_numpy()
         # sample dataset for testing
         # self.sentences = [
         #     "i love food",
@@ -21,17 +24,38 @@ class NaiveBayesClass:
         # ]
         # self.label = [1,1,0]
         # for preprocessing DataClass
-        self.dc = DataClass()
-        # for TF-IDF
-        self.vocabulary = set()
-        self.finalTfMatrix= []
-        self.finalIdfMatrix = []
-        self.finalTfIdfMartix = []
+        # # for TF-IDF
+        # self.vocabulary = set()
+        # self.finalTfMatrix= []
+        # self.finalIdfMatrix = []
+        
+        # vocabulary
+        with open("cachedvocabulary.pkl", "rb") as f:
+            self.vocabulary = pickle.load(f)
+
+        # tfidf sparse matrix
+        loadedTfIdfSaprseMatrix = load_npz("cachedtfidfsparsematrix.npz")
+        loadedTfIdfArray = loadedTfIdfSaprseMatrix.toarray()
+        self.finalTfIdfMartix = pd.DataFrame(loadedTfIdfArray,columns=self.vocabulary)
 
         # for Naive Bayes
-        self.totalSentences = len(self.label)
-        self.totalPositiveSentence = np.count_nonzero(self.label == 1)
-        self.totalNegativeSentence = np.count_nonzero(self.label == 0)
+        # total sentences
+        with open("cachedtotalsentences.pkl", "rb") as f:
+            self.totalSentences = pickle.load(f)
+
+            
+        # total positive sentences
+        with open("cachedtotalpositivesentences.pkl", "rb") as f:
+            self.totalPositiveSentence = pickle.load(f)
+
+        # total negative sentences
+        with open("cachedtotalnegativesentences.pkl", "rb") as f:
+            self.totalNegativeSentence = pickle.load(f)
+
+        # label array
+        with open("cachedlabels.pkl", "rb") as f:
+            self.label = pickle.load(f)
+
         # self.totalPositiveSentence = self.label.count(1)
         # self.totalNegativeSentence = self.label.count(0)
         # print("pos sent = ",self.totalPositiveSentence,self.totalNegativeSentence)
@@ -39,28 +63,28 @@ class NaiveBayesClass:
 
     # main function
     def calculateSentiment(self,sentence):
-        #DATA CLASS
-        # preprocess the sentences
-        self.sentences = self.dc.preprocessSentences(self.sentences)
-        # create a vocabulary array
-        self.vocabulary = self.tfidf.createVocabulary(self.sentences)
+        # #DATA CLASS
+        # # preprocess the sentences
+        # self.sentences = self.dc.preprocessSentences(self.sentences)
+        # # create a vocabulary array
+        # self.vocabulary = self.tfidf.createVocabulary(self.sentences)
 
-        # TFIDF CLASS
-        # create tf matrix
-        self.finalTfMatrix = self.tfidf.createTfMatrix(self.sentences,self.vocabulary)
-        self.finalTfMatrix = pd.DataFrame(self.finalTfMatrix,columns=self.vocabulary)
-        print("Term Frequency Matrix: TF(t,d)")
-        print(self.finalTfMatrix)
-        #create IDF matrix
-        self.finalIdfMatrix = self.tfidf.createIdfMatrix(self.sentences,self.vocabulary)
-        self.finalIdfMatrix = pd.DataFrame(self.finalIdfMatrix,columns=self.vocabulary)
-        print("IDF Matrix: TDF(t)")
-        print(self.finalIdfMatrix)
-        #create TF-IDF matrix
-        self.finalTfIdfMartix = self.tfidf.calculateTfIdfMatrix(self.sentences,self.finalTfMatrix,self.finalIdfMatrix,self.vocabulary)
-        self.finalTfIdfMartix = pd.DataFrame(self.finalTfIdfMartix,columns=self.vocabulary)
-        print("TF-IDF Matrix:")
-        print(self.finalTfIdfMartix)
+        # # TFIDF CLASS
+        # # create tf matrix
+        # self.finalTfMatrix = self.tfidf.createTfMatrix(self.sentences,self.vocabulary)
+        # self.finalTfMatrix = pd.DataFrame(self.finalTfMatrix,columns=self.vocabulary)
+        # print("Term Frequency Matrix: TF(t,d)")
+        # print(self.finalTfMatrix)
+        # #create IDF matrix
+        # self.finalIdfMatrix = self.tfidf.createIdfMatrix(self.sentences,self.vocabulary)
+        # self.finalIdfMatrix = pd.DataFrame(self.finalIdfMatrix,columns=self.vocabulary)
+        # print("IDF Matrix: TDF(t)")
+        # print(self.finalIdfMatrix)
+        # #create TF-IDF matrix
+        # self.finalTfIdfMartix = self.tfidf.calculateTfIdfMatrix(self.sentences,self.finalTfMatrix,self.finalIdfMatrix,self.vocabulary)
+        # self.finalTfIdfMartix = pd.DataFrame(self.finalTfIdfMartix,columns=self.vocabulary)
+        # print("TF-IDF Matrix:")
+        # print(self.finalTfIdfMartix)
 
         # NAIVE BAYES
         # calculate prior probablity
