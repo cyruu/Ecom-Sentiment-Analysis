@@ -12,7 +12,9 @@ import {
 import axios from "axios";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import { ToastContainer } from "react-toastify";
-import { CastForEducation, RoundedCorner } from "@mui/icons-material";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import DeleteForeverOutlinedIcon from "@mui/icons-material/DeleteForeverOutlined";
+import ClearOutlinedIcon from "@mui/icons-material/ClearOutlined";
 import { useForm } from "react-hook-form";
 
 const style = {
@@ -56,6 +58,7 @@ function ChildModal({ id, setReloadCategories }: any) {
   return (
     <React.Fragment>
       <Button variant="contained" onClick={handleOpen} className="bg-red-500">
+        <DeleteForeverOutlinedIcon />
         Delete
       </Button>
       <Modal
@@ -75,6 +78,7 @@ function ChildModal({ id, setReloadCategories }: any) {
               className="bg-green-500"
               onClick={handleDeleteCategory}
             >
+              <DeleteForeverOutlinedIcon />
               DELETE
             </Button>
             <Button
@@ -82,7 +86,7 @@ function ChildModal({ id, setReloadCategories }: any) {
               className="bg-red-500"
               onClick={handleClose}
             >
-              CANCEL
+              <ClearOutlinedIcon /> CANCEL
             </Button>
           </div>
         </Box>
@@ -106,6 +110,8 @@ function ChildModal2({ id, categoryName, setReloadCategories }: any) {
     e.preventDefault();
     const { editCategoryName } = data;
 
+    console.log("name", editCategoryName);
+
     const { data: resData } = await axios.post(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/admin/editcategory`,
       {
@@ -127,6 +133,7 @@ function ChildModal2({ id, categoryName, setReloadCategories }: any) {
         variant="contained"
         className="poppins font-extralight text-base"
       >
+        <EditOutlinedIcon />
         EDIT
       </Button>
       <Modal
@@ -162,6 +169,7 @@ function ChildModal2({ id, categoryName, setReloadCategories }: any) {
                 variant="contained"
                 className="poppins font-extralight text-base"
               >
+                <EditOutlinedIcon />
                 SAVE EDIT
               </Button>
               <Button
@@ -169,6 +177,7 @@ function ChildModal2({ id, categoryName, setReloadCategories }: any) {
                 className="bg-red-500"
                 onClick={handleClose}
               >
+                <ClearOutlinedIcon />
                 CANCEL
               </Button>
             </div>
@@ -274,6 +283,7 @@ const page = () => {
                         label="Category Name"
                         variant="outlined"
                         value={category.categoryName}
+                        aria-readonly={true}
                         InputProps={{
                           readOnly: true, // Set this to make the TextField readonly
                         }}
@@ -303,7 +313,7 @@ const page = () => {
               <>
                 <div
                   key={index}
-                  className="flex h-10 items-center justify-between mb-2"
+                  className="flex h-10 items-center justify-between mb-1"
                 >
                   <Skeleton variant="text" width={300} height={30} />
                   <Skeleton variant="circular" width={30} height={30} />

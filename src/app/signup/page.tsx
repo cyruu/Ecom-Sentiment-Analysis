@@ -111,6 +111,7 @@ const Signup = () => {
               message: "* Password required",
             },
           })}
+          type="password"
           variant="standard"
         />
         <p className="mr-auto text-xs m-0 text-red-700 mt-1">
@@ -131,6 +132,7 @@ const Signup = () => {
             validate: (value) =>
               value === watch("password") || "Passwords do not match",
           })}
+          type="password"
           variant="standard"
         />
         <p className="mr-auto text-xs m-0 text-red-700 mt-1">

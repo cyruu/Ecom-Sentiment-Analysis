@@ -6,9 +6,12 @@ import AddCategory from "@/adminComponents/AddCategory";
 import AdminProductList from "@/adminComponents/AdminProductList";
 import AdminDashboard from "@/adminComponents/AdminDashboard";
 import AdminSidebar from "@/adminComponents/AdminSidebar";
+import AdminUsers from "@/adminComponents/AdminUsers";
+import AdminEditProduct from "@/adminComponents/AdminEditProduct";
 
 const page = () => {
-  const [activeComponent, setActiveComponent] = useState("C");
+  const [editProduct, seteditProduct] = useState<any>({});
+  const [activeComponent, setActiveComponent] = useState("E");
   const renderComponent = () => {
     switch (activeComponent) {
       case "A":
@@ -18,9 +21,18 @@ const page = () => {
       case "C":
         return <AddCategory />;
       case "D":
-        return <AdminProductList />;
+        return (
+          <AdminProductList
+            seteditProduct={seteditProduct}
+            setActiveComponent={setActiveComponent}
+          />
+        );
       case "E":
         return <AdminDashboard />;
+      case "F":
+        return <AdminUsers />;
+      case "G":
+        return <AdminEditProduct editProduct={editProduct} />;
       default:
     }
   };

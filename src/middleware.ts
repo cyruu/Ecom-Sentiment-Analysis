@@ -5,6 +5,9 @@ export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const loginSignupPaths = ["/login", "/signup"];
   const isLoginSignupPath = loginSignupPaths.includes(path);
+  // const adminPath = "/admin";
+  // const isAdminPath = path === adminPath;
+  // console.log("adminpath",isAdminPath);
 
   const publicPath = ["/", "/aayush", ""];
   const token = request.cookies.get("loginToken")?.value || "";
@@ -26,7 +29,8 @@ export async function middleware(request: NextRequest) {
   if (!isLoginSignupPath && !token) {
     return NextResponse.redirect(new URL("/login", request.nextUrl));
   }
+ 
 }
 export const config = {
-  matcher: ["/login", "/signup", "/cart", "/checkout"],
+  matcher: ["/login", "/signup", "/cart", "/checkout","/admin"],
 };

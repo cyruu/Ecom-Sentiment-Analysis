@@ -7,6 +7,8 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { Avatar, Button, Menu, MenuItem } from "@mui/material";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
+import ManageAccountsOutlinedIcon from "@mui/icons-material/ManageAccountsOutlined";
+import { FaCrown } from "react-icons/fa6";
 import MenuIcon from "@mui/icons-material/Menu";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import BookmarkBorderOutlinedIcon from "@mui/icons-material/BookmarkBorderOutlined";
@@ -26,6 +28,8 @@ import { ToastContainer } from "react-toastify";
 const Header = () => {
   const cartItemsCount = useSelector((state: any) => state.cartItemsCount);
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
+  // console.log("loggedinuset", loggedInUser);
+
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const router = useRouter();
   const open = Boolean(anchorEl);
@@ -118,7 +122,7 @@ const Header = () => {
             <>
               {/* logged in */}
               <Button
-                className="text-black"
+                className="relative text-black "
                 id="basic-button"
                 aria-controls={open ? "basic-menu" : undefined}
                 aria-haspopup="true"
@@ -137,6 +141,17 @@ const Header = () => {
                 <KeyboardArrowDownIcon
                   sx={{ fontSize: "1.3rem", color: "gray" }}
                 />
+
+                {loggedInUser.isadmin == true ? (
+                  <>
+                    <FaCrown className=" rotate-12 text-[rgb(255,215,0)] absolute top-0 left-5" />
+                    <p className="absolute top-5 right-8 text-[0.9rem] text-[rgb(255,215,0)] dancingscript font-light  ">
+                      admin
+                    </p>
+                  </>
+                ) : (
+                  ""
+                )}
               </Button>
               <Menu
                 className="mt-4 "
@@ -170,6 +185,21 @@ const Header = () => {
                     <p className="ml-2 poppins pr-3">My Order</p>
                   </MenuItem>
                 </Link>
+                {loggedInUser.isadmin == true ? (
+                  <Link href={`/admin`}>
+                    <MenuItem
+                      className="px-4 mt-2"
+                      onClick={() => {
+                        handleClose();
+                      }}
+                    >
+                      <ManageAccountsOutlinedIcon />
+                      <p className="ml-2 poppins pr-3">Admin Dashboard</p>
+                    </MenuItem>
+                  </Link>
+                ) : (
+                  ""
+                )}
                 <MenuItem onClick={handleLogout} className="px-4 mt-2">
                   <LogoutIcon />
                   <p className="ml-2 poppins">Logout</p>
@@ -200,3 +230,6 @@ const Header = () => {
 };
 
 export default Header;
+function setLoading(arg0: boolean) {
+  throw new Error("Function not implemented.");
+}

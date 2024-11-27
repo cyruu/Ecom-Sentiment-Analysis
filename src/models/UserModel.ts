@@ -16,6 +16,10 @@ const UserSchema = new mongoose.Schema(
       required: [true, "Please provide an email"], // Uncomment and add validation if needed
       unique: true,
     },
+    isadmin:{
+      type:Boolean,
+      default:false,
+    }
   },
   { timestamps: true }
 );

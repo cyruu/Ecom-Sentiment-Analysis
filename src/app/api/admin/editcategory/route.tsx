@@ -9,7 +9,7 @@ dbconnect();
 export async function POST(request: NextRequest) {
   try {
     const reqbody = await request.json();
-    const { EditcategoryName, _id } = reqbody;
+    const { editCategoryName, _id } = reqbody;
     console.log("req", reqbody);
     console.log("Category ID:", _id); // Log the ID to verify it's correct
 
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
 
     const findCategory = await Category.findById({ _id });
     // console.log("found", findCategory);
-    findCategory.categoryName = EditcategoryName;
+    findCategory.categoryName = editCategoryName;
     const savedEditCategory = await findCategory.save();
 
     if (savedEditCategory) {
