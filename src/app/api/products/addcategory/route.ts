@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       msg: "Internal Server Error, addCategoryRoute",
       error: error.message,
-      statusCode: 200,
+      statusCode: 204,
     });
   }
 }

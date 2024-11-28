@@ -47,10 +47,10 @@ const AdminUsers = () => {
               <>
                 <div
                   key={index}
-                  className="flex h-10 items-center justify-between mb-2"
+                  className="flex h-9 items-center justify-between mb-1"
                 >
-                  <Skeleton variant="text" width={120} height={30} />
-                  <Skeleton variant="text" width={200} height={30} />
+                  <Skeleton variant="text" width={100} height={25} />
+                  <Skeleton variant="text" width={200} height={25} />
                 </div>
                 <Divider className="bg-gray" />
               </>

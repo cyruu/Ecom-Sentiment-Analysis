@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       msg: "Internal Server Error, orderRoute",
       error: error.message,
-      statusCode: 200,
+      statusCode: 204,
     });
   }
 }

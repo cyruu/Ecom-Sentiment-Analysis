@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       msg: "Internal Server Error, get useers Route",
       error: error.message,
-      statusCode: 200,
+      statusCode: 204,
     });
   }
 }

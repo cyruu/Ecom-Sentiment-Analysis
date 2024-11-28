@@ -4,7 +4,7 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import SearchIcon from "@mui/icons-material/Search";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { Avatar, Button, Menu, MenuItem } from "@mui/material";
+import { Avatar, Box, Button, Menu, MenuItem, Modal } from "@mui/material";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
 import ManageAccountsOutlinedIcon from "@mui/icons-material/ManageAccountsOutlined";
@@ -25,13 +25,39 @@ import { useRouter } from "next/navigation";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { notify } from "@/helper/notify";
 import { ToastContainer } from "react-toastify";
+import DeleteForeverOutlinedIcon from "@mui/icons-material/DeleteForeverOutlined";
+import ClearOutlinedIcon from "@mui/icons-material/ClearOutlined";
+
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 400,
+  bgcolor: "background.paper",
+  border: "2px solid #000",
+  boxShadow: 0,
+  pt: 2,
+  px: 4,
+  pb: 3,
+};
+
 const Header = () => {
   const cartItemsCount = useSelector((state: any) => state.cartItemsCount);
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   // console.log("loggedinuset", loggedInUser);
+  const [openmodal, setOpenmodal] = React.useState(false);
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const router = useRouter();
+  //for logoutmodal
+  const handleOpenmodal = () => {
+    setOpenmodal(true);
+  };
+  const handleClosemodal = () => {
+    setOpenmodal(false);
+  };
+
   const open = Boolean(anchorEl);
   const dis = useDispatch<ThunkDispatch<any, any, any>>();
   const path = usePathname();
@@ -200,10 +226,44 @@ const Header = () => {
                 ) : (
                   ""
                 )}
-                <MenuItem onClick={handleLogout} className="px-4 mt-2">
+                <MenuItem onClick={handleOpenmodal} className="px-4 mt-2">
                   <LogoutIcon />
                   <p className="ml-2 poppins">Logout</p>
                 </MenuItem>
+                <Modal
+                  BackdropProps={{
+                    style: { backgroundColor: "rgba(0,0 ,0 , 0.7)" },
+                  }}
+                  open={openmodal}
+                  onClose={handleClosemodal}
+                  aria-labelledby="child-modal-title"
+                  aria-describedby="child-modal-description"
+                >
+                  <Box sx={{ ...style, width: 300, borderRadius: "20px" }}>
+                    <h2 className="poppins font-extralight text-2xl text-center mb-5">
+                      Confirm Logout ?
+                    </h2>
+                    <div className="flex justify-between">
+                      <Button
+                        type="submit"
+                        variant="contained"
+                        className="bg-green-500"
+                        onClick={handleLogout}
+                      >
+                        <DeleteForeverOutlinedIcon />
+                        LOGOUT
+                      </Button>
+                      <Button
+                        variant="contained"
+                        className="bg-red-500"
+                        onClick={handleClosemodal}
+                      >
+                        <ClearOutlinedIcon />
+                        CANCEL
+                      </Button>
+                    </div>
+                  </Box>
+                </Modal>
               </Menu>
             </>
           )}
