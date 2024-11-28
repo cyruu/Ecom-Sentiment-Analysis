@@ -99,6 +99,7 @@ class NaiveBayesClass:
         # convert to list to use the same method
         sentence = self.dc.preprocessSentences(sentence)
         sentence = sentence[0]
+        sentence = self.dc.replaceLitiotes(sentence)
         # check and return
         print("preprocessed sentence = ",sentence)
         if(sentence.strip() == ""):

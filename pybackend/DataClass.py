@@ -20,6 +20,10 @@ class DataClass:
         #load contradiction dictionary
         with open('contradiction.txt', 'r',encoding="utf-8") as f:
             self.contradictionDictionary = json.load(f)
+
+        #load littiotes dictionary
+        with open('littiotes.txt', 'r',encoding="utf-8") as f:
+            self.littiotesDictionary = json.load(f)
             
         #import getSingular function
         self.nlp = spacy.load("en_core_web_sm")
@@ -112,3 +116,10 @@ class DataClass:
         # outside loop
         print("preprocessing step done.")
         return lemmatizedSentences
+
+    def replaceLitiotes(self,sentence):
+        for key, value in self.littiotesDictionary.items():
+            # Use re.sub to ensure exact match of phrases
+            sentence = re.sub(rf'\b{re.escape(key)}\b', value, sentence)
+        return sentence
+        pass

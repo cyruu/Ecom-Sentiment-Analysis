@@ -7,6 +7,8 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { Avatar, Box, Button, Menu, MenuItem, Modal } from "@mui/material";
 import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
+import CircularProgress from "@mui/material/CircularProgress";
+
 import ManageAccountsOutlinedIcon from "@mui/icons-material/ManageAccountsOutlined";
 import { FaCrown } from "react-icons/fa6";
 import MenuIcon from "@mui/icons-material/Menu";
@@ -33,13 +35,8 @@ const style = {
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: 400,
   bgcolor: "background.paper",
-  border: "2px solid #000",
   boxShadow: 0,
-  pt: 2,
-  px: 4,
-  pb: 3,
 };
 
 const Header = () => {
@@ -47,7 +44,7 @@ const Header = () => {
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
   // console.log("loggedinuset", loggedInUser);
   const [openmodal, setOpenmodal] = React.useState(false);
-
+  const [logoutLoading, setlogoutLoading] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const router = useRouter();
   //for logoutmodal
@@ -55,6 +52,7 @@ const Header = () => {
     setOpenmodal(true);
   };
   const handleClosemodal = () => {
+    handleClose();
     setOpenmodal(false);
   };
 
@@ -63,9 +61,13 @@ const Header = () => {
   const path = usePathname();
   //logout
   const handleLogout = async () => {
-    handleClose();
+    setlogoutLoading(true);
+
     // notify("hello", 200);
     const { data: resData } = await axios.get("/api/users/logout");
+    setlogoutLoading(false);
+    handleClose();
+    handleClosemodal();
     notify(resData.msg, resData.statusCode);
     if (resData.statusCode == 200) {
       setTimeout(() => {
@@ -239,29 +241,49 @@ const Header = () => {
                   aria-labelledby="child-modal-title"
                   aria-describedby="child-modal-description"
                 >
-                  <Box sx={{ ...style, width: 300, borderRadius: "20px" }}>
-                    <h2 className="poppins font-extralight text-2xl text-center mb-5">
-                      Confirm Logout ?
-                    </h2>
-                    <div className="flex justify-between">
-                      <Button
-                        type="submit"
-                        variant="contained"
-                        className="bg-green-500"
-                        onClick={handleLogout}
-                      >
-                        <DeleteForeverOutlinedIcon />
-                        LOGOUT
-                      </Button>
-                      <Button
-                        variant="contained"
-                        className="bg-red-500"
-                        onClick={handleClosemodal}
-                      >
-                        <ClearOutlinedIcon />
-                        CANCEL
-                      </Button>
-                    </div>
+                  <Box
+                    sx={{ ...style }}
+                    className="w-[400px] py-7 text-center rounded-lg"
+                  >
+                    {logoutLoading ? (
+                      <div>
+                        <CircularProgress size={50} className="text-gray-500" />
+                        <p className="text-gray-500 mt-3 text-xl">
+                          Logging out
+                        </p>
+                      </div>
+                    ) : (
+                      <>
+                        <p className="poppins font-bold text-2xl ">
+                          Logout Confirmation
+                        </p>
+                        <p className="text-xs poppins mt-2 mb-7 text-gray-500">
+                          Are you sure you want to logout?
+                        </p>
+                        <div className="flex justify-center">
+                          <Button
+                            type="submit"
+                            variant="contained"
+                            size="medium"
+                            color="primary"
+                            className="mr-3"
+                            onClick={handleLogout}
+                          >
+                            {/* <DeleteForeverOutlinedIcon /> */}
+                            Logout
+                          </Button>
+                          <Button
+                            variant="outlined"
+                            className="ml-3"
+                            size="medium"
+                            onClick={handleClosemodal}
+                          >
+                            {/* <ClearOutlinedIcon /> */}
+                            Cancel
+                          </Button>
+                        </div>
+                      </>
+                    )}
                   </Box>
                 </Modal>
               </Menu>

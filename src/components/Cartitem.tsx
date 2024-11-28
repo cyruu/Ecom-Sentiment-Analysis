@@ -37,14 +37,16 @@ const Cartitem = ({
     console.log(resData);
 
     notify(resData.msg, resData.statusCode);
+
     if (resData.statusCode == 200) {
-      setCartItemUpdated((prev: any) => !prev);
+      setTimeout(() => {
+        setCartItemUpdated((prev: any) => !prev);
+      }, 0);
     }
   }
 
   return (
     <div className="w-[90%] mx-[5%]">
-      <ToastContainer />
       <div className="flex">
         <div className="bg-gray-300 rounded-[10%] ">
           <img

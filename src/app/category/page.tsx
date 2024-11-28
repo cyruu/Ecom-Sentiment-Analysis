@@ -1,6 +1,12 @@
 "use client";
 import { Card, removeSidebar, SearchPageSkeleton } from "@/index";
-import { Box, Checkbox, Divider, FormControlLabel, Slider } from "@mui/material";
+import {
+  Box,
+  Checkbox,
+  Divider,
+  FormControlLabel,
+  Slider,
+} from "@mui/material";
 import axios from "axios";
 import TuneIcon from "@mui/icons-material/Tune";
 import { useSearchParams } from "next/navigation";
@@ -95,7 +101,7 @@ const Category = () => {
 
   return (
     <div>
-      <div className="filter-menu w-[300px] h-[90vh] bg-white fixed top-[10vh] overflow-y-auto">
+      <div className="filter-menu fixed-scrollbar w-[300px] h-[90vh] bg-white fixed top-[10vh] overflow-y-auto">
         <>
           {/* filter */}
           <div className="filter-section mt-10">
@@ -168,10 +174,11 @@ const Category = () => {
               className="cursor-pointer"
             />
           </div>{" "}
-          <Divider sx={{ marginBlock: "1.1rem", width:"90%", marginInline:"auto" }} />
+          <Divider
+            sx={{ marginBlock: "1.1rem", width: "90%", marginInline: "auto" }}
+          />
           {/* Category list*/}
-          <AllCategoryLists/>
-          
+          <AllCategoryLists />
         </>
       </div>
       {/* category products */}

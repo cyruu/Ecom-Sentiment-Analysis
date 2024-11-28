@@ -7,6 +7,7 @@ import { Button, Divider, Skeleton } from "@mui/material";
 import AddShoppingCartOutlinedIcon from "@mui/icons-material/AddShoppingCartOutlined";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { ToastContainer } from "react-toastify";
 
 const page = () => {
   const router = useRouter();
@@ -43,6 +44,7 @@ const page = () => {
   return (
     <>
       <div className="w-4/5 mx-auto mb-24 mt-[50px] h-auto p-[10px] bg-white shadow-md font-semibold rounded-[10px]">
+        <ToastContainer />
         <div>
           <p className="text-[1.8rem] font-normal ml-10 pt-[20px] poppins ">
             Shopping Cart

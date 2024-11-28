@@ -27,15 +27,21 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
     notify("Added to Favorites", 200);
   }
   async function handleCart() {
-    const { data: resData }: any = await axios.post(
-      `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/products/addtocart`,
-      {
-        product,
-        userId: loggedInUser.userId,
-      }
-    );
-    notify(resData.msg, resData.statusCode);
-    console.log(resData);
+    console.log("adding to cart", product, loggedInUser);
+
+    if (product && loggedInUser) {
+      const { data: resData }: any = await axios.post(
+        `/api/products/addtocart`,
+        {
+          product,
+          userId: loggedInUser.userId,
+        }
+      );
+      notify(resData.msg, resData.statusCode);
+      console.log(resData);
+    } else {
+      notify("Something didnt load in product description", 204);
+    }
   }
   useEffect(() => {
     const countObject = productReviews.reduce(
@@ -54,10 +60,10 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
   function handleMouseLeave() {
     setvisible(false);
   }
+  console.log(product);
+
   return (
     <div className="min-h-[90vh] flex flex-col items-center">
-      <ToastContainer />
-
       {/* <ProductPageSkeleton /> */}
       <div
         style={
@@ -90,6 +96,15 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
             <h3 className="text-5xl dancingscript font-bold text-[#333] mt-10 mr-4 mb-4">
               {product.productName}
             </h3>
+            {product.stock > 0 ? (
+              <p className="poppins text-xs bg-green-400 text-white px-2 py-1 rounded-xl">
+                In Stock
+              </p>
+            ) : (
+              <p className="poppins text-xs bg-gray-500 text-white px-2 py-1 rounded-xl">
+                Out Of Stock
+              </p>
+            )}
 
             {/* review */}
 
@@ -199,28 +214,40 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
               </div>
             </div>
             <div className="buttons w-full ">
+              {/* not logged in */}
               {!loggedInUser ? (
                 <>
                   <Link href="/login">
                     <Button
                       variant="contained"
                       color="primary"
-                      className="w-[40%] rounded-lg py-2 bg-gray-600"
+                      className="w-[40%] rounded-lg py-2 bg-gray-700"
                     >
                       <ShoppingCartOutlinedIcon className="mr-2 text-md" />
                       <p className="text-lg">Add to Cart</p>
                     </Button>
                   </Link>
                 </>
-              ) : (
+              ) : // logged in
+              product.stock > 0 ? (
                 <Button
                   onClick={handleCart}
                   variant="contained"
                   color="primary"
-                  className="w-[40%] rounded-lg  py-2 bg-gray-600"
+                  className="w-[40%] rounded-lg  py-2 bg-gray-700"
                 >
                   <ShoppingCartOutlinedIcon className="mr-2 text-md" />
                   <p className="text-lg">Add to Cart</p>
+                </Button>
+              ) : (
+                <Button
+                  onClick={() => notify("Product Out Of Stock", 204)}
+                  variant="contained"
+                  color="primary"
+                  className="w-[40%] rounded-lg  py-2 bg-gray-700"
+                >
+                  <ShoppingCartOutlinedIcon className="mr-2 text-md" />
+                  <p className="text-lg">Add to Casrt</p>
                 </Button>
               )}
               {/* <Button

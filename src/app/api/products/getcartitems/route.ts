@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
         `cartItemsList/${uid}`,
         JSON.stringify(cartItemsList),
         "EX",
-        60
+        60 * 60
       );
       return NextResponse.json({
         msg: "Cart Items list found",
