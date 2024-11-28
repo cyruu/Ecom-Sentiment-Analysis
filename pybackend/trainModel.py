@@ -15,9 +15,9 @@ trainModel = TrainModelClass()
 
 # ]
 
-df = pd.read_csv("test.csv")
-# sentences = df["review"].to_numpy()
-label = df["label"].to_numpy()
+# df = pd.read_csv("test.csv")
+# # sentences = df["review"].to_numpy()
+# label = df["label"].to_numpy()
 
 # 1. train preprocess sentences
 # 2. train create vocabulary
@@ -34,6 +34,18 @@ label = df["label"].to_numpy()
 # trainModel.trainIdfMatrix()
 
 # trainModel.trainTfIdfMatrix()
+
+# -----------------------------------------------------------------------------
+# training length of vocabulary
+# vocabulary
+# with open("cachedvocabulary.pkl", "rb") as f:
+#     cachedvocabulary = pickle.load(f)
+# vocabularyLength = len(cachedvocabulary)
+# print("Writing result vocabularyLength into a file cachedvocabularylength.pkl...")
+# with open("cachedvocabularylength.pkl", "wb") as f:
+#     pickle.dump(vocabularyLength, f)
+# print("done.")
+
 
 # -----------------------------------------------------------------------------
 # training total sentence,total pos sentence, total neg sentenec and label array
@@ -72,20 +84,20 @@ label = df["label"].to_numpy()
 #-----------------------------------------------------------------------------------
 # training tfidf sparse matrix for positive and negative class
 
-# label array
-with open("cachedlabels.pkl", "rb") as f:
-    cachedlabels = pickle.load(f)
+# # label array
+# with open("cachedlabels.pkl", "rb") as f:
+#     cachedlabels = pickle.load(f)
 
-# vocabulary
-with open("cachedvocabulary.pkl", "rb") as f:
-    cachedvocabulary = pickle.load(f)
+# # vocabulary
+# with open("cachedvocabulary.pkl", "rb") as f:
+#     cachedvocabulary = pickle.load(f)
 
-# tfidf sparse matrix
-print("Loading tfidf sparse matrix from a file and converting toarray()...")
-tfidfSparseMatrix = load_npz("cachedtfidfsparsematrix.npz")
-tfidfSparseMatrix = tfidfSparseMatrix.toarray()
-print("done")
-# df = pd.DataFrame(tfidfSparseMatrix,columns=cachedvocabulary)
+# # tfidf sparse matrix
+# print("Loading tfidf sparse matrix from a file and converting toarray()...")
+# tfidfSparseMatrix = load_npz("cachedtfidfsparsematrix.npz")
+# tfidfSparseMatrix = tfidfSparseMatrix.toarray()
+# print("done")
+# # df = pd.DataFrame(tfidfSparseMatrix,columns=cachedvocabulary)
 # print(df)
 
 # # positive tfidf values
@@ -113,6 +125,29 @@ print("done")
 # save_npz("cachednegativetfidfsparsematrix.npz", negativeTfIdfSparseMatrix)
 # print("Writing into file complete.")
 
+#-------------------------------------
 
+# training sum of all values in positive and negative tfidf array
 
+#positive tfidf sparse matrix
 
+print("Loading positive tfidf sparse matrix from a file and converting toarray()...")
+positivetfidfSparseMatrix = load_npz("cachedpositivetfidfsparsematrix.npz")
+positivetfidfSparseMatrix = positivetfidfSparseMatrix.toarray()
+print("done.")
+totalSumValueOfPositiveTfidfArray = positivetfidfSparseMatrix.sum()
+print("calculated totalSumValueOfPositiveTfidfArray, writng into a file cachedtotalsumvalueofpositivetfidfarray.pkl")
+with open("cachedtotalsumvalueofpositivetfidfarray.pkl", "wb") as f:
+    pickle.dump(totalSumValueOfPositiveTfidfArray, f)
+print("Writing into file complete.")
+
+# negativ tfidf sparse matrix
+print("Loading negative tfidf sparse matrix from a file and converting toarray()...")
+negativetfidfSparseMatrix = load_npz("cachednegativetfidfsparsematrix.npz")
+negativetfidfSparseMatrix = negativetfidfSparseMatrix.toarray()
+print("done.")
+totalSumValueOfNegativeTfidfArray = negativetfidfSparseMatrix.sum()
+print("calculated totalSumValueOfNegativeTfidfArray, writng into a file cachedtotalsumvalueofnegativetfidfarray.pkl")
+with open("cachedtotalsumvalueofnegativetfidfarray.pkl", "wb") as f:
+    pickle.dump(totalSumValueOfNegativeTfidfArray, f)
+print("Writing into file complete.")

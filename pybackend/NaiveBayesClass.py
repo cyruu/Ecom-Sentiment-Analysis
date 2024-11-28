@@ -52,7 +52,18 @@ class NaiveBayesClass:
         with open("cachedlabels.pkl", "rb") as f:
             self.label = pickle.load(f)
 
-        
+        # vocabulary length
+        with open("cachedvocabularylength.pkl", "rb") as f:
+            self.vocabularyLength = pickle.load(f)
+
+        # total sum value of positive tfidf array
+        with open("cachedtotalsumvalueofpositivetfidfarray.pkl", "rb") as f:
+            self.totalSumValueOfPositiveTfidfArray = pickle.load(f)
+
+        # total sum value of negative tfidf array
+        with open("cachedtotalsumvalueofnegativetfidfarray.pkl", "rb") as f:
+            self.totalSumValueOfNegativeTfidfArray = pickle.load(f)
+
         print("NAVIe bayes class constructor end")
 
 
@@ -140,7 +151,7 @@ class NaiveBayesClass:
         # for unseen words
         # likelihood =  1/total count of tokens in class C
         # total value in token?
-        totalTokenInGivenClass = 0
+        # totalTokenInGivenClass = 0
 
         # calculating all the non zeros values of each class pos and neg
         # 19999 * 60000 (inefficient)
@@ -177,15 +188,18 @@ class NaiveBayesClass:
                 # if the token not in given class in all dataset
                 # zero probability problem
                 if(totalValueOfTokenInGivenClass == 0):
-                    likelihoodOfGivenClass = 1 / (totalValueOfTokenInBothClass + len(self.vocabulary))
+                    likelihoodOfGivenClass = 1 / (totalValueOfTokenInBothClass + self.vocabularyLength)
                 else:
                     likelihoodOfGivenClass = totalValueOfTokenInGivenClass / totalValueOfTokenInBothClass
             # if the token not in dataset features
             # new word not known to daset (zero prob problem) 
             # likelihood =  1/total count of tokens in class C + len(vocab)
             else:
-                # likelihoodOfGivenClass = 1 / (totalTokenInGivenClass + len(self.vocabulary))
-                likelihoodOfGivenClass = 1
+                if(classLabel == 1):
+                    likelihoodOfGivenClass = 1 / (self.totalSumValueOfPositiveTfidfArray + len(self.vocabulary))
+                elif(classLabel == 0):
+                    likelihoodOfGivenClass = 1 / (self.totalSumValueOfNegativeTfidfArray + len(self.vocabulary))
+                    
 
             finalLikelihood *= likelihoodOfGivenClass
 
