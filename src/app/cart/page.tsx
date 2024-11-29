@@ -36,6 +36,9 @@ const page = () => {
         userId: uid,
       }
     );
+    console.log("items", resData.cartItemsList);
+    console.log("msg", resData.msg);
+
     setcartList(resData.cartItemsList);
     setupdatedCartList(resData.cartItemsList);
     setLoading(false);

@@ -13,7 +13,11 @@ export async function POST(request: NextRequest) {
 
   try {
     let cartItemsList: any = await redis.get(`cartItemsList/${uid}`);
+    console.log(cartItemsList);
+    
     if (cartItemsList) {
+      console.log("inside");
+      
       return NextResponse.json({
         msg: "Redis Cart items list found",
         cartItemsList: JSON.parse(cartItemsList),
