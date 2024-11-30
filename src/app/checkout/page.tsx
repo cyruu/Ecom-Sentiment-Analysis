@@ -125,7 +125,7 @@ const Checkout = () => {
       const form = document.createElement("form");
       form.method = "POST";
       form.action = "https://rc-epay.esewa.com.np/api/epay/main/v2/form";
-      form.target = "_blank"; // Open in a new tab
+      // form.target = "_blank"; // Open in a new tab
 
       Object.keys(updatedFormData).forEach((key) => {
         const input = document.createElement("input");

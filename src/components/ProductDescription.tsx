@@ -98,7 +98,7 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
             </h3>
             {product.stock > 0 ? (
               <p className="poppins text-xs bg-green-400 text-white px-2 py-1 rounded-xl">
-                In Stock
+                In Stock : {product.stock}
               </p>
             ) : (
               <p className="poppins text-xs bg-gray-500 text-white px-2 py-1 rounded-xl">
@@ -247,7 +247,7 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
                   className="w-[40%] rounded-lg  py-2 bg-gray-700"
                 >
                   <ShoppingCartOutlinedIcon className="mr-2 text-md" />
-                  <p className="text-lg">Add to Casrt</p>
+                  <p className="text-lg">Add to Cart</p>
                 </Button>
               )}
               {/* <Button

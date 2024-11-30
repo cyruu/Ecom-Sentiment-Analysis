@@ -104,6 +104,11 @@ const Header = () => {
     dis(getCookieUser());
   }, [path]);
 
+  useEffect(() => {
+    router.prefetch("/cart"); // Preloads the 'about' page
+    router.prefetch("/login"); // Preloads the 'about' page
+    router.prefetch("/signup"); // Preloads the 'about' page
+  }, [router]);
   return (
     <>
       <nav className="flex h-[10vh] items-center justify-between px-[15px] py-[20px] sticky top-0 z-10 bg-white shadow-md">

@@ -1,12 +1,18 @@
 import { Button, Grid } from "@mui/material";
-import React from "react";
+import React, { useEffect } from "react";
 import KeyboardDoubleArrowRightIcon from "@mui/icons-material/KeyboardDoubleArrowRight";
 import { Card, CardListOneRow } from "@/index";
 import Image from "next/image";
 import landingImage from "@/images/landingImage.jpg";
 import AdsProductGrid from "@/components/AdsProductGrid";
 import ProductLIstRow from "@/components/ProductListRow";
+import { useRouter } from "next/navigation";
 const LandingPage = () => {
+  const router = useRouter();
+
+  useEffect(() => {
+    router.prefetch("/cart"); // Preloads the 'about' page
+  }, [router]);
   return (
     <div className="mx-14">
       {/* landingImage */}

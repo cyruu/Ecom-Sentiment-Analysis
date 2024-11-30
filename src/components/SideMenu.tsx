@@ -8,7 +8,7 @@ import Slider from "@mui/material/Slider";
 import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
 import AppsIcon from "@mui/icons-material/Apps";
-import { Avatar, Box, Button, Modal } from "@mui/material";
+import { Avatar, Box, Button, CircularProgress, Modal } from "@mui/material";
 import Checkbox from "@mui/material/Checkbox";
 import CloseIcon from "@mui/icons-material/Close";
 import { useSelector } from "react-redux";
@@ -30,16 +30,13 @@ const style = {
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: 400,
   bgcolor: "background.paper",
-  border: "2px solid #000",
   boxShadow: 0,
-  pt: 2,
-  px: 4,
-  pb: 3,
 };
 const SideMenu = () => {
   const cookieLoggedInUser = useSelector((state: any) => state.loggedInUser);
+  const [logoutLoading, setlogoutLoading] = useState(false);
+
   const [categoryList, setCategoryList] = useState([]);
   const [showCount, setShowCount] = useState(4);
   const path = usePathname();
@@ -53,8 +50,12 @@ const SideMenu = () => {
     setOpen(false);
   };
   const handleLogout = async () => {
+    setlogoutLoading(true);
+
     // notify("hello", 200);
     const { data: resData } = await axios.get("/api/users/logout");
+    setlogoutLoading(false);
+    handleClose();
     notify(resData.msg, resData.statusCode);
     if (resData.statusCode == 200) {
       setTimeout(() => {
@@ -228,29 +229,47 @@ const SideMenu = () => {
               aria-labelledby="child-modal-title"
               aria-describedby="child-modal-description"
             >
-              <Box sx={{ ...style, width: 300, borderRadius: "20px" }}>
-                <h2 className="poppins font-extralight text-2xl text-center mb-5">
-                  Confirm Logout ?
-                </h2>
-                <div className="flex justify-between">
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    className="bg-green-500"
-                    onClick={handleLogout}
-                  >
-                    <DeleteForeverOutlinedIcon />
-                    LOGOUT
-                  </Button>
-                  <Button
-                    variant="contained"
-                    className="bg-red-500"
-                    onClick={handleClose}
-                  >
-                    <ClearOutlinedIcon />
-                    CANCEL
-                  </Button>
-                </div>
+              <Box
+                sx={{ ...style }}
+                className="w-[400px] py-7 text-center rounded-lg"
+              >
+                {logoutLoading ? (
+                  <div>
+                    <CircularProgress size={50} className="text-gray-500" />
+                    <p className="text-gray-500 mt-3 text-xl">Logging out</p>
+                  </div>
+                ) : (
+                  <>
+                    <p className="poppins font-bold text-2xl ">
+                      Logout Confirmation
+                    </p>
+                    <p className="text-xs poppins mt-2 mb-7 text-gray-500">
+                      Are you sure you want to logout?
+                    </p>
+                    <div className="flex justify-center">
+                      <Button
+                        type="submit"
+                        variant="contained"
+                        size="medium"
+                        color="primary"
+                        className="mr-3"
+                        onClick={handleLogout}
+                      >
+                        {/* <DeleteForeverOutlinedIcon /> */}
+                        Logout
+                      </Button>
+                      <Button
+                        variant="outlined"
+                        className="ml-3"
+                        size="medium"
+                        onClick={handleClose}
+                      >
+                        {/* <ClearOutlinedIcon /> */}
+                        Cancel
+                      </Button>
+                    </div>
+                  </>
+                )}
               </Box>
             </Modal>
           </>
