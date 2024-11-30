@@ -16,27 +16,30 @@ const AdminUsers = () => {
   }
   useEffect(() => {
     getUsers();
+    return () => {
+      console.log("unmounting adminusers.tsx");
+    };
   }, []);
   return (
     <div className="bg-gray-50 min-h-[100%] px-[50px] py-[60px] flex items-start ">
       {/* pull categories */}
       <div className=" w-[25vw] h-max ml-10">
-        <p className=" ml-10 mb-1 text-2xl poppins">USERS</p>
-        <Divider className=" bg-black" />
+        <p className="mb-1 text-2xl poppins">USERS</p>
+        <Divider className=" bg-black mb-4" />
 
         {userList && userList.length > 0 ? (
           <>
             {userList.map((user: any) => (
               <div key={user._id}>
-                <div className="flex items-center justify-between mb-2">
-                  <p className="poppins font-extralight text-xl w-[85%]">
+                <div className="flex items-center justify-between">
+                  <p className="poppins font-extralight text-lg w-[85%]">
                     {user.username}
                   </p>
-                  <p className="poppins font-extralight text-xl w-[85%]">
+                  <p className="poppins font-extralight text-lg w-[85%]">
                     {user.email}
                   </p>
                 </div>
-                <Divider className="bg-gray" />
+                <Divider style={{ margin: ".5rem 0" }} />
               </div>
             ))}
           </>

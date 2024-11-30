@@ -92,7 +92,6 @@ const ProductForm = () => {
       <p className=" ml-10 mb-1 text-2xl poppins">PRODUCT ADD</p>
       <div className=" flex">
         <form onSubmit={handleSubmit} className=" w-[50%] ml-10">
-          <ToastContainer />
           {/* <img src={image} alt="" className="h-[100px] " /> */}
           <div className="my-3 ">
             {/* <label>Product Name:</label> */}

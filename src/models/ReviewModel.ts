@@ -4,15 +4,14 @@ const ReviewSchema = new mongoose.Schema(
   {
     productId: {
       type: mongoose.Types.ObjectId,
-      // ref: "Product",
+      ref: "Product",
     },
     userId: {
       type: mongoose.Types.ObjectId,
-      // ref: "User",
+      ref: "User",
     },
-    userName:{
-      type:String,
-      
+    userName: {
+      type: String,
     },
     sentiment: {
       type: String,

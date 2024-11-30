@@ -25,6 +25,7 @@ export async function POST(request: NextRequest) {
       review,
     });
     const savedReview = await newProductReview.save();
+    // add to reviewlist/id in redis
     let cachedReviews: any = await redis.get(`ReviewsList/${pId}`);
     cachedReviews = JSON.parse(cachedReviews);
     // console.log("cached reviews",cachedReviews);
@@ -40,6 +41,42 @@ export async function POST(request: NextRequest) {
       "EX",
       60
     );
+    // add to allreviewlist in redis
+    // join productId using populate
+    let cachedallReviewList: any = await redis.get("allReviewList");
+    // (intial) allreviewlist not found in redis
+    if (!cachedallReviewList) {
+      let allReviewList = await Review.find()
+        .sort({ createdAt: -1 })
+        .populate("productId");
+
+      // add to redis
+
+      await redis.set(
+        "allReviewList",
+        JSON.stringify(allReviewList),
+        "EX",
+        60 * 60 * 60
+      );
+    }
+    // add to existing allReviewList in redis in descending order
+    else {
+      let newReview = await Review.findOne({ _id: savedReview._id }).populate(
+        "productId"
+      );
+      cachedallReviewList = JSON.parse(cachedallReviewList);
+      cachedallReviewList.push(newReview);
+      cachedallReviewList = cachedallReviewList.sort(
+        (a: any, b: any) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+      await redis.set(
+        "allReviewList",
+        JSON.stringify(cachedallReviewList),
+        "EX",
+        60 * 60 * 60
+      );
+    }
 
     return NextResponse.json({
       msg: "Review Added",

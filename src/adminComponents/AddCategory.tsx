@@ -11,7 +11,6 @@ import {
 } from "@mui/material";
 import axios from "axios";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
-import { ToastContainer } from "react-toastify";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteForeverOutlinedIcon from "@mui/icons-material/DeleteForeverOutlined";
 import ClearOutlinedIcon from "@mui/icons-material/ClearOutlined";
@@ -24,13 +23,11 @@ const style = {
   transform: "translate(-50%, -50%)",
   width: 400,
   bgcolor: "background.paper",
-  border: "2px solid #000",
   boxShadow: 24,
-  pt: 2,
-  px: 4,
-  pb: 3,
+  py: 4,
 };
 
+// opened delete modal
 function ChildModal({ id, setReloadCategories }: any) {
   const [open, setOpen] = React.useState(false);
   const _id = id;
@@ -57,7 +54,7 @@ function ChildModal({ id, setReloadCategories }: any) {
   }
   return (
     <React.Fragment>
-      <Button variant="contained" onClick={handleOpen} className="bg-red-500">
+      <Button variant="contained" onClick={handleOpen} color="error">
         <DeleteForeverOutlinedIcon />
         Delete
       </Button>
@@ -71,22 +68,24 @@ function ChildModal({ id, setReloadCategories }: any) {
           <h2 className="poppins font-extralight text-2xl text-center mb-5">
             Confirm Delete ?
           </h2>
-          <div className="flex justify-between">
+          <div className="flex justify-center items-center">
             <Button
               type="submit"
               variant="contained"
-              className="bg-green-500"
+              className="mr-4"
+              color="error"
               onClick={handleDeleteCategory}
             >
               <DeleteForeverOutlinedIcon />
-              DELETE
+              Delete
             </Button>
             <Button
-              variant="contained"
-              className="bg-red-500"
+              variant="outlined"
+              className="outline-none"
+              // className="bg-red-500"
               onClick={handleClose}
             >
-              <ClearOutlinedIcon /> CANCEL
+              <ClearOutlinedIcon /> Cancel
             </Button>
           </div>
         </Box>
@@ -131,10 +130,10 @@ function ChildModal2({ id, categoryName, setReloadCategories }: any) {
       <Button
         onClick={handleOpen}
         variant="contained"
-        className="poppins font-extralight text-base"
+        className="poppins font-extralight text-base ml-8 mr-4"
       >
-        <EditOutlinedIcon />
-        EDIT
+        <EditOutlinedIcon className="mr-1" />
+        Edit
       </Button>
       <Modal
         open={open}
@@ -163,22 +162,23 @@ function ChildModal2({ id, categoryName, setReloadCategories }: any) {
               {errors.editCategoryName &&
                 String(errors.editCategoryName.message)}
             </p>
-            <div className="flex justify-around mt-5 ">
+            <div className="flex ml-8 mt-5 ">
               <Button
                 type="submit"
                 variant="contained"
-                className="poppins font-extralight text-base"
+                className="poppins font-extralight text-base mr-4"
               >
-                <EditOutlinedIcon />
-                SAVE EDIT
+                <EditOutlinedIcon className="mr-2" />
+                Save Edit
               </Button>
               <Button
-                variant="contained"
-                className="bg-red-500"
+                variant="outlined"
+                // className="bg-red-500"
+
                 onClick={handleClose}
               >
-                <ClearOutlinedIcon />
-                CANCEL
+                <ClearOutlinedIcon className="mr-2" />
+                Cancel
               </Button>
             </div>
           </form>
@@ -246,18 +246,29 @@ const page = () => {
     getCategories();
   }, [reloadCategories]);
   return (
-    <div className="bg-gray-50 min-h-[100%] px-[50px] py-[60px] flex items-start ">
+    <div className=" min-h-[90vh] px-[50px] py-[60px] flex items-start ">
       {/* pull categories */}
       <div className=" w-[25vw] h-max ml-10">
-        <p className=" ml-10 mb-1 text-2xl poppins">CATEGORIES</p>
-        <Divider className=" bg-black" />
+        <div className="title-addcategory flex justify-between items-center ">
+          <p className=" mb-1 text-2xl poppins">CATEGORIES</p>
+          {/* Always show the Add Category button */}
+          <div className="flex">
+            <p
+              onClick={showAdd}
+              className="addButton poppins font-light text-md cursor-pointer text-blue-500 hover:text-blue-400"
+            >
+              + Add Category
+            </p>
+          </div>
+        </div>
+        <Divider className=" bg-black mb-5" />
 
         {categoryList && categoryList.length > 0 ? (
           <>
             {categoryList.map((category: any) => (
-              <div key={category._id}>
-                <div className="flex items-center justify-between mb-2">
-                  <p className="poppins font-light text-xl w-[85%]">
+              <div key={category._id} className="">
+                <div className="flex items-center justify-between mb-0.5">
+                  <p className="poppins font-light text-lg w-[85%]">
                     {category.categoryName}
                   </p>
                   <button
@@ -266,7 +277,9 @@ const page = () => {
                     }
                     className="w-[30px] h-[30px] rounded-[50%] transition duration-300 ease-in-out hover:rotate-45 hover:scale-110"
                   >
-                    <SettingsOutlinedIcon sx={{ color: "black" }} />
+                    <SettingsOutlinedIcon
+                      sx={{ color: "black", fontSize: "1.4rem" }}
+                    />
                   </button>
                   <Modal
                     BackdropProps={{
@@ -288,12 +301,14 @@ const page = () => {
                           readOnly: true, // Set this to make the TextField readonly
                         }}
                       />
-                      <div className="flex justify-around">
+                      <div className="flex">
+                        {/* initial edit button modal with ml-8 mr-4*/}
                         <ChildModal2
                           id={category._id}
                           categoryName={category.categoryName}
                           setReloadCategories={setReloadCategories}
                         />
+                        {/* initial delete button modal */}
                         <ChildModal
                           id={category._id}
                           setReloadCategories={setReloadCategories}
@@ -302,7 +317,7 @@ const page = () => {
                     </Box>
                   </Modal>
                 </div>
-                <Divider className="bg-gray" />
+                <Divider sx={{ margin: ".5rem 0" }} />
               </div>
             ))}
           </>
@@ -323,16 +338,6 @@ const page = () => {
             ))}
           </div>
         )}
-
-        {/* Always show the Add Category button */}
-        <div className="flex items-center justify-between mt-2 ml-5">
-          <p
-            onClick={showAdd}
-            className="addButton poppins font-light text-xl w-[85%] cursor-pointer hover:text-gray-500"
-          >
-            + Add Category
-          </p>
-        </div>
       </div>
 
       {/* categorey add */}

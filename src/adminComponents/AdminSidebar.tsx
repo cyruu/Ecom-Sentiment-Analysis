@@ -1,6 +1,7 @@
 import React from "react";
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import AddBoxOutlinedIcon from "@mui/icons-material/AddBoxOutlined";
+import RateReviewIcon from "@mui/icons-material/RateReview";
 import DriveFileRenameOutlineOutlinedIcon from "@mui/icons-material/DriveFileRenameOutlineOutlined";
 import CategoryIcon from "@mui/icons-material/Category";
 import ViewListIcon from "@mui/icons-material/ViewList";
@@ -36,6 +37,13 @@ const AdminSidebar = ({ setActiveComponent }: any) => {
       >
         <ViewListIcon />
         <p>Products</p>
+      </button>
+      <button
+        className="adminSideButtons"
+        onClick={() => setActiveComponent("H")}
+      >
+        <RateReviewIcon />
+        <p>Reviews</p>
       </button>
       <button
         className="adminSideButtons"

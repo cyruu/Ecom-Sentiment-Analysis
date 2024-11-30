@@ -2,7 +2,6 @@ import { notify } from "@/helper/notify";
 import { Button, Menu, MenuItem, TextField } from "@mui/material";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { ToastContainer } from "react-toastify";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 
 const AdminEditProduct = ({ editProduct }: any) => {
@@ -97,7 +96,6 @@ const AdminEditProduct = ({ editProduct }: any) => {
       <p className=" ml-10 mb-1 text-2xl poppins">PRODUCT EDIT</p>
       <div className=" flex">
         <form onSubmit={handleSubmit} className=" w-[50%] ml-10">
-          <ToastContainer />
           {/* <img src={image} alt="" className="h-[100px] " /> */}
           <div className="my-3 ">
             {/* <label>Product Name:</label> */}

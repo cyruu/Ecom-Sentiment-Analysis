@@ -28,6 +28,8 @@ import { products } from "@/products/products";
 // functions
 import { removeSidebar } from "./helper/removeSidebar";
 import { notify } from "./helper/notify";
+// admin
+import AdminReviewList from "./adminComponents/AdminReviewList";
 
 export {
   Header,
@@ -45,6 +47,8 @@ export {
   RelatedProducts,
   OrderSummary,
   Card,
+  // admin
+  AdminReviewList,
   //skeleton
   CardSkeleton,
   ProductDetailSkeleton,

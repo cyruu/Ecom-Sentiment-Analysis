@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { notify } from "@/index";
 import { Button, TextField } from "@mui/material";
-import { ToastContainer } from "react-toastify";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 
 import Menu from "@mui/material/Menu";
@@ -75,7 +74,6 @@ const page = (product: any) => {
 
   return (
     <form onSubmit={handleSubmit}>
-      <ToastContainer />
       <div>
         <label>Name:</label>
         <TextField

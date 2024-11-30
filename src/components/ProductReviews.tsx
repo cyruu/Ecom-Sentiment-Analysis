@@ -89,7 +89,7 @@ const ProductReviews = ({
       {/* modal start */}
       {/* <Button onClick={handleOpen}>Open modal</Button> */}
       <Modal
-        className="flex items-center justify-center"
+        className="flex items-center justify-center outline-none"
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
