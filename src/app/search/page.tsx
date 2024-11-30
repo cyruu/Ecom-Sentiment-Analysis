@@ -44,11 +44,11 @@ const Search = () => {
   // get search products
   async function getSearchProducts() {
     setLoading(true);
-    await new Promise((res, rej) => {
-      setTimeout(() => {
-        res("ok");
-      }, 1000);
-    });
+    // await new Promise((res, rej) => {
+    //   setTimeout(() => {
+    //     res("ok");
+    //   }, 1000);
+    // });
     const { data: resData } = await axios.post("api/search", {
       searchQuery,
     });
