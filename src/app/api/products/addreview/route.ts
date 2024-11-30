@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
     // add to reviewlist/id in redis
     let cachedReviews: any = await redis.get(`ReviewsList/${pId}`);
     cachedReviews = JSON.parse(cachedReviews);
-    // console.log("cached reviews",cachedReviews);
+    console.log("cached reviews", cachedReviews);
     cachedReviews.push(savedReview);
     cachedReviews = cachedReviews.sort(
       (a: any, b: any) =>
@@ -58,6 +58,7 @@ export async function POST(request: NextRequest) {
         "EX",
         60 * 60 * 60
       );
+      console.log("added to newly fetched db allreviewlist in redis");
     }
     // add to existing allReviewList in redis in descending order
     else {
@@ -65,6 +66,7 @@ export async function POST(request: NextRequest) {
         "productId"
       );
       cachedallReviewList = JSON.parse(cachedallReviewList);
+
       cachedallReviewList.push(newReview);
       cachedallReviewList = cachedallReviewList.sort(
         (a: any, b: any) =>
@@ -76,6 +78,7 @@ export async function POST(request: NextRequest) {
         "EX",
         60 * 60 * 60
       );
+      console.log("added to existing  allreviewlist in redis");
     }
 
     return NextResponse.json({

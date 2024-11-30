@@ -32,7 +32,23 @@ export async function POST(request: NextRequest) {
         statusCode: 204,
       });
     }
-
+    // also delete from ReviewsList/productId
+    let cachedReviewsList: any = await redis.get(
+      `ReviewsList/${deleteReview.productId}`
+    );
+    // assuming that review is there in the list, availabe for delte
+    if (cachedReviewsList) {
+      cachedReviewsList = JSON.parse(cachedReviewsList);
+      cachedReviewsList = cachedReviewsList.filter(
+        (review: any) => review._id != reviewId
+      );
+      await redis.set(
+        `ReviewsList/${deleteReview.productId}`,
+        JSON.stringify(cachedReviewsList),
+        "EX",
+        60 * 60 * 60
+      );
+    }
     // Successful delete
     return NextResponse.json({
       msg: "Deleted successfully.",
