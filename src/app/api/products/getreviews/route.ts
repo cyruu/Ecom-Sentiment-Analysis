@@ -11,8 +11,6 @@ export async function POST(request: NextRequest) {
     const reqbody = await request.json();
     const pid = reqbody.pId;
 
-    console.log("product Id:", pid);
-
     let ReviewsList: any = await redis.get(`ReviewsList/${pid}`);
     if (ReviewsList) {
       return NextResponse.json({

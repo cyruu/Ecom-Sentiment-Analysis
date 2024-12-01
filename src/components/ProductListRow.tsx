@@ -2,9 +2,15 @@ import React, { useEffect, useState } from "react";
 import { Card } from "@/index";
 import axios from "axios";
 import { CardSkeleton } from "@/index";
+import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
+import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
+
+import { Button } from "@mui/material";
 const ProductLIstRow = () => {
   let ProductCount = [1, 2, 3, 4, 5];
   const [Products, setProducts] = useState([]);
+  const [showCount, setShowCount] = useState(10);
+
   const [loading, setLoading] = useState(true);
   async function getProducts() {
     setLoading(true);
@@ -27,10 +33,36 @@ const ProductLIstRow = () => {
           ? ProductCount.map((el) => {
               return <CardSkeleton key={el} />;
             })
-          : Products.map((Product: any) => {
+          : Products.slice(0, showCount).map((Product: any) => {
               return <Card key={Product._id} product={Product} />;
             })}
       </div>
+      {/* buttons */}
+      {!loading ? (
+        <div className="buttons mt-5 w-full flex items-center justify-center">
+          {/* buttons */}
+
+          {showCount >= Products.length ? (
+            <Button
+              onClick={() => setShowCount(10)}
+              className="w-max text-gray-500"
+            >
+              <KeyboardArrowUpOutlinedIcon className="text-md" />
+              <p>Show Less</p>
+            </Button>
+          ) : (
+            <Button
+              onClick={() => setShowCount((prev) => prev + 5)}
+              className="w-max text-gray-500"
+            >
+              <KeyboardArrowDownOutlinedIcon className="text-md" />
+              <p>Load More</p>
+            </Button>
+          )}
+        </div>
+      ) : (
+        ""
+      )}
     </div>
   );
 };

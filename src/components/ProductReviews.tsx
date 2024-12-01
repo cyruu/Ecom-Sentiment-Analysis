@@ -156,12 +156,10 @@ const ProductReviews = ({
         </Box>
       </Modal>
       {/* modal end */}
-      <p className="mb-5 text-2xl">
+      <p className="mb-5 text-2xl flex items-center poppins">
         Reviews
-        <span className="text-md">
-          {"("}
+        <span className="bg-gray-400 px-1.5 poppins rounded-md py-0.5 ml-3 text-white text-sm">
           {productReviews.length}
-          {")"}
         </span>
       </p>
       {/* add a review */}
@@ -177,7 +175,7 @@ const ProductReviews = ({
             autoComplete="off"
             variant="standard"
             placeholder="Add a review..."
-            className="w-full"
+            className="w-full poppins"
             {...register("review", {
               required: {
                 value: true,
@@ -222,7 +220,7 @@ const ProductReviews = ({
           <ReviewSkeleton />
         </>
       ) : productReviews.length == 0 ? (
-        <p className="text-gray-500 ml-12">
+        <p className="text-gray-500 ml-12 poppins">
           <RateReviewIcon className="mr-2 text-gray-400" />
           Be the first person to review this product.
         </p>

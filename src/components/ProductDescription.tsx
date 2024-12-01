@@ -60,7 +60,7 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
   function handleMouseLeave() {
     setvisible(false);
   }
-  console.log(product);
+  // console.log(product);
 
   return (
     <div className="min-h-[90vh] flex flex-col items-center">

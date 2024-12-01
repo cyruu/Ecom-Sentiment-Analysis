@@ -35,6 +35,7 @@ const style = {
 };
 const SideMenu = () => {
   const cookieLoggedInUser = useSelector((state: any) => state.loggedInUser);
+
   const [logoutLoading, setlogoutLoading] = useState(false);
 
   const [categoryList, setCategoryList] = useState([]);
@@ -124,7 +125,8 @@ const SideMenu = () => {
             />
           </Button>
         </div>
-        <div className="flex flex-col">
+        {/* names */}
+        {/* <div className="flex flex-col">
           <Link href="/aayush">
             <div className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
               Aayush
@@ -149,9 +151,9 @@ const SideMenu = () => {
               />
             </div>
           </Link>
-        </div>
+        </div> */}
         {/* category section */}
-        <div className="category-section ">
+        <div className="category-section mt-8">
           {/* menutitle */}
           <div className="side-menu-title ml-7 my-3 flex items-center">
             <AppsIcon className="mr-2" />
@@ -210,10 +212,26 @@ const SideMenu = () => {
         </div>
         {cookieLoggedInUser ? (
           <>
+            <Link
+              className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]"
+              href={`/profile?uid=${cookieLoggedInUser.userId}`}
+            >
+              <p className="">Profile</p>
+              <KeyboardArrowRightIcon></KeyboardArrowRightIcon>
+            </Link>
+            {/* order */}
+            <Link
+              className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]"
+              href={`/order?uid=${cookieLoggedInUser.userId}`}
+            >
+              <p className="">My Order</p>
+              <KeyboardArrowRightIcon></KeyboardArrowRightIcon>
+            </Link>
+
             <div
               onClick={handleOpen}
               // onClick={handleLogout}
-              className="category pl-14 pr-7 py-3 mb-10 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]"
+              className="category pl-14 pr-7 py-3 mb-6 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]"
             >
               <p className="">Logout</p>
               <KeyboardArrowRightIcon
@@ -283,7 +301,7 @@ const SideMenu = () => {
                 />
               </div>
             </Link>
-            <Link href="/signup">
+            <Link href="/signup" className="mb-6">
               <div className="category pl-14 pr-7 py-3 text-md flex items-center justify-between cursor-pointer transition-all ease duration-200 hover:bg-[rgb(235,235,235)]">
                 <p className="">Sign up</p>
                 <KeyboardArrowRightIcon

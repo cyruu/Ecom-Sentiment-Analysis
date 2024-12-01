@@ -84,15 +84,15 @@ const ProductLIstRow = ({ setActiveComponent, seteditProduct }: any) => {
                 key={Product._id}
                 className="group relative w-[250px] h-[300px] rounded-lg  "
               >
-                <div className="bg-[rgba(0,0,0,0.2)] hidden  flex-col items-center justify-center absolute z-10 top-0 left-0 w-[250px] h-[300px] rounded-lg group-hover:flex">
+                <div className="bg-[rgba(0,0,0,0.2)] hidden  flex-col items-center justify-center ease absolute z-10 top-0 left-0 w-[250px] h-[300px] rounded-lg group-hover:flex">
                   <Button
                     variant="contained"
                     sx={{}}
                     className="mb-5 transition-all ease-in-out duration-150 hover:scale-110"
                     onClick={() => handleProductEdit(Product)}
                   >
-                    <EditOutlinedIcon />
-                    EDIT
+                    <EditOutlinedIcon className="mr-1" />
+                    Edit
                   </Button>
                   {/* //modal button */}
                   <Button
@@ -101,8 +101,8 @@ const ProductLIstRow = ({ setActiveComponent, seteditProduct }: any) => {
                     className="bg-red-500 transition-all ease-in-out duration-150 hover:scale-110"
                     onClick={handleOpen}
                   >
-                    <DeleteForeverOutlinedIcon />
-                    REMOVE
+                    <DeleteForeverOutlinedIcon className="mr-1" />
+                    Remove
                   </Button>
                   <Modal
                     BackdropProps={{

@@ -1,5 +1,5 @@
 "use client";
-import { notify, ProfileSkeleton } from "@/index";
+import { notify, ProfileSkeleton, removeSidebar } from "@/index";
 import { ClassNames } from "@emotion/react";
 import { Avatar, Button, TextField } from "@mui/material";
 import axios from "axios";
@@ -68,7 +68,9 @@ const page = () => {
   useEffect(() => {
     getUserData();
     getProfileData();
+    removeSidebar();
   }, [uid]);
+
   return (
     <div className="w-full h-[90vh] flex items-center justify-center">
       <ToastContainer />

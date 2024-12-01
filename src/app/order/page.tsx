@@ -1,6 +1,6 @@
 "use client";
 import EachOrder from "@/components/EachOrder";
-import { OrderListSkeleton } from "@/index";
+import { OrderListSkeleton, removeSidebar } from "@/index";
 import axios from "axios";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -26,6 +26,7 @@ const Order = () => {
   }
   useEffect(() => {
     getOrder();
+    removeSidebar();
   }, []);
 
   return (

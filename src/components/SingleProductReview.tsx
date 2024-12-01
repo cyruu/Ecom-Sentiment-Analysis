@@ -15,10 +15,10 @@ const SingleProductReview = (reviewEach: any) => {
         <Avatar className="h-[30px] w-[30px] mr-3">
           {revieweach.userName ? revieweach.userName[0].toUpperCase() : ""}
         </Avatar>
-        <p className="mr-1 text-sm font-bold">{revieweach.userName}</p>
-        <p className="text-xs text-gray-500">at {dateOnly}</p>
+        <p className="mr-2 text-sm font-bold poppins">{revieweach.userName}</p>
+        <p className="text-xs text-gray-500 poppins">at {dateOnly}</p>
         <span
-          className={`h-[10px] w-[10px] rounded-full ${
+          className={`h-[10px] w-[10px] rounded-full poppins ${
             revieweach.sentiment === "positive"
               ? "bg-green-400"
               : revieweach.sentiment === "negative"
@@ -29,7 +29,7 @@ const SingleProductReview = (reviewEach: any) => {
           } ml-2`}
         ></span>
       </div>
-      <div className="review-content ml-10 text-sm text-gray-500">
+      <div className="review-content ml-10 text-sm text-gray-500 poppins">
         {revieweach.review}
       </div>
     </div>

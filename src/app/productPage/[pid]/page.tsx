@@ -59,8 +59,8 @@ const page = ({ params }: any) => {
           setReviewUpdated={setReviewUpdated}
         />
       </div>
-      <div className="pl-28">
-        <RelatedProducts />
+      <div className=" mx-16 mb-10">
+        <RelatedProducts productId={pid} />
       </div>
     </div>
   );
