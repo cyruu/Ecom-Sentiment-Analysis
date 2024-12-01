@@ -55,32 +55,26 @@ const page = () => {
           <p className="text-gray-500 text-xl mt-3">Processing Payment</p>
         </div>
       ) : (
-        <div className="display-container flex flex-col items-center mt-20 poppins">
+        <div className="display-container flex flex-col items-center mt-20">
           <Image src={checkmark} alt="checkmark" height={250} />
-          <p className="text-3xl text-green-400 poppins">
-            Payment Successfull !
-          </p>
+          <p className="text-3xl text-green-400">Payment Successfull !</p>
           <div className="amount-container w-full mt-5 mb-9">
-            <div className="grid grid-cols-2 text-md mb-1 poppins">
+            <div className="grid grid-cols-2 text-md mb-1">
               <p>Total Amount</p>
-              <p className="ml-auto text-green-400 font-bold poppins">
+              <p className="ml-auto text-green-400 font-bold">
                 Rs. {decodedData.total_amount}
               </p>
             </div>
-            <div className="grid grid-cols-2 text-md poppins">
+            <div className="grid grid-cols-2 text-md">
               <p>Paid via</p>
               <div className="ml-auto flex">
                 <Image src={esewa} alt="esewa" height={20} width={25} />
-                <p className="ml-1 poppins">E-sewa</p>
+                <p className="ml-1">E-sewa</p>
               </div>
             </div>
           </div>
           <Link href="/" className="w-full">
-            <Button
-              variant="contained"
-              color="success"
-              className="w-full poppins"
-            >
+            <Button variant="contained" color="success" className="w-full">
               Shop More
             </Button>
           </Link>
