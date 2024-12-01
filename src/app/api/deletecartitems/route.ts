@@ -59,26 +59,39 @@ export async function POST(request: NextRequest) {
             `Updated stock for product ${updatedProduct.productName}: ${updatedProduct.stock}`
           );
 
-          // Update the product in Redis
-          let cachedProductsList: any = await redis.get(`ProductsList`);
-          cachedProductsList = cachedProductsList
-            ? JSON.parse(cachedProductsList)
-            : [];
+          // ------------------------------------------
+          // // Update the product in Redis
+          // // ProductsList => explore page
+          // let cachedProductsList: any = await redis.get(`ProductsList`);
+          // cachedProductsList = cachedProductsList
+          // ? JSON.parse(cachedProductsList)
+          // : [];
 
-          cachedProductsList = cachedProductsList.map((product: any) => {
-            if (
-              product.productName === itemEach.productName &&
-              product.price === itemEach.price
-            ) {
-              return { ...product, stock: updatedProduct.stock };
-            } else {
-              return product;
-            }
-          });
-          console.log("before setting", cachedProductsList);
+          // cachedProductsList = cachedProductsList.map((product: any) => {
+          //   if (
+          //     product.productName === itemEach.productName &&
+          //     product.price === itemEach.price
+          //   ) {
+          //     return { ...product, stock: updatedProduct.stock };
+          //   } else {
+          //     return product;
+          //   }
+          // });
 
-          await redis.set(`ProductsList`, JSON.stringify(cachedProductsList));
-          console.log("Redis product list updated.");
+          // // set ProductsList => explore
+          // await redis.set(`ProductsList`, JSON.stringify(cachedProductsList));
+          // ------------------------------------------
+          console.log(
+            `deleting bestProductsList productList ProductsList ${String(
+              updatedProduct._id
+            )} from redis`
+          );
+
+          await redis.del("bestProductsList");
+          await redis.del("productList");
+          await redis.del("ProductsList");
+          await redis.del(`${String(updatedProduct._id)}`);
+          // delete all cartitems
         } catch (error) {
           console.error(`Error processing item: ${itemEach.productName}`);
         }

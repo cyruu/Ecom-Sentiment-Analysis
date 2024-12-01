@@ -62,17 +62,18 @@ const Cartitem = ({
             <Plusminus
               quan={product.quantity}
               cartId={product._id}
+              stock={product.stock}
               uid={uid}
               setquantityChange={setquantityChange}
               setupdatedCartList={setupdatedCartList}
               cartList={cartList}
             />
           </div>
-          <p className="absolute w-max items-center justify-center top-[110px] text-[0.8rem] font-light">
-            <DoneIcon
+          <p className="absolute poppins text-light w-max top-[110px] font-light bg-gray-400 px-2 py-1 text-xs rounded-xl text-white">
+            {/* <DoneIcon
               sx={{ color: "green", fontSize: "1.4rem", marginRight: "5px" }}
-            />
-            In stock
+            /> */}
+            In stock : {product.stock}
           </p>
           <CloseIcon
             onClick={handleDelete}

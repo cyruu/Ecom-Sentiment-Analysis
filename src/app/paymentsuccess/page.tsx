@@ -37,8 +37,8 @@ const page = () => {
     if (decodedData.status == "COMPLETE") {
       const transaction_uuid = decodedData.transaction_uuid;
       // set paymentStatus to complete for the order created as transaction_uuid
-      updatePaymentStatus(transaction_uuid);
       deleteCartItems(transaction_uuid);
+      updatePaymentStatus(transaction_uuid);
     } else {
       console.log("payment failed");
     }

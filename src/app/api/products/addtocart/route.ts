@@ -9,7 +9,7 @@ dbconnect();
 export async function POST(request: NextRequest) {
   const reqbody = await request.json();
   const { product, userId } = reqbody;
-  const { productName, price, image } = product;
+  const { productName, price, image, stock } = product;
 
   const alreadyInCart = await Cart.findOne({
     userid: new mongoose.Types.ObjectId(userId),
@@ -29,15 +29,16 @@ export async function POST(request: NextRequest) {
     productName,
     price,
     image,
+    stock,
   });
   const savedCart = await newCartProduct.save();
 
   let cachedCartItemsList: any = await redis.get(`cartItemsList/${userId}`);
-  
+
   if (cachedCartItemsList) {
     cachedCartItemsList = JSON.parse(cachedCartItemsList);
     cachedCartItemsList.push(savedCart);
-     await redis.set(
+    await redis.set(
       `cartItemsList/${userId}`,
       JSON.stringify(cachedCartItemsList),
       "EX",
@@ -55,7 +56,6 @@ export async function POST(request: NextRequest) {
     );
   }
   // console.log("cached reviews",cachedReviews);
-
 
   return NextResponse.json({
     msg: "Product Added to Cart",

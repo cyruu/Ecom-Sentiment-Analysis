@@ -26,7 +26,7 @@ export async function GET() {
         "ProductsList",
         JSON.stringify(ProductsList),
         "EX",
-        60
+        60 * 60
       );
       return NextResponse.json({
         msg: "Category list found",

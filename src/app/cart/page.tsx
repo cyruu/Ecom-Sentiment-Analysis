@@ -91,7 +91,8 @@ const page = () => {
               </div>
             </div>
           </>
-        ) : cartList.length != 0 ? (
+        ) : // items availabel in cart
+        cartList.length != 0 ? (
           <div className="flex">
             <div id="items" className="w-[60%] ">
               {cartList.map((cartItem: any) => (
@@ -115,6 +116,7 @@ const page = () => {
             </div>
           </div>
         ) : (
+          // no items in cart
           <div className=" p-28 text-xl ">
             <p className="poppins text-[2rem] font-extralight">
               NO ITEMS IN CART!

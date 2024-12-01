@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 
 const Plusminus = ({
   quan,
+  stock,
   cartId,
   setquantityChange,
   setupdatedCartList,
@@ -18,7 +19,7 @@ const Plusminus = ({
       if (operation == "inc") {
         // if (quantity != 10) {
         // setQuantity(quantity + 1);
-        setQuantity(Math.min(quantity + 1, 10));
+        setQuantity(Math.min(quantity + 1, stock));
         // }
       } else if (operation == "dec") {
         setQuantity(Math.max(quantity - 1, 1));
@@ -55,6 +56,7 @@ const Plusminus = ({
       console.log("update quantity");
       apiCallforQuantity();
     }, 1000);
+    // for front end ?
     updateCartList();
     return () => {
       clearTimeout(time);

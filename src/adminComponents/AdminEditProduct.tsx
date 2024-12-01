@@ -8,7 +8,7 @@ const AdminEditProduct = ({ editProduct }: any) => {
   const [name, setName] = useState("");
   const [category, setCategory] = useState("");
   const [price, setPrice] = useState("");
-  const [stock, setStock] = useState(10);
+  const [stock, setStock] = useState<any>(0);
   const [image, setImage] = useState("");
   const [description, setDescription] = useState("");
   const [displayCategoryValue, setDisplayCategoryValue] = useState("SELECT");
@@ -88,6 +88,7 @@ const AdminEditProduct = ({ editProduct }: any) => {
     setCategory(editProduct.categoryId);
     setPrice(editProduct.price);
     setImage(editProduct.image);
+    setStock(editProduct.stock);
     setDisplayCategoryValue("select");
     setDescription(editProduct.description);
   }, [editProduct]);
