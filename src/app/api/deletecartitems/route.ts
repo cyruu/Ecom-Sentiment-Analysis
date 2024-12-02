@@ -92,6 +92,15 @@ export async function POST(request: NextRequest) {
           await redis.del("ProductsList");
           await redis.del(`${String(updatedProduct._id)}`);
           // delete all cartitems
+          const keys = await redis.keys("cartItemsList/*");
+          if (keys.length > 0) {
+            await redis.del(...keys);
+            console.log(
+              ` editproductroute deleted ${keys.length} keys from redis`
+            );
+          } else {
+            console.log("editproductroute redis keys not found");
+          }
         } catch (error) {
           console.error(`Error processing item: ${itemEach.productName}`);
         }
