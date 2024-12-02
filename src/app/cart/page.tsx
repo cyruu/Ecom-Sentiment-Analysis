@@ -16,16 +16,14 @@ const page = () => {
   const [cartItemUpdated, setCartItemUpdated] = useState(true);
   // console.log("cart directliy reload", loggedInUser);
   const [loading, setLoading] = useState(true);
+  const [checkoutValid, setcheckoutValid] = useState(false);
   // const [loading, setLoading] = useState(false);
   const [cartList, setcartList] = useState([]);
-  const [updatedCartList, setupdatedCartList] = useState([]);
+  const [updatedCartList, setupdatedCartList] = useState<any>([]);
   var totalPrice = 0;
   const search = useSearchParams();
   const uid = search ? search.get("uid") : null;
 
-  useEffect(() => {
-    pullCartItems();
-  }, [cartItemUpdated]);
   async function pullCartItems() {
     // console.log(userid);
     setLoading(true);
@@ -36,14 +34,38 @@ const page = () => {
         userId: uid,
       }
     );
-    console.log("items", resData.cartItemsList);
-    console.log("msg", resData.msg);
+    // console.log("items", resData.cartItemsList);
+    // console.log("msg", resData.msg);
 
     setcartList(resData.cartItemsList);
     setupdatedCartList(resData.cartItemsList);
     setLoading(false);
     // console.log("frontend");
   }
+  // pull cart items if cart updated
+  useEffect(() => {
+    pullCartItems();
+  }, [cartItemUpdated]);
+  // check if checkout valid if quantity changes in updatedCartList
+  useEffect(() => {
+    // console.log("cartquantity changed", updatedCartList);
+    let booleanArray: Boolean[] = [];
+    updatedCartList.map((cartitem: any) => {
+      // not valid quantity
+      if (cartitem.stock < cartitem.quantity) {
+        booleanArray.push(false);
+      } else {
+        booleanArray.push(true);
+      }
+    });
+    // check for final boolean value
+    let containsFalseValue = booleanArray.includes(false);
+    if (containsFalseValue) {
+      setcheckoutValid(false);
+    } else {
+      setcheckoutValid(true);
+    }
+  }, [updatedCartList]);
   return (
     <>
       <div className="w-4/5 mx-auto mb-24 mt-[50px] h-auto p-[10px] bg-white shadow-md font-semibold rounded-[10px]">
@@ -112,6 +134,7 @@ const page = () => {
                 items={updatedCartList}
                 quantityChange={quantityChange}
                 uid={uid}
+                checkoutValid={checkoutValid}
               />
             </div>
           </div>

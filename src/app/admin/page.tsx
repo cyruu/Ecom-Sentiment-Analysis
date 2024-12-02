@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import AddProduct from "@/adminComponents/AddProduct";
-import EditProducts from "@/adminComponents/EditProducts";
+// import EditProducts from "@/adminComponents/EditProducts";
 import AddCategory from "@/adminComponents/AddCategory";
 import AdminProductList from "@/adminComponents/AdminProductList";
 import AdminDashboard from "@/adminComponents/AdminDashboard";
@@ -18,8 +18,6 @@ const page = () => {
     switch (activeComponent) {
       case "A":
         return <AddProduct />;
-      case "B":
-        return <EditProducts />;
       case "C":
         return <AddCategory />;
       case "D":

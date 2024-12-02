@@ -57,6 +57,7 @@ const AdminEditProduct = ({ editProduct }: any) => {
         setCategory("");
         setPrice("");
         setImage("");
+        setStock("");
         setDisplayCategoryValue("SELECT");
         setDescription("");
       }

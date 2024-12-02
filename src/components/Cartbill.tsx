@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Divider, Button } from "@mui/material";
 import Link from "next/link";
-const Cartbill = ({ items, quantityChange, uid }: any) => {
+const Cartbill = ({ items, quantityChange, checkoutValid, uid }: any) => {
   const [total, settotal] = useState(0);
   const [VAT, setVAT] = useState(0);
   const [finalTotal, setfinalTotal] = useState(0);
@@ -36,11 +36,17 @@ const Cartbill = ({ items, quantityChange, uid }: any) => {
         <p className=" poppins text-md">Order total</p>
         <p className="poppins text-lg">Rs. {finalTotal}</p>
       </div>
-      <Link href={`/checkout?uid=${uid}`}>
-        <Button variant="contained" className="w-full mt-6">
+      {checkoutValid ? (
+        <Link href={`/checkout?uid=${uid}`}>
+          <Button variant="contained" className="w-full mt-6">
+            Checkout
+          </Button>
+        </Link>
+      ) : (
+        <Button variant="contained" disabled className="w-full mt-6">
           Checkout
         </Button>
-      </Link>
+      )}
     </div>
   );
 };

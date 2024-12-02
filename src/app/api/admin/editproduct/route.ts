@@ -1,6 +1,7 @@
 "use server";
 import { dbconnect } from "@/helper/dbconnect";
 import redis from "@/helper/redis";
+import Cart from "@/models/CartModel";
 import Category from "@/models/CategoryModel";
 import Product from "@/models/ProductModel";
 import { log } from "console";
@@ -20,6 +21,13 @@ export async function POST(request: NextRequest) {
       description,
     } = reqbody;
     console.log("req", reqbody);
+
+    // also update cart stock
+    const findCart = await Cart.findOne({
+      productId: new mongoose.Types.ObjectId(String(productId)),
+    });
+    findCart.stock = stock;
+    await findCart.save();
 
     // Check if the ID is provided and valid
     const findProduct = await Product.findById({
@@ -49,6 +57,13 @@ export async function POST(request: NextRequest) {
       await redis.del(`${String(savedEditProduct._id)}`);
       // --------------- remaining cart remove
       // delete all cartitems
+      const keys = await redis.keys("cartItemsList/*");
+      if (keys.length > 0) {
+        await redis.del(...keys);
+        console.log(` editproductroute deleted ${keys.length} keys from redis`);
+      } else {
+        console.log("editproductroute redis keys not found");
+      }
       // let productList: any = await redis.set("ProductsList", "");
       // productList = await Product.find({});
       // if (productList) {

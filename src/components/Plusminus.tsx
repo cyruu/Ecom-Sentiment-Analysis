@@ -19,7 +19,7 @@ const Plusminus = ({
       if (operation == "inc") {
         // if (quantity != 10) {
         // setQuantity(quantity + 1);
-        setQuantity(Math.min(quantity + 1, stock));
+        setQuantity(Math.min(quantity + 1, 10));
         // }
       } else if (operation == "dec") {
         setQuantity(Math.max(quantity - 1, 1));
@@ -66,20 +66,29 @@ const Plusminus = ({
   //   setQuantity(Math.max(quantity - 1, 1));
   // };
   return (
-    <div className="flex items-center space-x-2 bg-gray-50 border hover:bg-gray-100  rounded ">
-      <button
-        onClick={ChangeQuantity("dec")}
-        className="hover:bg-gray-200 text-gray-500 rounded px-3 py-1"
-      >
-        -
-      </button>
-      <span className="text-l text-gray-600 poppins">{quantity}</span>
-      <button
-        onClick={ChangeQuantity("inc")}
-        className="hover:bg-gray-200 text-gray-500 rounded px-3 py-1"
-      >
-        +
-      </button>
+    <div className="flex flex-col items-start justify-center">
+      <div className="flex items-center w-max space-x-2 bg-gray-50 border hover:bg-gray-100  rounded ">
+        <button
+          onClick={ChangeQuantity("dec")}
+          className="hover:bg-gray-200 text-gray-500 rounded px-3 py-1"
+        >
+          -
+        </button>
+        <span className="text-l text-gray-600 poppins">{quantity}</span>
+        <button
+          onClick={ChangeQuantity("inc")}
+          className="hover:bg-gray-200 text-gray-500 rounded px-3 py-1"
+        >
+          +
+        </button>
+      </div>
+      {quantity > stock ? (
+        <p className="text-xs text-red-400 mt-4 font-medium poppins">
+          Quantity Exceeded
+        </p>
+      ) : (
+        ""
+      )}
     </div>
   );
 };
