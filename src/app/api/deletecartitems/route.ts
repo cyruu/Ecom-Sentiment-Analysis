@@ -98,7 +98,7 @@ export async function POST(request: NextRequest) {
       })
     );
 
-    // Delete user cart after processing order
+    // Delete usercart after processing order
     const uid = order.uid;
 
     const isCartDeleted = await Cart.deleteMany({
