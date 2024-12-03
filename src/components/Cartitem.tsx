@@ -20,7 +20,7 @@ const Cartitem = ({
   cartList,
 }: any) => {
   //get userid
-  console.log("product from cart db", product);
+  // console.log("product from cart db", product);
 
   const router = useRouter();
 
@@ -35,7 +35,7 @@ const Cartitem = ({
         uid,
       }
     );
-    console.log(resData);
+    // console.log(resData);
 
     notify(resData.msg, resData.statusCode);
 

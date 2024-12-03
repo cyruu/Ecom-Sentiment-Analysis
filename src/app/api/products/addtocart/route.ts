@@ -9,11 +9,11 @@ dbconnect();
 export async function POST(request: NextRequest) {
   const reqbody = await request.json();
   const { product, userId } = reqbody;
-  const { productName, price, image, stock } = product;
+  const { productName, price, image, stock, _id: pid } = product;
 
   const alreadyInCart = await Cart.findOne({
     userid: new mongoose.Types.ObjectId(userId),
-    productName: productName,
+    productId: new mongoose.Types.ObjectId(String(pid)),
   });
   // console.log(alreadyInCart);
 
@@ -26,6 +26,7 @@ export async function POST(request: NextRequest) {
 
   const newCartProduct = new Cart({
     userid: new mongoose.Types.ObjectId(String(userId)),
+    productId: new mongoose.Types.ObjectId(String(pid)),
     productName,
     price,
     image,
@@ -42,7 +43,7 @@ export async function POST(request: NextRequest) {
       `cartItemsList/${userId}`,
       JSON.stringify(cachedCartItemsList),
       "EX",
-      60 * 60
+      60 * 60 * 60
     );
   } else {
     let dbCartItemsList = await Cart.find({
@@ -52,7 +53,7 @@ export async function POST(request: NextRequest) {
       `cartItemsList/${userId}`,
       JSON.stringify(dbCartItemsList),
       "EX",
-      60 * 60
+      60 * 60 * 60
     );
   }
   // console.log("cached reviews",cachedReviews);
