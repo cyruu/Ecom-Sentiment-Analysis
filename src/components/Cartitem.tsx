@@ -13,6 +13,7 @@ import { ToastContainer } from "react-toastify";
 const Cartitem = ({
   product,
   uid,
+  setcartList,
   setCartItemUpdated,
   setquantityChange,
   setupdatedCartList,
@@ -41,6 +42,10 @@ const Cartitem = ({
     if (resData.statusCode == 200) {
       setTimeout(() => {
         setCartItemUpdated((prev: any) => !prev);
+        const deleteUpadatedCartList = cartList.filter(
+          (item: any) => item._id !== uid
+        );
+        setcartList(deleteUpadatedCartList);
       }, 0);
     }
   }

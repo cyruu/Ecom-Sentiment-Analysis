@@ -25,7 +25,7 @@ const page = () => {
 
   useEffect(() => {
     pullCartItems();
-  }, [cartItemUpdated]);
+  }, [updatedCartList]);
   async function pullCartItems() {
     // console.log(userid);
     setLoading(true);
@@ -101,6 +101,7 @@ const page = () => {
                   product={cartItem}
                   cartList={cartList}
                   uid={uid}
+                  setcartList={setcartList}
                   setCartItemUpdated={setCartItemUpdated}
                   setquantityChange={setquantityChange} // setcartChanged={setcartChanged}
                   setupdatedCartList={setupdatedCartList} // setcartChanged={setcartChanged}
