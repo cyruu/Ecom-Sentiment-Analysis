@@ -177,8 +177,9 @@ const Header = () => {
 
                 {loggedInUser.isadmin == true ? (
                   <>
-                    <FaCrown className=" rotate-12 text-[rgb(255,215,0)] absolute top-0 left-5" />
-                    <p className="absolute top-5 right-4 text-[1.1rem] text-[rgb(255,215,0)] yatrafont ">
+                    <FaCrown className=" rotate-[20deg] text-[rgba(228,176,49,255)] absolute -top-1 left-5 text-[1rem]" />
+
+                    <p className="absolute top-6 right-8 text-[0.8rem] text-[rgba(228,176,49,255)] poppins text-border">
                       admin
                     </p>
                   </>

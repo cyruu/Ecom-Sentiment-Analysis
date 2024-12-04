@@ -94,7 +94,7 @@ const AdminEditProduct = ({ editProduct }: any) => {
     setDescription(editProduct.description);
   }, [editProduct]);
   return (
-    <div className="bg-gray-50 h-[100%] px-[50px] py-[30px]">
+  <div className="bg-gray-50 h-[100%] px-[50px] py-[30px]">
       <p className=" ml-10 mb-1 text-2xl poppins">PRODUCT EDIT</p>
       <div className=" flex">
         <form onSubmit={handleSubmit} className=" w-[50%] ml-10">

@@ -22,6 +22,13 @@
 .poppins {
   font-family: "Poppins", sans-serif;
 }
+/* global.css */
+.text-border {
+  /* color: ; Text color */
+  -webkit-text-stroke: 0.04px gray; /* Text border */
+  font-weight: bold; /* Optional: to make it stand out */
+}
+
 html {
   scroll-padding-top: 12vh;
   scroll-behavior: smooth;
