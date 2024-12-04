@@ -3,31 +3,31 @@ import pickle
 from scipy.sparse import csr_matrix, save_npz, load_npz
 import pandas as pd
 
-# total sentences
-with open("cachedtotalsentences.pkl", "rb") as f:
-    cachedtotalsentences = pickle.load(f)
-print("cachedtotalsentences")
-print(cachedtotalsentences)
+# # total sentences
+# with open("cachedtotalsentences.pkl", "rb") as f:
+#     cachedtotalsentences = pickle.load(f)
+# print("cachedtotalsentences")
+# print(cachedtotalsentences)
 
 
-# total pos sentences
-with open("cachedtotalpositivesentences.pkl", "rb") as f:
-    cachedtotalpositivesentences = pickle.load(f)
-print("cachedtotalpositivesentences")
-print(cachedtotalpositivesentences)
+# # total pos sentences
+# with open("cachedtotalpositivesentences.pkl", "rb") as f:
+#     cachedtotalpositivesentences = pickle.load(f)
+# print("cachedtotalpositivesentences")
+# print(cachedtotalpositivesentences)
 
 
-# total neg sentences
-with open("cachedtotalnegativesentences.pkl", "rb") as f:
-    cachedtotalnegativesentences = pickle.load(f)
-print("cachedtotalnegativesentences")
-print(cachedtotalnegativesentences)
+# # total neg sentences
+# with open("cachedtotalnegativesentences.pkl", "rb") as f:
+#     cachedtotalnegativesentences = pickle.load(f)
+# print("cachedtotalnegativesentences")
+# print(cachedtotalnegativesentences)
 
-# label array
-with open("cachedlabels.pkl", "rb") as f:
-    cachedlabels = pickle.load(f)
-print("cachedlabels")
-print(cachedlabels,len(cachedlabels))
+# # label array
+# with open("cachedlabels.pkl", "rb") as f:
+#     cachedlabels = pickle.load(f)
+# print("cachedlabels")
+# print(cachedlabels,len(cachedlabels))
 
 # # preprocessed sentences
 # with open("cachedpreprocessedsentences.pkl", "rb") as f:
@@ -38,8 +38,8 @@ print(cachedlabels,len(cachedlabels))
 # vocabulary
 with open("cachedvocabulary.pkl", "rb") as f:
     cachedvocabulary = pickle.load(f)
-# print("cachedvocabulary")
-# print(cachedvocabulary,len(cachedvocabulary))
+print("cachedvocabulary")
+print(cachedvocabulary,len(cachedvocabulary))
 
 
 # # tf sparse matrix

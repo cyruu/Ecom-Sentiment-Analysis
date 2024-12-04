@@ -8,7 +8,7 @@ dbconnect();
 export async function POST(request: NextRequest) {
   try {
     const reqbody = await request.json();
-    const {_id } = reqbody;
+    const { _id } = reqbody;
     console.log("req", reqbody);
     console.log("Product ID:", _id); // Log the ID to verify it's correct
 
@@ -18,17 +18,22 @@ export async function POST(request: NextRequest) {
 
     if (deleteProduct) {
       console.log("inside");
-
-      let productList: any = await redis.set("ProductsList", "");
-      productList = await Product.find({});
-      if (productList) {
-        await redis.set("ProductList", JSON.stringify(productList));
-        console.log("productList redis updated");
+      await redis.del("bestProductsList");
+      await redis.del("productList");
+      await redis.del("ProductsList");
+      await redis.del(`${String(_id)}`);
+      // --------------- remaining cart remove
+      // delete all cartitems
+      const keys = await redis.keys("cartItemsList/*");
+      if (keys.length > 0) {
+        await redis.del(...keys);
+        console.log(` editproductroute deleted ${keys.length} keys from redis`);
+      } else {
+        console.log("editproductroute redis keys not found");
       }
       return NextResponse.json({
         msg: `Product Deleted`,
         deleteProduct,
-        productList,
         statusCode: 200,
       });
     }
