@@ -20,7 +20,6 @@ export async function POST(request: NextRequest) {
       stock,
       description,
     } = reqbody;
-    console.log("req", reqbody);
 
     // also update cart stock
     const findCart = await Cart.findOne({
@@ -33,7 +32,6 @@ export async function POST(request: NextRequest) {
     const findProduct = await Product.findById({
       _id: new mongoose.Types.ObjectId(String(productId)),
     });
-    console.log("after", findProduct);
 
     // console.log("found", findCategory);
     findProduct.productName = productName;
@@ -52,9 +50,20 @@ export async function POST(request: NextRequest) {
 
       // delete from redis
       await redis.del("bestProductsList");
+      await redis.del("");
       await redis.del("productList");
       await redis.del("ProductsList");
       await redis.del(`${String(savedEditProduct._id)}`);
+      const findProduct = await Cart.find({
+        productId: new mongoose.Types.ObjectId(String(productId)),
+      });
+      if (Array.isArray(findProduct)) {
+        for (const itemEach of findProduct) {
+          itemEach.price = price;
+          await itemEach.save();
+        }
+      }
+
       // --------------- remaining cart remove
       // delete all cartitems
       const keys = await redis.keys("cartItemsList/*");

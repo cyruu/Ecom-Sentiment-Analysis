@@ -8,7 +8,6 @@ import { notify } from "@/helper/notify";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import BookmarkAddedIcon from "@mui/icons-material/BookmarkAdded";
 import BookmarkAddIcon from "@mui/icons-material/BookmarkAdd";
-import { ToastContainer } from "react-toastify";
 import { Button, Skeleton } from "@mui/material";
 import { ProductDetailSkeleton } from "@/index";
 
