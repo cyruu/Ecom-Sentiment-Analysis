@@ -3,7 +3,7 @@ import pickle
 from TrainModelClass import TrainModelClass
 import pandas as pd
 import numpy as np
-from scipy.sparse import csr_matrix, save_npz, load_npz
+# from scipy.sparse import csr_matrix, save_npz, load_npz
 
 trainModel = TrainModelClass()
 
@@ -29,7 +29,7 @@ trainModel = TrainModelClass()
 
 # trainModel.trainVocabulary()
 
-# trainModel.trainTfMatrix()
+trainModel.trainTfMatrix()
 
 # trainModel.trainIdfMatrix()
 

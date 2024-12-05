@@ -22,18 +22,20 @@ export async function POST(request: NextRequest) {
     } = reqbody;
 
     // also update cart stock
-    const findCart = await Cart.findOne({
-      productId: new mongoose.Types.ObjectId(String(productId)),
-    });
-    findCart.stock = stock;
-    await findCart.save();
+    // const findCart = await Cart.find({
+    //   productId: new mongoose.Types.ObjectId(productId),
+    // });
+    // console.log("found cart", findCart);
+
+    // findCart.stock = stock;
+    // await findCart.save();
 
     // Check if the ID is provided and valid
     const findProduct = await Product.findById({
       _id: new mongoose.Types.ObjectId(String(productId)),
     });
 
-    // console.log("found", findCategory);
+    // console.log("found");
     findProduct.productName = productName;
     findProduct.price = price;
     findProduct.image = image;
@@ -53,19 +55,6 @@ export async function POST(request: NextRequest) {
       await redis.del("");
       await redis.del("productList");
       await redis.del("ProductsList");
-      await redis.del(`${String(savedEditProduct._id)}`);
-      const findProduct = await Cart.find({
-        productId: new mongoose.Types.ObjectId(String(productId)),
-      });
-      if (Array.isArray(findProduct)) {
-        for (const itemEach of findProduct) {
-          itemEach.price = price;
-          await itemEach.save();
-        }
-      }
-
-      // --------------- remaining cart remove
-      // delete all cartitems
       const keys = await redis.keys("cartItemsList/*");
       if (keys.length > 0) {
         await redis.del(...keys);
@@ -73,6 +62,21 @@ export async function POST(request: NextRequest) {
       } else {
         console.log("editproductroute redis keys not found");
       }
+      await redis.del(`${String(savedEditProduct._id)}`);
+      const findProduct = await Cart.find({
+        productId: new mongoose.Types.ObjectId(String(productId)),
+      });
+      if (Array.isArray(findProduct)) {
+        for (const itemEach of findProduct) {
+          itemEach.stock = stock;
+          itemEach.price = price;
+          await itemEach.save();
+        }
+      }
+
+      // --------------- remaining cart remove
+      // delete all cartitems
+
       // let productList: any = await redis.set("ProductsList", "");
       // productList = await Product.find({});
       // if (productList) {
