@@ -3,7 +3,7 @@ import pickle
 from TrainModelClass import TrainModelClass
 import pandas as pd
 import numpy as np
-from scipy.sparse import csr_matrix, save_npz, load_npz
+# from scipy.sparse import csr_matrix, save_npz, load_npz
 
 trainModel = TrainModelClass()
 
@@ -29,7 +29,7 @@ trainModel = TrainModelClass()
 
 # trainModel.trainVocabulary()
 
-# trainModel.trainTfMatrix()
+trainModel.trainTfMatrix()
 
 # trainModel.trainIdfMatrix()
 
@@ -131,23 +131,23 @@ trainModel = TrainModelClass()
 
 #positive tfidf sparse matrix
 
-print("Loading positive tfidf sparse matrix from a file and converting toarray()...")
-positivetfidfSparseMatrix = load_npz("cachedpositivetfidfsparsematrix.npz")
-positivetfidfSparseMatrix = positivetfidfSparseMatrix.toarray()
-print("done.")
-totalSumValueOfPositiveTfidfArray = positivetfidfSparseMatrix.sum()
-print("calculated totalSumValueOfPositiveTfidfArray, writng into a file cachedtotalsumvalueofpositivetfidfarray.pkl")
-with open("cachedtotalsumvalueofpositivetfidfarray.pkl", "wb") as f:
-    pickle.dump(totalSumValueOfPositiveTfidfArray, f)
-print("Writing into file complete.")
+# print("Loading positive tfidf sparse matrix from a file and converting toarray()...")
+# positivetfidfSparseMatrix = load_npz("cachedpositivetfidfsparsematrix.npz")
+# positivetfidfSparseMatrix = positivetfidfSparseMatrix.toarray()
+# print("done.")
+# totalSumValueOfPositiveTfidfArray = positivetfidfSparseMatrix.sum()
+# print("calculated totalSumValueOfPositiveTfidfArray, writng into a file cachedtotalsumvalueofpositivetfidfarray.pkl")
+# with open("cachedtotalsumvalueofpositivetfidfarray.pkl", "wb") as f:
+#     pickle.dump(totalSumValueOfPositiveTfidfArray, f)
+# print("Writing into file complete.")
 
-# negativ tfidf sparse matrix
-print("Loading negative tfidf sparse matrix from a file and converting toarray()...")
-negativetfidfSparseMatrix = load_npz("cachednegativetfidfsparsematrix.npz")
-negativetfidfSparseMatrix = negativetfidfSparseMatrix.toarray()
-print("done.")
-totalSumValueOfNegativeTfidfArray = negativetfidfSparseMatrix.sum()
-print("calculated totalSumValueOfNegativeTfidfArray, writng into a file cachedtotalsumvalueofnegativetfidfarray.pkl")
-with open("cachedtotalsumvalueofnegativetfidfarray.pkl", "wb") as f:
-    pickle.dump(totalSumValueOfNegativeTfidfArray, f)
-print("Writing into file complete.")
+# # negativ tfidf sparse matrix
+# print("Loading negative tfidf sparse matrix from a file and converting toarray()...")
+# negativetfidfSparseMatrix = load_npz("cachednegativetfidfsparsematrix.npz")
+# negativetfidfSparseMatrix = negativetfidfSparseMatrix.toarray()
+# print("done.")
+# totalSumValueOfNegativeTfidfArray = negativetfidfSparseMatrix.sum()
+# print("calculated totalSumValueOfNegativeTfidfArray, writng into a file cachedtotalsumvalueofnegativetfidfarray.pkl")
+# with open("cachedtotalsumvalueofnegativetfidfarray.pkl", "wb") as f:
+#     pickle.dump(totalSumValueOfNegativeTfidfArray, f)
+# print("Writing into file complete.")
