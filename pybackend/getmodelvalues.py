@@ -35,14 +35,15 @@ import pandas as pd
 # print("cachedpreprocessedsentences")
 # print(cachedpreprocessedsentences,len(cachedpreprocessedsentences))
 
-# vocabulary
-with open("cachedvocabulary.pkl", "rb") as f:
-    cachedvocabulary = pickle.load(f)
-print("cachedvocabulary")
-print(cachedvocabulary,len(cachedvocabulary))
+# # vocabulary
+# with open("cachedvocabulary.pkl", "rb") as f:
+#     cachedvocabulary = pickle.load(f)
+# print("cachedvocabulary")
+
+# print(cachedvocabulary,len(cachedvocabulary))
 
 
-# # tf sparse matrix
+# tf sparse matrix
 # print("cachedtfsparsematrix")
 # tfSparseMatrix = load_npz("cachedtfsparsematrix.npz")
 # tfSparseMatrix = tfSparseMatrix.toarray()
