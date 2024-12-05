@@ -3,9 +3,9 @@ import pickle
 from TrainModelClass import TrainModelClass
 import pandas as pd
 import numpy as np
-# from scipy.sparse import csr_matrix, save_npz, load_npz
+from scipy.sparse import csr_matrix, save_npz, load_npz
 
-trainModel = TrainModelClass()
+# trainModel = TrainModelClass()
 
 # working with test sentences (correct)
 # sentences = [
@@ -15,9 +15,10 @@ trainModel = TrainModelClass()
 
 # ]
 
-# df = pd.read_csv("newest.csv")
+# df = pd.read_csv("60000.csv")
 # sentences = df["review"].to_numpy()
 # label = df["label"].to_numpy()
+
 
 # 1. train preprocess sentences
 # 2. train create vocabulary
@@ -29,7 +30,7 @@ trainModel = TrainModelClass()
 
 # trainModel.trainVocabulary()
 
-trainModel.trainTfMatrix()
+# trainModel.trainTfMatrix()
 
 # trainModel.trainIdfMatrix()
 
@@ -83,7 +84,7 @@ trainModel.trainTfMatrix()
 # print("done")
 
 #-----------------------------------------------------------------------------------
-# training tfidf sparse matrix for positive and negative class
+# # training tfidf sparse matrix for positive and negative class
 
 # # label array
 # with open("cachedlabels.pkl", "rb") as f:
@@ -99,7 +100,7 @@ trainModel.trainTfMatrix()
 # tfidfSparseMatrix = tfidfSparseMatrix.toarray()
 # print("done")
 # # df = pd.DataFrame(tfidfSparseMatrix,columns=cachedvocabulary)
-# print(df)
+# # print(df)
 
 # # positive tfidf values
 # print("Extracting tfidf array rows with label==1 (positive)...")
@@ -130,7 +131,7 @@ trainModel.trainTfMatrix()
 
 # training sum of all values in positive and negative tfidf array
 
-#positive tfidf sparse matrix
+# #positive tfidf sparse matrix
 
 # print("Loading positive tfidf sparse matrix from a file and converting toarray()...")
 # positivetfidfSparseMatrix = load_npz("cachedpositivetfidfsparsematrix.npz")
