@@ -23,7 +23,7 @@ const EachOrder = forwardRef<any, { item: any }>(
         ref={orderRef}
         onClick={handleShowOrderProducts}
       >
-        <div className="order-details w-full grid grid-cols-6 ">
+        <div className="order-details w-full grid grid-cols-7 ">
           <div className="name-email ">
             <p className="text-sm font-medium poppins">{`${item.firstName} ${item.lastName}`}</p>
             <p className="text-xs text-gray-500 poppins">{item.email}</p>
@@ -33,6 +33,7 @@ const EachOrder = forwardRef<any, { item: any }>(
           <p className="text-sm poppins">{item.address}</p>
           <p className="text-sm poppins">{item.city}</p>
           <p className="text-sm poppins">{item.country}</p>
+          <p className="text-sm poppins">{item.paymentmethod.toUpperCase()}</p>
           <div className="price-btn  flex justify-between">
             <p className="text-lg  font-medium poppins">Rs. {item.total}</p>
             <KeyboardArrowDownIcon className="downarrow transition-all ease-in" />

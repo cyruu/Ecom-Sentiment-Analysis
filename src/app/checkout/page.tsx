@@ -6,13 +6,17 @@ import CryptoJS from "crypto-js";
 import axios from "axios";
 import { v4 as uuidv4 } from "uuid";
 import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
 
 const Checkout = () => {
   const query = useSearchParams();
+  const router = useRouter();
   const [loading, setloading] = useState(true);
   const [total, settotal] = useState(0);
   const [VAT, setVAT] = useState(0);
   const [finalTotal, setfinalTotal] = useState(0);
+  //payment method
+  const [paymentmethod, setpaymentmethod] = useState("cod");
   const { register, handleSubmit, setValue, getValues, reset, formState } =
     useForm<any>();
 
@@ -26,8 +30,8 @@ const Checkout = () => {
     product_service_charge: "0",
     product_delivery_charge: "0",
     product_code: "EPAYTEST",
-    success_url: `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/paymentsuccess`,
-    failure_url: `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/paymentfailure`,
+    success_url: `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/esewapaymentsuccess`,
+    failure_url: `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/paymentfailed`,
     signed_field_names: "total_amount,transaction_uuid,product_code",
 
     signature: "",
@@ -83,6 +87,7 @@ const Checkout = () => {
   async function submit(data: any) {
     let country = "Nepal";
     const { firstName, lastName, email, phone, address, city } = data;
+
     // checkoutCartList and finalTotal available here
     const { data: resData }: any = await axios.post(
       `${process.env.NEXT_PUBLIC_DOMAIN_NAME}/api/order`,
@@ -96,6 +101,7 @@ const Checkout = () => {
         city,
         country,
         finalTotal,
+        paymentmethod,
         checkoutCartList,
       }
     );
@@ -104,6 +110,13 @@ const Checkout = () => {
       console.log("order placed: ", resData);
       // get order id
       const orderId = resData.savedNewOrder._id;
+
+      // cash on delivery
+      if (paymentmethod == "cod") {
+        router.push(`/paymentsuccess?oid=${orderId}&t=${finalTotal}`);
+        return;
+      }
+      // esewa code start in submit function
       // generate signature and update state
       const hashedSignature = generateSignature(
         finalTotal,
@@ -119,7 +132,7 @@ const Checkout = () => {
         amount: String(finalTotal),
         total_amount: String(finalTotal),
       };
-      console.log("final updatd form", updatedFormData);
+      // console.log("final updated form", updatedFormData);
 
       // crate a form element and submit it to esewa endpoint
       const form = document.createElement("form");
@@ -195,6 +208,8 @@ const Checkout = () => {
           setValue={setValue}
           register={register}
           loading={loading}
+          paymentmethod={paymentmethod}
+          setpaymentmethod={setpaymentmethod}
         />
       </form>
       <OrderSummary

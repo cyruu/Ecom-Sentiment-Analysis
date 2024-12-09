@@ -10,6 +10,8 @@ const ContactInformation = ({
   reset,
   setValue,
   loading,
+  paymentmethod,
+  setpaymentmethod,
 }: any) => {
   const [useProfileData, setuseProfileData] = useState(false);
   const [contactDataObject, setcontactDataObject] = useState({
@@ -201,6 +203,30 @@ const ContactInformation = ({
                 disabled
               />
             </div>
+          </div>
+          {/* payment method */}
+          <p className="text-gray-500 text-md mb-2">Payment Method</p>
+          <div className="payment-method mb-2">
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={paymentmethod === "cod"}
+                  onChange={() => setpaymentmethod("cod")}
+                />
+              }
+              label="Cash on delivery"
+              className="cursor-pointer"
+            />
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={paymentmethod === "esewa"}
+                  onChange={() => setpaymentmethod("esewa")}
+                />
+              }
+              label="E-sewa"
+              className="cursor-pointer"
+            />
           </div>
           <Button variant="contained" type="submit" className="w-full mt-3">
             Confirm Order

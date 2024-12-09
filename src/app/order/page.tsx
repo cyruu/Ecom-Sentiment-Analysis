@@ -32,12 +32,13 @@ const Order = () => {
   return (
     <div className="px-32 my-10 min-h-[90vh]">
       <div className="border rounded-lg h-max p-5 mb-5 flex w-full bg-white shadow-sm">
-        <div className="order-details w-full grid grid-cols-6 text-sm font-bold ">
+        <div className="order-details w-full grid grid-cols-7 text-sm font-bold ">
           <p className="poppins">Full Name</p>
           <p className="poppins">Phone no.</p>
           <p className="poppins">Address</p>
           <p className="poppins">City</p>
           <p className="poppins">Country</p>
+          <p className="poppins">Method</p>
           <p className="poppins">Total</p>
         </div>
       </div>
