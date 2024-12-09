@@ -32,6 +32,9 @@ const OrderSchema = new mongoose.Schema(
     orderitems: {
       type: Array,
     },
+    paymentmethod: {
+      type: String,
+    },
     paymentStatus: {
       type: String,
       default: "none",

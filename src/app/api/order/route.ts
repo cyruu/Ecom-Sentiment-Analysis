@@ -19,6 +19,7 @@ export async function POST(request: NextRequest) {
       city,
       country,
       finalTotal,
+      paymentmethod,
       checkoutCartList,
     } = reqbody;
     const newOrder = new Order({
@@ -32,6 +33,7 @@ export async function POST(request: NextRequest) {
       city,
       country,
       total: finalTotal,
+      paymentmethod,
       orderitems: checkoutCartList,
     });
     const savedNewOrder = await newOrder.save();

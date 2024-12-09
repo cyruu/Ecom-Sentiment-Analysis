@@ -4,15 +4,14 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import checkmark from "@/images/check_mark.png";
-import esewa from "@/images/esewa.png";
 import { Button } from "@mui/material";
 import CircularProgress from "@mui/material/CircularProgress";
 import Link from "next/link";
 const page = () => {
   const [loading, setLoading] = useState(true);
   const query = useSearchParams();
-  const dataQuery: any = query?.get("data");
-  const [decodedData, setDecodedData] = useState<any>({});
+  const orderId: any = query?.get("oid");
+  const total: any = query?.get("t");
   // updatePaymentStatus
   async function updatePaymentStatus(orderId: any) {
     const { data: resData } = await axios.post("/api/updatepaymentstatus", {
@@ -30,22 +29,10 @@ const page = () => {
   // initial useEffect
   useEffect(() => {
     setLoading(true);
-    let decodedData: any = atob(dataQuery);
-    decodedData = JSON.parse(decodedData);
-    console.log("decoded data", decodedData);
-
-    if (decodedData.status == "COMPLETE") {
-      const transaction_uuid = decodedData.transaction_uuid;
-      // set paymentStatus to complete for the order created as transaction_uuid
-      deleteCartItems(transaction_uuid);
-      updatePaymentStatus(transaction_uuid);
-    } else {
-      console.log("payment failed");
-    }
-
-    setDecodedData(decodedData);
+    deleteCartItems(orderId);
+    updatePaymentStatus(orderId);
     setLoading(false);
-  }, [dataQuery]);
+  }, [orderId]);
 
   return (
     <div className="min-h-[90vh] flex justify-center">
@@ -61,15 +48,12 @@ const page = () => {
           <div className="amount-container w-full mt-5 mb-9">
             <div className="grid grid-cols-2 text-md mb-1">
               <p>Total Amount</p>
-              <p className="ml-auto text-green-400 font-bold">
-                Rs. {decodedData.total_amount}
-              </p>
+              <p className="ml-auto text-green-400 font-bold">Rs. {total}</p>
             </div>
             <div className="grid grid-cols-2 text-md">
               <p>Paid via</p>
               <div className="ml-auto flex">
-                <Image src={esewa} alt="esewa" height={20} width={25} />
-                <p className="ml-1">E-sewa</p>
+                <p className="ml-1">Cash on Delivery</p>
               </div>
             </div>
           </div>
