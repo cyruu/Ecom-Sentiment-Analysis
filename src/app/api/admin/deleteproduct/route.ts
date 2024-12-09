@@ -8,7 +8,7 @@ dbconnect();
 export async function POST(request: NextRequest) {
   try {
     const reqbody = await request.json();
-    const {_id } = reqbody;
+    const { _id } = reqbody;
     console.log("req", reqbody);
     console.log("Product ID:", _id); // Log the ID to verify it's correct
 
@@ -20,11 +20,14 @@ export async function POST(request: NextRequest) {
       console.log("inside");
 
       let productList: any = await redis.set("ProductsList", "");
+
       productList = await Product.find({});
       if (productList) {
         await redis.set("ProductList", JSON.stringify(productList));
         console.log("productList redis updated");
       }
+      await redis.del(`${_id}`);
+
       return NextResponse.json({
         msg: `Product Deleted`,
         deleteProduct,

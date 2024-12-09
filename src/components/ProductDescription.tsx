@@ -83,14 +83,18 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
           ) : (
             <img
               className="w-[380px] h-[380px] m-auto object-contain mix-blend-multiply"
-              src={product.image}
+              src={
+                product
+                  ? product.image
+                  : "https://citroen.navigation.com/static/WFS/Shop-CitroenEMEA-Site/-/Shop-CitroenEMEA/en_GB/Product%20Not%20Found.png"
+              }
               alt={product.productName}
             />
           )}
         </div>
         {loading ? (
           <ProductDetailSkeleton />
-        ) : (
+        ) : product ? (
           <div className="detailcontainer h-[500px] pl-10 pt-10 pb-2 pr-20 flex flex-col items-start flex-1 flex-wrap ">
             <h3 className="text-5xl dancingscript font-bold text-[#333] mt-10 mr-4 mb-4">
               {product.productName}
@@ -258,6 +262,8 @@ const ProductDescription = ({ product, loading, productReviews }: any) => {
               </Button> */}
             </div>
           </div>
+        ) : (
+          ""
         )}
       </div>
     </div>
