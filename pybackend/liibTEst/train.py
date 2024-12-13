@@ -12,7 +12,7 @@ data = data.dropna()
 reviews = data['review']
 labels = data['label']
 
-# Split the  data
+# Split the data
 X_train, X_test, y_train, y_test = train_test_split(reviews, labels, test_size=0.2, random_state=42)
 
 # Convert text data to TF-IDF features
