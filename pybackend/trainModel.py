@@ -15,24 +15,23 @@ from scipy.sparse import csr_matrix, save_npz, load_npz
 
 # ]
 
-# df = pd.read_csv("60000.csv")
-# sentences = df["review"].to_numpy()
+# df = pd.read_csv("test.csv")
+# # sentences = df["review"].to_numpy()
 # label = df["label"].to_numpy()
 
+# # 1. train preprocess sentences
+# # 2. train create vocabulary
+# # 3. train TF Matrix
+# # 4. train IDF Matrix
+# # 5. train TF-IDF Matrix
 
-# 1. train preprocess sentences
-# 2. train create vocabulary
-# 3. train TF Matrix
-# 4. train IDF Matrix
-# 5. train TF-IDF Matrix
+# # trainModel.trainPreprocessSentences(sentences)
 
-# trainModel.trainPreprocessSentences(sentences)
-
-# trainModel.trainVocabulary()
+# # trainModel.trainVocabulary()
 
 # trainModel.trainTfMatrix()
 
-# trainModel.trainIdfMatrix()
+# # trainModel.trainIdfMatrix()
 
 # trainModel.trainTfIdfMatrix()
 
@@ -50,7 +49,7 @@ from scipy.sparse import csr_matrix, save_npz, load_npz
 
 
 # -----------------------------------------------------------------------------
-# # training total sentence,total pos sentence, total neg sentenec and label array
+# training total sentence,total pos sentence, total neg sentenec and label array
 
 # print("Calculating  total sentences, total neg and pos")
 # totalSentences = len(label)
@@ -84,7 +83,7 @@ from scipy.sparse import csr_matrix, save_npz, load_npz
 # print("done")
 
 #-----------------------------------------------------------------------------------
-# # training tfidf sparse matrix for positive and negative class
+# training tfidf sparse matrix for positive and negative class
 
 # # label array
 # with open("cachedlabels.pkl", "rb") as f:
@@ -127,11 +126,11 @@ from scipy.sparse import csr_matrix, save_npz, load_npz
 # save_npz("cachednegativetfidfsparsematrix.npz", negativeTfIdfSparseMatrix)
 # print("Writing into file complete.")
 
-#-------------------------------------
+# # -------------------------------------
 
 # training sum of all values in positive and negative tfidf array
 
-# #positive tfidf sparse matrix
+#positive tfidf sparse matrix
 
 # print("Loading positive tfidf sparse matrix from a file and converting toarray()...")
 # positivetfidfSparseMatrix = load_npz("cachedpositivetfidfsparsematrix.npz")
@@ -143,13 +142,13 @@ from scipy.sparse import csr_matrix, save_npz, load_npz
 #     pickle.dump(totalSumValueOfPositiveTfidfArray, f)
 # print("Writing into file complete.")
 
-# # negativ tfidf sparse matrix
-# print("Loading negative tfidf sparse matrix from a file and converting toarray()...")
-# negativetfidfSparseMatrix = load_npz("cachednegativetfidfsparsematrix.npz")
-# negativetfidfSparseMatrix = negativetfidfSparseMatrix.toarray()
-# print("done.")
-# totalSumValueOfNegativeTfidfArray = negativetfidfSparseMatrix.sum()
-# print("calculated totalSumValueOfNegativeTfidfArray, writng into a file cachedtotalsumvalueofnegativetfidfarray.pkl")
-# with open("cachedtotalsumvalueofnegativetfidfarray.pkl", "wb") as f:
-#     pickle.dump(totalSumValueOfNegativeTfidfArray, f)
-# print("Writing into file complete.")
+# negativ tfidf sparse matrix
+print("Loading negative tfidf sparse matrix from a file and converting toarray()...")
+negativetfidfSparseMatrix = load_npz("cachednegativetfidfsparsematrix.npz")
+negativetfidfSparseMatrix = negativetfidfSparseMatrix.toarray()
+print("done.")
+totalSumValueOfNegativeTfidfArray = negativetfidfSparseMatrix.sum()
+print("calculated totalSumValueOfNegativeTfidfArray, writng into a file cachedtotalsumvalueofnegativetfidfarray.pkl")
+with open("cachedtotalsumvalueofnegativetfidfarray.pkl", "wb") as f:
+    pickle.dump(totalSumValueOfNegativeTfidfArray, f)
+print("Writing into file complete.")

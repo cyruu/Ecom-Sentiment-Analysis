@@ -24,7 +24,7 @@ const RelatedProducts = ({ productId }: any) => {
   useEffect(() => {
     getrecommendProductList();
   }, []);
-  return (
+  return recommendProductList ? (
     <div className="cardListOneRow p-5 pb-10 rounded-xl flex flex-col w-full bg-white shadow-md">
       <p className="cardListTitle text-xl mb-3 poppins font-light">
         Other Products
@@ -68,6 +68,8 @@ const RelatedProducts = ({ productId }: any) => {
         ""
       )}
     </div>
+  ) : (
+    ""
   );
 };
 

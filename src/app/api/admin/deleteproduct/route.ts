@@ -31,6 +31,8 @@ export async function POST(request: NextRequest) {
       } else {
         console.log("editproductroute redis keys not found");
       }
+      await redis.del(`${_id}`);
+
       return NextResponse.json({
         msg: `Product Deleted`,
         deleteProduct,
