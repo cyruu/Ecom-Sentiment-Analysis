@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import SearchIcon from "@mui/icons-material/Search";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { Avatar, Box, Button, Menu, MenuItem, Modal } from "@mui/material";
@@ -40,10 +40,13 @@ const style = {
 };
 
 const Header = () => {
-  const cartItemsCount = useSelector((state: any) => state.cartItemsCount);
   const loggedInUser = useSelector((state: any) => state.loggedInUser);
+
+  // const userLoading = useSelector((state: any) => state.userLoading);
+
   // console.log("loggedinuset", loggedInUser);
   const [openmodal, setOpenmodal] = React.useState(false);
+  const [loading, setloading] = React.useState(true);
   const [logoutLoading, setlogoutLoading] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const router = useRouter();
@@ -104,11 +107,11 @@ const Header = () => {
     dis(getCookieUser());
   }, [path]);
 
-  useEffect(() => {
-    router.prefetch("/cart"); // Preloads the 'about' page
-    router.prefetch("/login"); // Preloads the 'about' page
-    router.prefetch("/signup"); // Preloads the 'about' page
-  }, [router]);
+  // useEffect(() => {
+  //   router.prefetch("/cart"); // Preloads the 'about' page
+  //   router.prefetch("/login"); // Preloads the 'about' page
+  //   router.prefetch("/signup"); // Preloads the 'about' page
+  // }, [router]);
   return (
     <>
       <nav className="flex h-[10vh] items-center justify-between px-[15px] py-[20px] sticky top-0 z-20 bg-white shadow-md">
@@ -137,7 +140,9 @@ const Header = () => {
           </button>
         </div> */}
 
-        <div className="w-72 flex bg-red-0 justify-start items-center poppins">
+        <div
+          className={`w-72 flex bg-red-0 justify-start items-center poppins`}
+        >
           {/* not logged in */}
           {!loggedInUser ? (
             <Link href="/login" className="flex items-center">

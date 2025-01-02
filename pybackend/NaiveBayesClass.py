@@ -124,8 +124,6 @@ class NaiveBayesClass:
         # calculate Posterior Probablility
         print("calculating positive posterior(main) value...")
         posteriorPositiveProbablility = priorPositiveProbability * likelihoodPositive 
-        print('Done.')
-        print("calculating negative posterior(main) value...")
         posteriorNegativeProbablility = priorNegativeProbability * likelihoodNegative 
         print('Done.')
         print("positive posterior value: ",posteriorPositiveProbablility)
@@ -149,77 +147,40 @@ class NaiveBayesClass:
     # likelihood calculation
     def calculateLikelihood(self,sentenceTokenized,classLabel):
         finalLikelihood = 1
-        # for unseen words
-        # likelihood =  1/total count of tokens in class C
-        # total value in token?
-        # totalTokenInGivenClass = 0
-
-        # calculating all the non zeros values of each class pos and neg
-        # 19999 * 60000 (inefficient)
-        # for i in range(self.totalSentences):
-        #     if(self.label[i]==classLabel):
-        #         for token in self.vocabulary:
-        #             totalTokenInGivenClass += self.finalTfIdfMartix[token][i]
-
         for token in sentenceTokenized:
             likelihoodOfGivenClass = 0
             totalValueOfTokenInGivenClass = 0
-
-            # check if token is the feature of the voacb in dataset
-            print(f"likelihood for token {token}")
+            # check if token is the feature of the vocab in dataset
             if(token in self.vocabulary):
-                print(f"calculating totalValueOfTokenInBothClass for token {token}")
                 totalValueOfTokenInBothClass = sum(self.finalTfIdfMartix[token])
-                print(f"done {totalValueOfTokenInBothClass}")
-                print(f"calculating totalValueOfTokenInGivenClass for class {classLabel}")
                 # positive case
                 if(classLabel == 1):
                     totalValueOfTokenInGivenClass = sum(self.finalPositiveTfIdfMartix[token])
                 # negative case
                 elif(classLabel == 0):
                     totalValueOfTokenInGivenClass = sum(self.finalNegativeTfIdfMartix[token])
-                print(f"done {totalValueOfTokenInGivenClass}")
-                #replaced by above code
-                #----
-                # for i in range (self.totalSentences):
-                #     if(self.finalTfIdfMartix[token][i] > 0 and self.label[i]==classLabel):
-                #         totalValueOfTokenInGivenClass += self.finalTfIdfMartix[token][i]
-                #----
-
-                # if the token not in given class in all dataset
                 # zero probability problem
                 if(totalValueOfTokenInGivenClass == 0):
                     likelihoodOfGivenClass = 1 / (totalValueOfTokenInBothClass + self.vocabularyLength)
                 else:
                     likelihoodOfGivenClass = totalValueOfTokenInGivenClass / totalValueOfTokenInBothClass
-            # if the token not in dataset features
-            # new word not known to daset (zero prob problem) 
-            # likelihood =  1/total count of tokens in class C + len(vocab)
             else:
                 if(classLabel == 1):
                     likelihoodOfGivenClass = 1 / (self.totalSumValueOfPositiveTfidfArray + len(self.vocabulary))
                 elif(classLabel == 0):
                     likelihoodOfGivenClass = 1 / (self.totalSumValueOfNegativeTfidfArray + len(self.vocabulary))
-                    
-
             finalLikelihood *= likelihoodOfGivenClass
-
         return finalLikelihood
 
 
     # display sentiment based on posteriror probability
     def displaySentiment(self,posteriorPositiveProbablility,posteriorNegativeProbablility,sentence):
         threshold = 0.05
-        print(sentence, " :")
         if(abs(posteriorPositiveProbablility - posteriorNegativeProbablility) <= threshold):
-            print("neutral")
             return "neutral"
-
         else:
             if posteriorPositiveProbablility > posteriorNegativeProbablility:
-                print("positive")
                 return "positive"
             elif posteriorNegativeProbablility > posteriorPositiveProbablility:
-                print("negative")
                 return "negative"
 

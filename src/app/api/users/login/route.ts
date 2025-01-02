@@ -7,10 +7,8 @@ import { NextRequest, NextResponse } from "next/server";
 dbconnect();
 export async function POST(request: NextRequest) {
   try {
-    //   console.log("connected");
     const reqBody = await request.json();
     const { username, password } = reqBody;
-
     const userCheck = await User.findOne({ username });
     if (!userCheck) {
       return NextResponse.json({ msg: "user not found", statusCode: 204 });
@@ -28,7 +26,6 @@ export async function POST(request: NextRequest) {
     const token = jwt.sign(loggedInUser, process.env.JWT_SECRET_KEY!, {
       expiresIn: "1h",
     });
-
     const res = NextResponse.json({
       msg: "Logging In",
       statusCode: 200,
